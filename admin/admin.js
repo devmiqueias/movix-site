@@ -97,10 +97,12 @@ const LABELS = {
   value: 'Valor', label: 'Rótulo', eyebrow: 'Placa da seção', intro: 'Introdução', steps: 'Paradas do percurso', id: 'Âncora (sem espaços)',
   key: 'Tecla', exit: 'Placa', text: 'Texto', ticks: 'Itens (use **negrito**)', items: 'Itens', caption: 'Legenda', price: 'Preço', period: 'Período',
   note: 'Observação', customer: 'Cliente do fiado (exemplo)', customerDebt: 'Quanto ele já deve (ex.: 139,47)', customerLimit: 'Limite de fiado dele (ex.: 300,00)',
+  person: 'Foto de pessoa', businessTypes: 'Tipos de comércio', needs: 'O que a loja precisa (caixas de marcar)',
+  submit: 'Texto do botão de enviar', messageIntro: 'Início da mensagem no WhatsApp', privacy: 'Aviso de privacidade',
   products: 'Produtos', unit: 'Unidade (UN ou KG)', featured: 'Destacar este plano', tag: 'Selo', q: 'Pergunta', a: 'Resposta', left: 'Texto à esquerda', right: 'Texto à direita',
 };
 const LIMITS = { title: 65, description: 160, shareTitle: 70, shareDescription: 200, imageAlt: 160, alt: 160 };
-const LONG = new Set(['description', 'lead', 'text', 'intro', 'note', 'a', 'shareDescription', 'keywords']);
+const LONG = new Set(['description', 'lead', 'text', 'intro', 'note', 'a', 'shareDescription', 'keywords', 'privacy']);
 const TABS = [
   ['site', 'SEO e Google', 'Como o site aparece no Google e ao ser compartilhado. Título até ~60 caracteres, descrição até ~155.'],
   ['contact', 'Contato', 'Todos os botões do site abrem o WhatsApp com a mensagem escolhida.'],
@@ -111,7 +113,8 @@ const TABS = [
   ['gallery', 'Mais telas', ''],
   ['security', 'Segurança', ''],
   ['audiences', 'Para quem', ''],
-  ['plans', 'Como contratar', 'Formatos de contratação. O site não mostra valores: cada botão pede os valores no WhatsApp.'],
+  ['plans', 'Como contratar', 'Formatos de contratação. O site não mostra valores: cada botão leva ao pedido de orçamento com o plano já marcado.'],
+  ['quote', 'Orçamento', 'Formulário que monta a mensagem e abre o WhatsApp. Nada fica guardado no site. Fotos de pessoas são ilustrativas.'],
   ['faq', 'Perguntas', 'Aparecem no Google como perguntas frequentes.'],
   ['final', 'Chamada final', ''],
   ['footer', 'Rodapé', ''],
@@ -138,17 +141,28 @@ function renderEditor() {
   const box = $('#editor');
   if (currentTab === '_status') { box.replaceChildren(statusView()); return; }
   const [key, name, hint] = TABS.find((t) => t[0] === currentTab);
+  if (data[key] === undefined) {
+    box.replaceChildren(el('div', { class: 'sec' }, el('h2', { text: name }),
+      el('p', { class: 'hint', text: 'Esta versão do conteúdo não tem esta seção. Ela aparece ao abrir a versão atual do site.' })));
+    return;
+  }
   box.replaceChildren(el('div', { class: 'sec' },
     el('h2', { text: name }), hint ? el('p', { class: 'hint', text: hint }) : null,
     editNode(data, key)));
 }
 
+// Rótulos que dependem de onde o campo está (o mesmo nome aparece em seções diferentes)
+const PATH_LABELS = { 'quote.steps': 'Passos (como funciona o orçamento)', 'hero.person': 'Foto de pessoa (ilustrativa)' };
+
 /** Editor genérico: texto, sim/não, listas de textos e listas de blocos, a partir do próprio JSON. */
-function editNode(parent, key) {
+function editNode(parent, key, path = String(key)) {
   const value = parent[key];
-  if (Array.isArray(value)) return listEditor(parent, key);
+  if (Array.isArray(value)) return listEditor(parent, key, PATH_LABELS[path]);
   if (value && typeof value === 'object') {
-    return el('div', { class: 'list' }, Object.keys(value).map((k) => editNode(value, k)));
+    const fields = el('div', { class: 'list' }, Object.keys(value).map((k) => editNode(value, k, `${path}.${k}`)));
+    // Bloco aninhado (ex.: a foto de pessoa do topo) ganha título próprio para não se misturar aos outros campos
+    const title = path.includes('.') ? PATH_LABELS[path] || LABELS[key] : '';
+    return title ? el('div', { class: 'group' }, el('div', { class: 'group-head' }, el('b', { text: title })), fields) : fields;
   }
   if (typeof value === 'boolean') {
     const id = uid();
@@ -210,13 +224,13 @@ function imageField(parent, key) {
     el('div', { class: 'img-field' }, img, el('div', { class: 'list' }, pathInfo, el('label', { for: id, text: 'Trocar imagem' }), file)));
 }
 
-function listEditor(parent, key) {
+function listEditor(parent, key, labelText) {
   const arr = parent[key];
   const isText = arr.every((v) => typeof v === 'string');
   const wrap = el('div', { class: 'group' });
   const draw = () => {
     wrap.replaceChildren(
-      el('div', { class: 'group-head' }, el('b', { text: LABELS[key] || key }),
+      el('div', { class: 'group-head' }, el('b', { text: labelText || LABELS[key] || key }),
         el('button', { type: 'button', class: 'b small', text: '+ Adicionar', onclick: () => {
           arr.push(isText ? '' : blankLike(arr[0] || {})); markDirty(); draw();
         } })),

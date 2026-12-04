@@ -82,7 +82,13 @@
       {{#plans.items}}<h3>{{name}}{{#tag}} ({{tag}}){{/tag}}</h3>{{#price}}<p>{{price}} {{period}}</p>{{/price}}<p>{{note}}</p><p><a href="{{link}}">{{cta}}</a></p>
       {{/plans.items}}
     </section>
-    <section>
+    {{#quote}}<section id="orcamento">
+      <h2>{{title}}</h2>
+      <p>{{intro}}</p>
+      {{#steps.length}}<ol>{{#steps}}<li><strong>{{title}}</strong> — {{text}}</li>{{/steps}}</ol>{{/steps.length}}
+      <p><a href="{{link}}">Pedir orçamento no WhatsApp</a> — {{contact.phoneDisplay}}</p>
+    </section>
+    {{/quote}}<section>
       <h2>{{faq.title}}</h2>
       {{#faq.items}}<h3>{{q}}</h3><p>{{a}}</p>
       {{/faq.items}}

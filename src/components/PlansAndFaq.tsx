@@ -9,21 +9,26 @@ import { Badge } from '@astryxdesign/core/Badge';
 import { Collapsible, CollapsibleGroup } from '@astryxdesign/core/Collapsible';
 import { Divider } from '@astryxdesign/core/Divider';
 import { useToast } from '@astryxdesign/core/Toast';
-import { Check, Copy, MessageCircle, Sparkles, Phone } from 'lucide-react';
+import type { ReactNode } from 'react';
+import { Check, ClipboardList, Copy, MessageCircle, Sparkles, Phone } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl } from '../utils/siteData';
 
 interface PlansAndFaqProps {
   data: SiteContent;
+  /** Leva ao pedido de orçamento já com o plano escolhido. */
+  onChoosePlan?: (planName: string) => void;
+  /** Área de orçamento, mostrada entre os planos e as perguntas. */
+  quoteSlot?: ReactNode;
 }
 
 const INCLUDED_IN_ALL = [
-  'Instalação e ativação pela Brantec',
-  'Funciona 100% offline no computador da loja',
+  'Instalação e ativação realizadas por nossa equipe especializada',
+  'Roda mesmo sem internet, no computador da loja',
   'Suporte direto no WhatsApp e backup diário',
 ];
 
-export function PlansAndFaq({ data }: PlansAndFaqProps) {
+export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps) {
   const showToast = useToast();
   const waMainUrl = buildWhatsappUrl(data.contact.whatsapp, data.contact.message);
 
@@ -118,16 +123,28 @@ export function PlansAndFaq({ data }: PlansAndFaqProps) {
                         </ul>
                       </VStack>
 
-                      <Button
-                        label={plan.cta}
-                        variant={plan.featured ? 'primary' : 'secondary'}
-                        size="lg"
-                        width="100%"
-                        icon={<MessageCircle size={17} />}
-                        href={planWaUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
+                      {onChoosePlan ? (
+                        <Button
+                          label={plan.cta}
+                          variant={plan.featured ? 'primary' : 'secondary'}
+                          size="lg"
+                          width="100%"
+                          icon={<ClipboardList size={17} />}
+                          href="#orcamento"
+                          onClick={() => onChoosePlan(plan.name)}
+                        />
+                      ) : (
+                        <Button
+                          label={plan.cta}
+                          variant={plan.featured ? 'primary' : 'secondary'}
+                          size="lg"
+                          width="100%"
+                          icon={<MessageCircle size={17} />}
+                          href={planWaUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        />
+                      )}
                     </VStack>
                   </Card>
                 );
@@ -137,7 +154,9 @@ export function PlansAndFaq({ data }: PlansAndFaqProps) {
         </div>
       </section>
 
-      {/* CLEAN FAQ ACCORDION (zero unnecessary search box) */}
+      {quoteSlot}
+
+      {/* Perguntas frequentes */}
       <section id="perguntas" className="movix-section movix-section-surface" aria-labelledby="t-faq">
         <div className="movix-wrap">
           <VStack gap={5} maxWidth={860}>
@@ -203,6 +222,12 @@ export function PlansAndFaq({ data }: PlansAndFaqProps) {
                   <MessageCircle size={19} />
                   <span>{data.final.cta}</span>
                 </a>
+                {data.quote && (
+                  <a href="#orcamento" className="movix-cta-outline-light">
+                    <ClipboardList size={16} />
+                    <span>Pedir orçamento</span>
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={handleCopyPhone}

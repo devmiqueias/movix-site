@@ -29,6 +29,14 @@ export interface SiteHero {
   image: string;
   imageAlt: string;
   imageLabel: string;
+  person?: PersonPhoto;
+}
+
+/** Foto de pessoa (ilustrativa) usada para humanizar o site. */
+export interface PersonPhoto {
+  image: string;
+  alt: string;
+  caption?: string;
 }
 
 export interface StripItem {
@@ -75,6 +83,30 @@ export interface SimpleCardItem {
   text: string;
 }
 
+export interface AudienceItem extends SimpleCardItem {
+  image?: string;
+  alt?: string;
+}
+
+export interface QuoteStep {
+  title: string;
+  text: string;
+}
+
+export interface SiteQuote {
+  eyebrow: string;
+  title: string;
+  intro: string;
+  image: string;
+  imageAlt: string;
+  steps: QuoteStep[];
+  businessTypes: string[];
+  needs: string[];
+  submit: string;
+  messageIntro: string;
+  privacy: string;
+}
+
 export interface PlanItem {
   name: string;
   price?: string;
@@ -118,8 +150,9 @@ export interface SiteContent {
   audiences: {
     eyebrow: string;
     title: string;
-    items: SimpleCardItem[];
+    items: AudienceItem[];
   };
+  quote?: SiteQuote;
   plans: {
     eyebrow: string;
     title: string;

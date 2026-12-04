@@ -1,9 +1,11 @@
-import { useState, useEffect, useMemo, useCallback } from 'react';
+import { useState, useEffect, useMemo, useCallback, lazy, Suspense, Component, type ReactNode } from 'react';
 import { Theme } from '@astryxdesign/core/theme';
 import { LayerProvider } from '@astryxdesign/core/Layer';
 import { Lightbox } from '@astryxdesign/core/Lightbox';
+import { InternationalizationProvider } from '@astryxdesign/core/i18n';
+import ptBR from '@astryxdesign/core/locales/pt-BR.generated.js';
 import { themes, defaultThemeSlug } from '../astryx-themes.js';
-import { getSiteContent } from './utils/siteData';
+import { buildWhatsappUrl, getSiteContent } from './utils/siteData';
 import { HeaderNav } from './components/HeaderNav';
 import { HeroSection } from './components/HeroSection';
 import { InteractivePosSandbox } from './components/InteractivePosSandbox';
@@ -12,6 +14,30 @@ import { AudienceCustomizer } from './components/AudienceCustomizer';
 import { ScreensGallery } from './components/ScreensGallery';
 import { SecurityShowcase } from './components/SecurityShowcase';
 import { PlansAndFaq } from './components/PlansAndFaq';
+
+// Abaixo da dobra: o formulário (e seus campos) vem num arquivo separado, sem pesar a primeira tela
+const QuoteRequest = lazy(() =>
+  import('./components/QuoteRequest').then((m) => ({ default: m.QuoteRequest })),
+);
+
+/** Se o arquivo do formulário não carregar (rede ruim), mostra o caminho direto pelo WhatsApp. */
+class QuoteErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(error: unknown) {
+    console.warn('Formulário de orçamento indisponível:', error);
+  }
+  render() {
+    return this.state.failed ? this.props.fallback : this.props.children;
+  }
+}
+
+/** Reserva a âncora #orcamento enquanto o formulário carrega, para os links já funcionarem. */
+const QuoteFallback = () => (
+  <section id="orcamento" className="movix-section movix-quote-fallback" aria-busy="true" />
+);
 
 function MovixExperience({
   themeMode,
@@ -36,6 +62,11 @@ function MovixExperience({
     data.gallery.items.forEach((g) => pushUnique(g.image, g.alt, g.caption));
     return items;
   }, [data]);
+
+  const [planRequest, setPlanRequest] = useState<{ plan: string; nonce: number }>();
+  const choosePlan = useCallback((plan: string) => {
+    setPlanRequest((prev) => ({ plan, nonce: (prev?.nonce ?? 0) + 1 }));
+  }, []);
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
@@ -90,7 +121,39 @@ function MovixExperience({
 
         <SecurityShowcase security={data.security} />
 
-        <PlansAndFaq data={data} />
+        <PlansAndFaq
+          data={data}
+          onChoosePlan={data.quote ? choosePlan : undefined}
+          quoteSlot={
+            data.quote && (
+              <QuoteErrorBoundary
+                fallback={
+                  <section id="orcamento" className="movix-section">
+                    <div className="movix-wrap">
+                      <a
+                        className="movix-cta-amber"
+                        href={buildWhatsappUrl(data.contact.whatsapp, data.quote.messageIntro)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Pedir orçamento no WhatsApp {data.contact.phoneDisplay}
+                      </a>
+                    </div>
+                  </section>
+                }
+              >
+                <Suspense fallback={<QuoteFallback />}>
+                  <QuoteRequest
+                    quote={data.quote}
+                    contact={data.contact}
+                    planNames={data.plans.items.map((p) => p.name)}
+                    planRequest={planRequest}
+                  />
+                </Suspense>
+              </QuoteErrorBoundary>
+            )
+          }
+        />
       </main>
 
       <Lightbox
@@ -120,10 +183,12 @@ export default function App() {
   const activeTheme = themes[defaultThemeSlug as keyof typeof themes] || themes.neutral;
 
   return (
-    <Theme theme={activeTheme} mode={themeMode}>
-      <LayerProvider>
-        <MovixExperience themeMode={themeMode} onToggleTheme={toggleTheme} />
-      </LayerProvider>
-    </Theme>
+    <InternationalizationProvider locale="pt-BR" messages={{ 'pt-BR': ptBR }}>
+      <Theme theme={activeTheme} mode={themeMode}>
+        <LayerProvider>
+          <MovixExperience themeMode={themeMode} onToggleTheme={toggleTheme} />
+        </LayerProvider>
+      </Theme>
+    </InternationalizationProvider>
   );
 }

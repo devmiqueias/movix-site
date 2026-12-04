@@ -92,7 +92,7 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
               {data.audiences.title}
             </Heading>
             <Text type="body" color="secondary">
-              Selecione o seu tipo de loja para ver os fluxos e telas mais usados no seu balcão.
+              Gente que vende no balcão todo dia. Escolha o seu tipo de loja e veja as telas que você mais vai usar.
             </Text>
           </VStack>
 
@@ -106,33 +106,35 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
                   label={item.title}
                   isSelected={isSelected}
                   onChange={() => setSelectedIdx(idx)}
-                  padding={4}
+                  padding={3}
                   elevation={isSelected ? 'med' : 'none'}
                 >
-                  <VStack gap={2}>
-                    <HStack justify="between" align="center">
-                      <div
-                        style={{
-                          width: 36,
-                          height: 36,
-                          borderRadius: 9,
-                          background: isSelected
-                            ? 'var(--color-accent)'
-                            : 'var(--color-accent-muted)',
-                          color: isSelected
-                            ? 'var(--color-on-accent)'
-                            : 'var(--color-text-accent)',
-                          display: 'grid',
-                          placeItems: 'center',
-                        }}
-                      >
-                        <IconComp size={18} />
-                      </div>
-                      {isSelected && <Badge variant="yellow" label="Selecionado" />}
+                  <VStack gap={3}>
+                    {item.image && (
+                      <figure className="movix-photo movix-audience-photo">
+                        <img
+                          src={item.image}
+                          srcSet={getWebpSrcSet(item.image)}
+                          sizes="(max-width: 640px) 92vw, 290px"
+                          width={896}
+                          height={672}
+                          loading="lazy"
+                          alt=""
+                        />
+                      </figure>
+                    )}
+                    <HStack align="center" gap={2}>
+                        <span
+                          className="movix-audience-icon"
+                          data-selected={isSelected ? 'true' : 'false'}
+                          aria-hidden="true"
+                        >
+                          <IconComp size={16} />
+                        </span>
+                      <Heading level={3} style={{ fontSize: '1.08rem' }}>
+                        {item.title}
+                      </Heading>
                     </HStack>
-                    <Heading level={3} style={{ fontSize: '1.08rem' }}>
-                      {item.title}
-                    </Heading>
                     <Text type="supporting" color="secondary">
                       {item.text}
                     </Text>

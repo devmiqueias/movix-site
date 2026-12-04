@@ -11,6 +11,8 @@
 - **Tipografia:** `Overpass` variável (self-hosted em `fonts/`, licença OFL), `tabular-nums` em valores e `text-wrap: balance` em títulos.
 - **Modos de cor:** claro (padrão, como o app) e escuro, alternáveis no cabeçalho.
 - **Imagens:** capturas reais do Movix 2.12 numa loja de demonstração (1440×900 e 720×450 em webp; `img/movix-og.jpg` 1200×630).
+- **Pessoas:** fotos ilustrativas geradas com o Gemini (Agy) em 03/12/2026 (`img/pessoa-*.webp`, com versão `-720`): comerciantes brasileiros no balcão, luz natural, um toque de amarelo-sinal em objeto (avental, cesta, engradado), sem texto nem marcas. Ficam chapadas, cantos de 4px, sem sombra; legenda é uma faixa amarela no canto. O rodapé avisa que são ilustrativas; nunca usar uma foto dessas como depoimento ou cliente real.
+- **Pedido de orçamento** (`#orcamento`): formulário curto (nome e tipo de comércio obrigatórios) que monta a mensagem e abre o WhatsApp; nada é guardado no site. Ação principal à direita, "Copiar mensagem" à esquerda.
 
 ## Sistema de componentes (`@astryxdesign/core`)
 
