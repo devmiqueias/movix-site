@@ -155,7 +155,7 @@ p { margin: 0; text-wrap: pretty; }
 .perguntas details p { padding: 0 18px 18px; color: var(--texto-2); }
 
 /* ---------------------------------------------------------------- chamada */
-.chamada { background: var(--sinal); padding-block: clamp(48px, 3rem + 3vw, 88px); margin-bottom: var(--respiro); border-block: 3px solid var(--tinta); }
+.chamada { background: var(--sinal); padding: clamp(48px, 3rem + 3vw, 88px) 16px; margin-bottom: var(--respiro); border-block: 3px solid var(--tinta); }
 .chamada h2 { font-size: var(--texto-h2); font-weight: 900; max-width: 24ch; }
 .chamada p { margin-top: 12px; max-width: 60ch; font-size: 1.1rem; }
 

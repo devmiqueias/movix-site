@@ -11,6 +11,69 @@
         ],
         "createdAt": "2026-11-27T09:33:26.792Z",
         "reason": "Claude triage: filete amarelo de 8px fica só no topo, que já é reto (border-radius 0 0 4px 4px); só os cantos de baixo são arredondados"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "sistema-para-mercadinho/index.html"
+        ],
+        "createdAt": "2026-12-04T01:44:25.694Z",
+        "reason": "Claude, verificado em captura: a faixa .chamada tem padding clamp(48px…88px) 16px, que o detector estático não resolve"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "caderneta-de-fiado-digital/index.html"
+        ],
+        "createdAt": "2026-12-04T01:44:25.834Z",
+        "reason": "Claude, verificado em captura: a faixa .chamada tem padding clamp(48px…88px) 16px, que o detector estático não resolve"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "pdv-para-conveniencia/index.html"
+        ],
+        "createdAt": "2026-12-04T01:44:25.999Z",
+        "reason": "Claude, verificado em captura: a faixa .chamada tem padding clamp(48px…88px) 16px, que o detector estático não resolve"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "sistema-de-caixa-sem-internet/index.html"
+        ],
+        "createdAt": "2026-12-04T01:44:26.158Z",
+        "reason": "Claude, verificado em captura: a faixa .chamada tem padding clamp(48px…88px) 16px, que o detector estático não resolve"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "sistema-para-deposito-de-bebidas/index.html"
+        ],
+        "createdAt": "2026-12-04T01:44:26.357Z",
+        "reason": "Claude, verificado em captura: a faixa .chamada tem padding clamp(48px…88px) 16px, que o detector estático não resolve"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "sistema-para-distribuidora-de-bebidas/index.html"
+        ],
+        "createdAt": "2026-12-04T01:44:26.479Z",
+        "reason": "Claude, verificado em captura: a faixa .chamada tem padding clamp(48px…88px) 16px, que o detector estático não resolve"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "programa-de-fechamento-de-caixa/index.html"
+        ],
+        "createdAt": "2026-12-04T01:44:26.653Z",
+        "reason": "Claude, verificado em captura: a faixa .chamada tem padding clamp(48px…88px) 16px, que o detector estático não resolve"
       }
     ]
   }
