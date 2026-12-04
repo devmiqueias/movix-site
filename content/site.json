@@ -34,7 +34,7 @@
     "imageLabel": "Movix · Caixa (F2)",
     "person": {
       "image": "img/pessoa-dona-mercadinho.webp",
-      "alt": "Dona de mercadinho sorrindo no balcão do caixa enquanto passa um pacote de arroz no leitor de código de barras, com prateleiras organizadas ao fundo",
+      "alt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo",
       "caption": "No balcão de um mercadinho de bairro"
     }
   },
@@ -774,7 +774,7 @@
         "ctaTitle": "Tenha um caixa que não depende do sinal",
         "ctaText": "Mostramos o Movix funcionando com os seus produtos. Instalação e ativação realizadas por nossa equipe especializada.",
         "message": "Quero um sistema de caixa que funcione sem internet",
-        "imageAlt": "Dona de mercadinho sorrindo no balcão do caixa enquanto passa um pacote de arroz no leitor de código de barras, com prateleiras organizadas ao fundo"
+        "imageAlt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo"
       },
       {
         "slug": "caderneta-de-fiado-digital",
@@ -898,7 +898,7 @@
         "ctaTitle": "Feche o caixa sem diferença",
         "ctaText": "Veja o fechamento e o painel de lucro do Movix com os números da sua loja.",
         "message": "Quero ver o fechamento de caixa do Movix",
-        "imageAlt": "Dona de mercadinho sorrindo no balcão do caixa enquanto passa um pacote de arroz no leitor de código de barras, com prateleiras organizadas ao fundo"
+        "imageAlt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo"
       }
     ]
   }
