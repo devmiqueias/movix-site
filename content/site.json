@@ -413,7 +413,7 @@
     "title": "Peça uma demonstração e o valor para a sua loja",
     "intro": "Conte em um minuto como é o seu comércio. O botão abre o seu WhatsApp com a mensagem pronta para a equipe da Brantec, e a resposta vem com os valores do formato que combina com você.",
     "image": "img/pessoa-atendimento.webp",
-    "imageAlt": "Técnico mostrando o sistema no notebook ao dono de uma loja, os dois sorrindo no balcão",
+    "imageAlt": "Técnico mostrando a tela de caixa do Movix ao dono de um mercadinho, que segura um pacote de café ao lado do leitor de código de barras",
     "steps": [
       {
         "title": "Você conta como é a loja",
@@ -836,7 +836,7 @@
         "ctaTitle": "Aposente a caderneta de fiado",
         "ctaText": "Veja o controle de fiado do Movix funcionando com os clientes da sua loja.",
         "message": "Quero controlar o fiado da minha loja no Movix",
-        "imageAlt": "Técnico mostrando o sistema no notebook ao dono de uma loja, os dois sorrindo no balcão"
+        "imageAlt": "Técnico mostrando a tela de caixa do Movix ao dono de um mercadinho, que segura um pacote de café ao lado do leitor de código de barras"
       },
       {
         "slug": "programa-de-fechamento-de-caixa",
