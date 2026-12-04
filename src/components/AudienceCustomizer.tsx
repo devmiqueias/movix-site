@@ -35,7 +35,7 @@ const AUDIENCE_PROFILES = [
     image: 'img/movix-pdv-frente-de-caixa.webp',
     highlights: [
       'Leitura direta de etiquetas da balança (frios, pão, hortifruti)',
-      'Caderneta de fiado digital da vizinhança com limite por cliente',
+      'Crediário da vizinhança com limite por cliente, no lugar da caderneta',
       'Reposição inteligente antes de faltar produto na gôndola',
     ],
   },
@@ -47,7 +47,7 @@ const AUDIENCE_PROFILES = [
     highlights: [
       'Pedidos de entrega e comandas em aberto com cobrança em 1 clique',
       'Gelo, carvão e combos rápidos no balcão em dia de movimento',
-      'Controle de fiado e extrato organizado para bares e restaurantes',
+      'Crediário com extrato organizado para bares e restaurantes',
     ],
   },
   {

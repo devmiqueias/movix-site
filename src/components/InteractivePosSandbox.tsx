@@ -138,7 +138,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
     PIX: 'no PIX',
     DINHEIRO: `em dinheiro (troco de ${formatBrl(cashChange)})`,
     CARTAO: 'no cartão',
-    FIADO: `no fiado de ${demo.customer}`,
+    FIADO: `no crediário de ${demo.customer}`,
   };
 
   const waDemoUrl = buildWhatsappUrl(
@@ -302,7 +302,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
                             <SegmentedControlItem value="PIX" label="PIX" />
                             <SegmentedControlItem value="DINHEIRO" label="Dinheiro" />
                             <SegmentedControlItem value="CARTAO" label="Cartão" />
-                            <SegmentedControlItem value="FIADO" label="Fiado" />
+                            <SegmentedControlItem value="FIADO" label="Crediário" />
                           </SegmentedControl>
 
                           {method === 'DINHEIRO' && cartTotal > 0 && (
@@ -340,7 +340,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
                                 </Text>
                               </HStack>
                               <ProgressBar
-                                label="Limite de fiado"
+                                label="Limite de crédito"
                                 isLabelHidden
                                 value={debtPercent}
                                 max={100}
@@ -383,7 +383,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
                   <VStack gap={4} align="center" style={{ textAlign: 'center', paddingBlock: 20 }}>
                     <ShieldAlert size={44} color="var(--color-warning)" />
                     <Heading level={3} style={{ fontSize: '1.25rem' }}>
-                      Proteção de fiado ativada
+                      Limite de crédito protegido
                     </Heading>
                     <Text type="body" color="secondary" style={{ maxWidth: '38ch' }}>
                       {demo.customer} passaria a dever{' '}

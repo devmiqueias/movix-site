@@ -3,10 +3,10 @@
     "url": "https://devmiqueias.github.io/movix-site/",
     "name": "Movix PDV",
     "title": "Programa de caixa PDV que funciona sem internet | Movix",
-    "description": "Sistema PDV para mercadinho, distribuidora, depósito e conveniência: leitor, balança, PIX, fiado com limite, estoque e fechamento de caixa. Roda sem internet.",
+    "description": "Sistema PDV para mercadinho, distribuidora, depósito e conveniência: leitor, balança, PIX, crediário com limite, estoque e fechamento de caixa. Roda sem internet.",
     "keywords": "programa de caixa, sistema PDV, frente de caixa, sistema de caixa sem internet, PDV offline, sistema para mercadinho, sistema para mercearia, sistema para distribuidora de bebidas, sistema para depósito de bebidas, sistema para adega, PDV para conveniência, caderneta de fiado digital, controle de fiado, controle de estoque, fechamento de caixa, sangria e suprimento, PDV com balança, sistema de caixa para Windows, Movix",
     "shareTitle": "Movix PDV: o caixa da sua loja não para nem quando a internet cai",
-    "shareDescription": "Fila andando, fiado com limite, estoque em dia e caixa batendo no fim do turno. Sistema de caixa no computador da loja, instalado pela nossa equipe.",
+    "shareDescription": "Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. Sistema de caixa no computador da loja, instalado pela nossa equipe.",
     "shareImage": "img/movix-og.jpg",
     "googleVerification": "",
     "company": "Brantec"
@@ -21,13 +21,13 @@
     "titleBefore": "O caixa do seu",
     "titleHighlight": "mercadinho",
     "titleAfter": "não para nem quando a internet cai.",
-    "lead": "Fila andando, fiado com limite, estoque em dia e caixa batendo no fim do turno. O Movix roda no computador da loja, mesmo sem internet, e a nossa equipe instala e ensina tudo.",
+    "lead": "Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. O Movix roda no computador da loja, mesmo sem internet, e a nossa equipe instala e ensina tudo.",
     "cta": "Agendar demonstração",
     "ctaMessage": "Quero uma demonstração do Movix",
     "facts": [
       "Leitor e balança",
       "PIX e cartão",
-      "Fiado com limite"
+      "Crediário com limite"
     ],
     "image": "img/movix-pdv-frente-de-caixa.webp",
     "imageAlt": "Frente de caixa do Movix PDV: catálogo de produtos por categoria, carrinho com cerveja, gelo e carvão e total da venda em destaque",
@@ -49,7 +49,7 @@
     },
     {
       "value": "5 formas",
-      "label": "PIX, dinheiro, débito, crédito e fiado"
+      "label": "PIX, dinheiro, débito, crédito e crediário"
     },
     {
       "value": "Backup diário",
@@ -119,21 +119,21 @@
         "id": "pagamento",
         "key": "F9",
         "exit": "Saída Pagamento",
-        "title": "PIX, dinheiro, cartão e fiado na mesma tela",
+        "title": "PIX, dinheiro, cartão e crediário na mesma tela",
         "text": "Escolha a forma de pagamento, digite o valor recebido e o troco aparece na hora.",
         "ticks": [
-          "**Cinco formas de pagamento**: PIX, dinheiro com troco, débito, crédito e fiado.",
+          "**Cinco formas de pagamento**: PIX, dinheiro com troco, débito, crédito e crediário.",
           "**Comprovante** impresso ou em PDF com os dados da sua empresa."
         ],
         "image": "img/movix-pagamento-pix-dinheiro-cartao-fiado.webp",
         "label": "Pagamento (F9)",
-        "alt": "Tela de pagamento do sistema PDV Movix com PIX, dinheiro, débito, crédito e fiado, valor recebido e troco"
+        "alt": "Tela de pagamento do sistema PDV Movix com PIX, dinheiro, débito, crédito e crediário, valor recebido e troco"
       },
       {
         "id": "fiado",
         "key": "F10",
         "exit": "Saída Clientes",
-        "title": "Controle de fiado sem caderneta",
+        "title": "Crediário sem caderneta de fiado",
         "text": "Cada cliente tem limite, extrato e botão de receber. Você vê quem deve, quanto deve e desde quando.",
         "ticks": [
           "**Limite por cliente**: o caixa não passa do combinado sem a senha do administrador.",
@@ -141,21 +141,21 @@
         ],
         "image": "img/movix-clientes-fiado.webp",
         "label": "Clientes (F10)",
-        "alt": "Controle de fiado no Movix: lista de clientes com limite de crédito, saldo devedor e botões de receber e extrato"
+        "alt": "Tela Clientes e crediário do Movix: lista de clientes com limite de crédito, saldo devedor e botões de receber e extrato"
       },
       {
         "id": "extrato",
         "key": "F10",
-        "exit": "Extrato do fiado",
+        "exit": "Extrato do cliente",
         "title": "Cada compra e cada pagamento, em ordem",
         "text": "O extrato mostra a venda de origem, quem atendeu e o saldo atualizado. Acabou a discussão no balcão.",
         "ticks": [
-          "**Código da venda** em cada compra a prazo.",
+          "**Código da venda** em cada compra no crediário.",
           "**Pagamento parcial** com observação."
         ],
         "image": "img/movix-extrato-do-fiado.webp",
-        "label": "Extrato do fiado",
-        "alt": "Extrato do fiado de um cliente no Movix com compras a prazo e pagamento recebido"
+        "label": "Extrato do cliente",
+        "alt": "Extrato do cliente no Movix com compras no crediário e pagamento recebido"
       },
       {
         "id": "estoque",
@@ -193,7 +193,7 @@
         "text": "Lance o pedido da mesa ou da entrega, acompanhe o que está aberto e cobre no caixa quando o cliente pagar.",
         "ticks": [
           "**Pedidos abertos** com total e itens à vista.",
-          "**Cobrança no caixa** com um clique, inclusive no fiado."
+          "**Cobrança no caixa** com um clique, inclusive no crediário."
         ],
         "image": "img/movix-pedidos-comandas-entrega.webp",
         "label": "Pedidos (F3)",
@@ -204,7 +204,7 @@
         "key": "F2",
         "exit": "Fechamento de caixa",
         "title": "Turno fechado sem diferença",
-        "text": "Abertura com fundo de troco, sangria, suprimento e recebimentos de fiado: o sistema diz quanto dinheiro deve estar na gaveta.",
+        "text": "Abertura com fundo de troco, sangria, suprimento e recebimentos do crediário: o sistema diz quanto dinheiro deve estar na gaveta.",
         "ticks": [
           "**Vendas por forma de pagamento** no turno.",
           "**Histórico de caixas** para o administrador conferir."
@@ -248,7 +248,7 @@
       },
       {
         "title": "Senha do dono para exceções",
-        "text": "Desconto acima do permitido, cancelamento de venda e fiado acima do limite pedem a senha do administrador, válida uma única vez."
+        "text": "Desconto acima do permitido, cancelamento de venda e crediário acima do limite pedem a senha do administrador, válida uma única vez."
       },
       {
         "title": "Tela bloqueia sozinha",
@@ -274,14 +274,14 @@
     "items": [
       {
         "title": "Mercadinho e mercearia",
-        "text": "Passe as compras rápido com leitor e balança, controle o fiado da vizinhança e saiba o que repor antes de faltar na gôndola.",
+        "text": "Passe as compras rápido com leitor e balança, controle o crediário da vizinhança e saiba o que repor antes de faltar na gôndola.",
         "image": "img/pessoa-mercadinho.webp",
         "alt": "Comerciante pesando frios na balança do balcão de uma mercearia",
         "page": "sistema-para-mercadinho"
       },
       {
         "title": "Distribuidora de bebidas",
-        "text": "Lance pedidos para entrega, venda gelo e carvão no balcão e acompanhe o fiado de bares e restaurantes.",
+        "text": "Lance pedidos para entrega, venda gelo e carvão no balcão e acompanhe o crediário de bares e restaurantes.",
         "image": "img/pessoa-distribuidora.webp",
         "alt": "Rapaz segurando um engradado de bebidas numa distribuidora, com fardos ao fundo",
         "page": "sistema-para-distribuidora-de-bebidas"
@@ -339,11 +339,11 @@
     "items": [
       {
         "q": "O Movix funciona sem internet?",
-        "a": "Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nele. Se a internet cair ou oscilar, o caixa continua vendendo, recebendo fiado e fechando o turno normalmente."
+        "a": "Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nele. Se a internet cair ou oscilar, o caixa continua vendendo, recebendo o crediário e fechando o turno normalmente."
       },
       {
-        "q": "Como funciona o controle de fiado?",
-        "a": "Cada cliente tem limite, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador."
+        "q": "Como funciona o crediário (o fiado do balcão)?",
+        "a": "É o fiado do balcão, organizado: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador."
       },
       {
         "q": "Funciona com balança e leitor de código de barras?",
@@ -363,11 +363,11 @@
       },
       {
         "q": "Serve para distribuidora de bebidas e depósito?",
-        "a": "Sim. O Movix nasceu no balcão de distribuidora: pedidos para entrega, gelo e carvão, venda em quantidade, fiado de bares e restaurantes e estoque separado por gôndola, freezer e depósito."
+        "a": "Sim. O Movix nasceu no balcão de distribuidora: pedidos para entrega, gelo e carvão, venda em quantidade, crediário de bares e restaurantes e estoque separado por gôndola, freezer e depósito."
       },
       {
         "q": "Posso ter vários operadores de caixa?",
-        "a": "Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por turno. O operador não vê lucro, não muda preço e não passa do limite de fiado sem a senha do administrador."
+        "a": "Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por turno. O operador não vê lucro, não muda preço e não passa do limite de crédito sem a senha do administrador."
       },
       {
         "q": "Já tenho produtos cadastrados. Preciso digitar tudo de novo?",
@@ -400,12 +400,12 @@
     ]
   },
   "final": {
-    "title": "Coloque o caixa, o fiado e o estoque da sua loja em ordem.",
+    "title": "Coloque o caixa, o crediário e o estoque da sua loja em ordem.",
     "text": "Veja o Movix funcionando com os produtos do seu comércio antes de decidir. Fale direto com a equipe da Brantec.",
     "cta": "Agendar demonstração no WhatsApp"
   },
   "footer": {
-    "left": "Movix PDV · programa de caixa, fiado e estoque para o comércio de bairro · desenvolvido pela Brantec",
+    "left": "Movix PDV · programa de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec",
     "right": "Telas reais do Movix com dados de demonstração. Fotos de pessoas: imagens ilustrativas."
   },
   "quote": {
@@ -417,7 +417,7 @@
     "steps": [
       {
         "title": "Você conta como é a loja",
-        "text": "Tipo de comércio, quantos caixas e o que já usa hoje: balança, impressora, fiado ou entrega."
+        "text": "Tipo de comércio, quantos caixas e o que já usa hoje: balança, impressora, crediário (fiado) ou entrega."
       },
       {
         "title": "Mostramos o Movix com os seus produtos",
@@ -437,7 +437,7 @@
       "Outro tipo de comércio"
     ],
     "needs": [
-      "Controle de fiado",
+      "Crediário (fiado)",
       "Balança",
       "Leitor de código de barras",
       "Impressora de cupom",
@@ -456,11 +456,11 @@
         "slug": "sistema-para-mercadinho",
         "nav": "Sistema para mercadinho",
         "audience": "mercadinho e mercearia",
-        "title": "Sistema para mercadinho e mercearia com fiado | Movix PDV",
-        "description": "Sistema para mercadinho simples: caixa com leitor e balança, PIX, fiado com limite, estoque com alerta de reposição e fechamento de caixa. Roda sem internet.",
+        "title": "Sistema para mercadinho e mercearia com crediário | Movix PDV",
+        "description": "Sistema para mercadinho simples: caixa com leitor e balança, PIX, crediário com limite, estoque com alerta de reposição e fechamento de caixa. Roda sem internet.",
         "eyebrow": "Mercadinho e mercearia",
-        "h1": "Sistema para mercadinho: caixa rápido, fiado no controle e gôndola cheia",
-        "lead": "O Movix é o programa de caixa feito para o mercadinho de bairro. A compra passa no leitor ou na balança, o fiado da vizinhança tem limite e extrato, e o estoque avisa antes de faltar. Tudo no computador da loja, mesmo sem internet.",
+        "h1": "Sistema para mercadinho: caixa rápido, crediário no controle e gôndola cheia",
+        "lead": "O Movix é o programa de caixa feito para o mercadinho de bairro. A compra passa no leitor ou na balança, o crediário da vizinhança (o antigo fiado) tem limite e extrato, e o estoque avisa antes de faltar. Tudo no computador da loja, mesmo sem internet.",
         "image": "img/pessoa-mercadinho.webp",
         "painsTitle": "O que tira o sono de quem tem mercadinho",
         "pains": [
@@ -485,7 +485,7 @@
             "screen": "caixa"
           },
           {
-            "title": "Caderneta de fiado digital",
+            "title": "Crediário no lugar da caderneta",
             "text": "Limite por cliente, extrato em ordem e **recebimento em dinheiro, PIX ou cartão** que entra no caixa do dia.",
             "screen": "fiado"
           },
@@ -503,7 +503,7 @@
         "faq": [
           {
             "q": "O Movix é um sistema para mercadinho pequeno?",
-            "a": "Sim. Ele foi pensado para o comércio de bairro: um ou poucos caixas, balança, fiado e estoque de gôndola, num computador comum com Windows 10 ou 11."
+            "a": "Sim. Ele foi pensado para o comércio de bairro: um ou poucos caixas, balança, crediário e estoque de gôndola, num computador comum com Windows 10 ou 11."
           },
           {
             "q": "Funciona com a balança do meu mercadinho?",
@@ -528,10 +528,10 @@
         "nav": "Sistema para distribuidora de bebidas",
         "audience": "distribuidora de bebidas",
         "title": "Sistema para distribuidora de bebidas e entregas | Movix",
-        "description": "Sistema para distribuidora de bebidas: pedidos para entrega, fiado de bares e restaurantes, gelo e carvão no balcão e estoque de freezer. Funciona sem internet.",
+        "description": "Sistema para distribuidora de bebidas: pedidos para entrega, crediário de bares e restaurantes, gelo e carvão no balcão e estoque de freezer. Funciona sem internet.",
         "eyebrow": "Distribuidora de bebidas",
-        "h1": "Sistema para distribuidora de bebidas: entrega, balcão e fiado de bares",
-        "lead": "O Movix nasceu no balcão de distribuidora. Pedido de entrega aberto até o cliente pagar, gelo e carvão saindo rápido no sábado e o fiado de bares e restaurantes com extrato organizado, sem depender da internet.",
+        "h1": "Sistema para distribuidora de bebidas: entrega, balcão e crediário de bares",
+        "lead": "O Movix nasceu no balcão de distribuidora. Pedido de entrega aberto até o cliente pagar, gelo e carvão saindo rápido no sábado e o crediário de bares e restaurantes com extrato organizado, sem depender da internet.",
         "image": "img/pessoa-distribuidora.webp",
         "painsTitle": "O que complica a rotina da distribuidora",
         "pains": [
@@ -552,11 +552,11 @@
         "features": [
           {
             "title": "Pedidos para mesa e entrega",
-            "text": "Lance o pedido, acompanhe o que está aberto e **cobre no caixa com um clique**, inclusive no fiado.",
+            "text": "Lance o pedido, acompanhe o que está aberto e **cobre no caixa com um clique**, inclusive no crediário.",
             "screen": "pedidos"
           },
           {
-            "title": "Fiado de bares e restaurantes",
+            "title": "Crediário de bares e restaurantes",
             "text": "Limite por cliente, **extrato com a venda de origem** e recebimento parcial com observação.",
             "screen": "extrato"
           },
@@ -567,22 +567,22 @@
           },
           {
             "title": "Fechamento sem diferença",
-            "text": "Fundo de troco, sangria, suprimento e recebimentos de fiado: o sistema diz **quanto deve ter na gaveta**.",
+            "text": "Fundo de troco, sangria, suprimento e recebimentos do crediário: o sistema diz **quanto deve ter na gaveta**.",
             "screen": "fechamento"
           }
         ],
         "faq": [
           {
             "q": "O Movix controla pedidos para entrega?",
-            "a": "Sim. Os pedidos ficam abertos com itens e total até o cliente pagar, e a cobrança é feita no caixa com um clique, em qualquer forma de pagamento, inclusive no fiado."
+            "a": "Sim. Os pedidos ficam abertos com itens e total até o cliente pagar, e a cobrança é feita no caixa com um clique, em qualquer forma de pagamento, inclusive no crediário."
           },
           {
-            "q": "Dá para vender fiado para bares e restaurantes?",
+            "q": "Dá para vender no crediário (fiado) para bares e restaurantes?",
             "a": "Sim. Cada cliente tem limite, extrato com cada compra e pagamento, e vender acima do limite exige a senha do administrador."
           },
           {
             "q": "E se a internet cair no meio do movimento?",
-            "a": "O Movix roda no computador da distribuidora e não depende de internet para vender, receber fiado ou fechar o caixa."
+            "a": "O Movix roda no computador da distribuidora e não depende de internet para vender, receber o crediário ou fechar o caixa."
           }
         ],
         "ctaTitle": "Veja o Movix rodando na sua distribuidora",
@@ -629,14 +629,14 @@
           },
           {
             "title": "Venda rápida em quantidade",
-            "text": "Leitor de código de barras, busca pelo nome e **cinco formas de pagamento**: PIX, dinheiro, débito, crédito e fiado.",
+            "text": "Leitor de código de barras, busca pelo nome e **cinco formas de pagamento**: PIX, dinheiro, débito, crédito e crediário.",
             "screen": "pagamento"
           }
         ],
         "faq": [
           {
             "q": "Qual a diferença entre o Movix para depósito e para distribuidora?",
-            "a": "O sistema é o mesmo. No depósito e na adega o destaque costuma ser estoque por local e margem por produto; na distribuidora, pedidos para entrega e fiado de bares. Na demonstração mostramos o que pesa no seu caso."
+            "a": "O sistema é o mesmo. No depósito e na adega o destaque costuma ser estoque por local e margem por produto; na distribuidora, pedidos para entrega e crediário de bares. Na demonstração mostramos o que pesa no seu caso."
           },
           {
             "q": "Consigo ver a margem de cada bebida?",
@@ -719,10 +719,10 @@
         "nav": "Sistema de caixa sem internet",
         "audience": "quem precisa vender sem internet",
         "title": "Sistema de caixa que funciona sem internet | Movix PDV",
-        "description": "Programa de caixa PDV offline para Windows: vende, recebe fiado e fecha o caixa mesmo com a internet fora do ar. Dados no seu computador, com backup diário.",
+        "description": "Programa de caixa PDV offline para Windows: vende, recebe o crediário e fecha o caixa mesmo com a internet fora do ar. Dados no seu computador, com backup diário.",
         "eyebrow": "Caixa offline",
         "h1": "Sistema de caixa que funciona sem internet: a fila não espera o sinal voltar",
-        "lead": "Sistema na nuvem trava quando a internet cai, e no comércio de bairro ela cai. O Movix é instalado no computador da loja: vende, recebe fiado e fecha o caixa com ou sem internet, e guarda uma cópia de segurança todo dia.",
+        "lead": "Sistema na nuvem trava quando a internet cai, e no comércio de bairro ela cai. O Movix é instalado no computador da loja: vende, recebe o crediário e fecha o caixa com ou sem internet, e guarda uma cópia de segurança todo dia.",
         "image": "img/pessoa-dona-mercadinho.webp",
         "painsTitle": "O problema de depender da internet no caixa",
         "pains": [
@@ -747,7 +747,7 @@
             "screen": "caixa"
           },
           {
-            "title": "Fiado e recebimentos",
+            "title": "Crediário e recebimentos",
             "text": "Limite, extrato e recebimentos funcionam **com a internet fora do ar**.",
             "screen": "fiado"
           },
@@ -760,7 +760,7 @@
         "faq": [
           {
             "q": "O Movix precisa de internet para alguma coisa?",
-            "a": "Não para vender, receber fiado, controlar estoque ou fechar o caixa. A internet só é útil se você quiser enviar a cópia de segurança para a pasta da sua nuvem."
+            "a": "Não para vender, receber o crediário, controlar estoque ou fechar o caixa. A internet só é útil se você quiser enviar a cópia de segurança para a pasta da sua nuvem."
           },
           {
             "q": "Onde ficam os meus dados?",
@@ -778,19 +778,19 @@
       },
       {
         "slug": "caderneta-de-fiado-digital",
-        "nav": "Caderneta de fiado digital",
-        "audience": "controle de fiado",
-        "title": "Caderneta de fiado digital com limite e extrato | Movix",
-        "description": "Troque a caderneta de papel: controle de fiado com limite por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.",
-        "eyebrow": "Controle de fiado",
-        "h1": "Caderneta de fiado digital: quem deve, quanto deve e desde quando",
-        "lead": "O fiado é o que segura o cliente da vizinhança, e também o que mais some na caderneta de papel. No Movix, cada cliente tem limite, extrato com cada compra e cada pagamento, e o recebimento entra direto no caixa do dia.",
+        "nav": "Crediário (caderneta de fiado)",
+        "audience": "controle do crediário (fiado)",
+        "title": "Crediário: a caderneta de fiado digital, com limite e extrato | Movix",
+        "description": "Troque a caderneta de fiado pelo crediário do Movix: limite de crédito por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.",
+        "eyebrow": "Crediário",
+        "h1": "Crediário no lugar da caderneta de fiado: quem deve, quanto deve e desde quando",
+        "lead": "O fiado é o que segura o cliente da vizinhança, e também o que mais some na caderneta de papel. No Movix ele vira crediário: cada cliente tem limite de crédito, extrato com cada compra e cada pagamento, e o recebimento entra direto no caixa do dia.",
         "image": "img/pessoa-atendimento.webp",
         "painsTitle": "Por que a caderneta de papel dá prejuízo",
         "pains": [
           {
             "title": "Anotação perdida",
-            "text": "Folha rasgada, letra que ninguém entende, conta que não fecha. No Movix, cada compra a prazo tem o código da venda."
+            "text": "Folha rasgada, letra que ninguém entende, conta que não fecha. No Movix, cada compra no crediário tem o código da venda."
           },
           {
             "title": "Cliente passando do limite",
@@ -801,7 +801,7 @@
             "text": "\"Eu já paguei isso!\" O extrato mostra a compra, quem atendeu e o saldo atualizado, em ordem."
           }
         ],
-        "featuresTitle": "Como funciona o fiado no Movix",
+        "featuresTitle": "Como funciona o crediário no Movix",
         "features": [
           {
             "title": "Limite por cliente",
@@ -834,8 +834,8 @@
           }
         ],
         "ctaTitle": "Aposente a caderneta de fiado",
-        "ctaText": "Veja o controle de fiado do Movix funcionando com os clientes da sua loja.",
-        "message": "Quero controlar o fiado da minha loja no Movix",
+        "ctaText": "Veja o crediário do Movix funcionando com os clientes da sua loja.",
+        "message": "Quero organizar o crediário (fiado) da minha loja no Movix",
         "imageAlt": "Técnico mostrando a tela de caixa do Movix ao dono de um mercadinho, que segura um pacote de café ao lado do leitor de código de barras"
       },
       {
@@ -846,7 +846,7 @@
         "description": "Abra e feche o caixa com fundo de troco, sangria e suprimento, saiba quanto deve ter na gaveta e acompanhe o lucro real da loja com DRE simplificado.",
         "eyebrow": "Fechamento de caixa",
         "h1": "Programa de fechamento de caixa: turno fechado sem diferença e lucro de verdade",
-        "lead": "Faturar não é lucrar. O Movix fecha cada turno com fundo de troco, sangria, suprimento e recebimentos de fiado, diz quanto dinheiro deve estar na gaveta e mostra o lucro do dia, da semana e do mês.",
+        "lead": "Faturar não é lucrar. O Movix fecha cada turno com fundo de troco, sangria, suprimento e recebimentos do crediário, diz quanto dinheiro deve estar na gaveta e mostra o lucro do dia, da semana e do mês.",
         "image": "img/pessoa-dona-mercadinho.webp",
         "painsTitle": "Quando o caixa não bate",
         "pains": [
@@ -877,14 +877,14 @@
           },
           {
             "title": "Pagamentos separados",
-            "text": "PIX, dinheiro, débito, crédito e fiado **somados separadamente** para a conferência.",
+            "text": "PIX, dinheiro, débito, crédito e crediário **somados separadamente** para a conferência.",
             "screen": "pagamento"
           }
         ],
         "faq": [
           {
             "q": "O Movix mostra quanto deve ter na gaveta?",
-            "a": "Sim. Com o fundo de troco, as vendas em dinheiro, a sangria, o suprimento e os recebimentos de fiado, o sistema calcula o valor esperado na gaveta."
+            "a": "Sim. Com o fundo de troco, as vendas em dinheiro, a sangria, o suprimento e os recebimentos do crediário, o sistema calcula o valor esperado na gaveta."
           },
           {
             "q": "Consigo ver os caixas fechados antes?",

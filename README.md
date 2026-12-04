@@ -14,8 +14,8 @@ O site combina uma aplicação interativa em **React 19 + TypeScript + Vite** co
 
 - **UI & Design System:** `@astryxdesign/core` (`v0.7.17`) + tema local customizado **`movix`** (`src/themes/movix/`) estendendo `@astryxdesign/theme-neutral`, com a identidade **Sinalização** do app Movix 2.12 (amarelo-sinal `#FFD200`, tinta `#111111`, placas chapadas com cantos de 3–4px, fonte `Overpass` hospedada localmente, modo claro por padrão e escuro alternável, atalhos `F1`–`F10`).
 - **Apresentação & Conversão:**
-  - **Hero focado em proposta de valor:** placa principal do Movix com CTA direto para WhatsApp e vitrine interativa de telas reais (`Caixa`, `Pagamento`, `Fiado`, `Estoque`, `Lucro`) com ampliação em `Lightbox`.
-  - **Demonstração rápida do caixa (`F2`):** simulação direta de 1 clique por produto (sem formulários ou campos extras), com cálculo instantâneo de total, troco em dinheiro e trava de limite no fiado, direcionando para agendamento no WhatsApp.
+  - **Hero focado em proposta de valor:** placa principal do Movix com CTA direto para WhatsApp e vitrine interativa de telas reais (`Caixa`, `Pagamento`, `Crediário`, `Estoque`, `Lucro`) com ampliação em `Lightbox`.
+  - **Demonstração rápida do caixa (`F2`):** simulação direta de 1 clique por produto (sem formulários ou campos extras), com cálculo instantâneo de total, troco em dinheiro e trava de limite no crediário, direcionando para agendamento no WhatsApp.
   - **Percurso tela a tela, personalizador por tipo de loja, galeria real com zoom, segurança, planos e FAQ em acordeão.**
 - **Ponte CMS `/admin` + SEO Estático:** o `template/index.html` recebe os dados de `content/site.json` via `admin/render.js`, gerando `index.html` (com meta tags, Open Graph, JSON-LD e fallback semântico de SEO para indexadores sem JS), `sitemap.xml` e `robots.txt`. A aplicação React lê `#movix-site-data` diretamente do HTML, de modo que qualquer edição publicada pelo `/admin` atualiza o site automaticamente sem precisar rodar build em Node.
 
