@@ -1,29 +1,29 @@
 # Movix PDV
 
-> Sistema PDV para mercadinho, distribuidora, depósito e conveniência: leitor, balança, PIX, fiado com limite, estoque e fechamento de caixa. Roda sem internet.
+> Sistema PDV para mercadinho, distribuidora, depósito e conveniência: leitor, balança, PIX, crediário com limite, estoque e fechamento de caixa. Roda sem internet.
 
-Fila andando, fiado com limite, estoque em dia e caixa batendo no fim do turno. O Movix roda no computador da loja, mesmo sem internet, e a nossa equipe instala e ensina tudo. Desenvolvido pela Brantec. Contato pelo WhatsApp (73) 97400-7373.
+Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. O Movix roda no computador da loja, mesmo sem internet, e a nossa equipe instala e ensina tudo. Desenvolvido pela Brantec. Contato pelo WhatsApp (73) 97400-7373.
 
 ## Páginas
 
 - [Página inicial](https://devmiqueias.github.io/movix-site/): Programa de caixa PDV que funciona sem internet | Movix
-- [Sistema para mercadinho](https://devmiqueias.github.io/movix-site/sistema-para-mercadinho/): Sistema para mercadinho simples: caixa com leitor e balança, PIX, fiado com limite, estoque com alerta de reposição e fechamento de caixa. Roda sem internet.
-- [Sistema para distribuidora de bebidas](https://devmiqueias.github.io/movix-site/sistema-para-distribuidora-de-bebidas/): Sistema para distribuidora de bebidas: pedidos para entrega, fiado de bares e restaurantes, gelo e carvão no balcão e estoque de freezer. Funciona sem internet.
+- [Sistema para mercadinho](https://devmiqueias.github.io/movix-site/sistema-para-mercadinho/): Sistema para mercadinho simples: caixa com leitor e balança, PIX, crediário com limite, estoque com alerta de reposição e fechamento de caixa. Roda sem internet.
+- [Sistema para distribuidora de bebidas](https://devmiqueias.github.io/movix-site/sistema-para-distribuidora-de-bebidas/): Sistema para distribuidora de bebidas: pedidos para entrega, crediário de bares e restaurantes, gelo e carvão no balcão e estoque de freezer. Funciona sem internet.
 - [Sistema para depósito de bebidas e adega](https://devmiqueias.github.io/movix-site/sistema-para-deposito-de-bebidas/): Sistema para depósito de bebidas e adega: venda por unidade ou em quantidade, estoque de freezer e depósito, margem por produto e fechamento de caixa.
 - [PDV para conveniência](https://devmiqueias.github.io/movix-site/pdv-para-conveniencia/): PDV para conveniência: atendimento rápido com leitor, PIX e cartão, turnos de caixa com sangria e suprimento e tela que bloqueia sozinha. Funciona sem internet.
-- [Sistema de caixa sem internet](https://devmiqueias.github.io/movix-site/sistema-de-caixa-sem-internet/): Programa de caixa PDV offline para Windows: vende, recebe fiado e fecha o caixa mesmo com a internet fora do ar. Dados no seu computador, com backup diário.
-- [Caderneta de fiado digital](https://devmiqueias.github.io/movix-site/caderneta-de-fiado-digital/): Troque a caderneta de papel: controle de fiado com limite por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.
+- [Sistema de caixa sem internet](https://devmiqueias.github.io/movix-site/sistema-de-caixa-sem-internet/): Programa de caixa PDV offline para Windows: vende, recebe o crediário e fecha o caixa mesmo com a internet fora do ar. Dados no seu computador, com backup diário.
+- [Crediário (caderneta de fiado)](https://devmiqueias.github.io/movix-site/caderneta-de-fiado-digital/): Troque a caderneta de fiado pelo crediário do Movix: limite de crédito por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.
 - [Fechamento de caixa e lucro](https://devmiqueias.github.io/movix-site/programa-de-fechamento-de-caixa/): Abra e feche o caixa com fundo de troco, sangria e suprimento, saiba quanto deve ter na gaveta e acompanhe o lucro real da loja com DRE simplificado.
 
 ## Perguntas frequentes
 
 ### O Movix funciona sem internet?
 
-Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nele. Se a internet cair ou oscilar, o caixa continua vendendo, recebendo fiado e fechando o turno normalmente.
+Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nele. Se a internet cair ou oscilar, o caixa continua vendendo, recebendo o crediário e fechando o turno normalmente.
 
-### Como funciona o controle de fiado?
+### Como funciona o crediário (o fiado do balcão)?
 
-Cada cliente tem limite, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador.
+É o fiado do balcão, organizado: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador.
 
 ### Funciona com balança e leitor de código de barras?
 
@@ -43,11 +43,11 @@ Sim. Produtos "feitos na hora", como lanche, porção e açaí, vendem sem confe
 
 ### Serve para distribuidora de bebidas e depósito?
 
-Sim. O Movix nasceu no balcão de distribuidora: pedidos para entrega, gelo e carvão, venda em quantidade, fiado de bares e restaurantes e estoque separado por gôndola, freezer e depósito.
+Sim. O Movix nasceu no balcão de distribuidora: pedidos para entrega, gelo e carvão, venda em quantidade, crediário de bares e restaurantes e estoque separado por gôndola, freezer e depósito.
 
 ### Posso ter vários operadores de caixa?
 
-Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por turno. O operador não vê lucro, não muda preço e não passa do limite de fiado sem a senha do administrador.
+Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por turno. O operador não vê lucro, não muda preço e não passa do limite de crédito sem a senha do administrador.
 
 ### Já tenho produtos cadastrados. Preciso digitar tudo de novo?
 

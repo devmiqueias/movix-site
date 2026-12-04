@@ -97,7 +97,7 @@ const LABELS = {
   imageAlt: 'Descrição da imagem (Google e leitores de tela)', alt: 'Descrição da imagem (Google e leitores de tela)', imageLabel: 'Rótulo da moldura',
   value: 'Valor', label: 'Rótulo', eyebrow: 'Placa da seção', intro: 'Introdução', steps: 'Paradas do percurso', id: 'Âncora (sem espaços)',
   key: 'Tecla', exit: 'Placa', text: 'Texto', ticks: 'Itens (use **negrito**)', items: 'Itens', caption: 'Legenda', price: 'Preço', period: 'Período',
-  note: 'Observação', customer: 'Cliente do fiado (exemplo)', customerDebt: 'Quanto ele já deve (ex.: 139,47)', customerLimit: 'Limite de fiado dele (ex.: 300,00)',
+  note: 'Observação', customer: 'Cliente do crediário (exemplo)', customerDebt: 'Quanto ele já deve (ex.: 139,47)', customerLimit: 'Limite de crédito dele (ex.: 300,00)',
   person: 'Foto de pessoa', businessTypes: 'Tipos de comércio', needs: 'O que a loja precisa (caixas de marcar)',
   submit: 'Texto do botão de enviar', messageIntro: 'Início da mensagem no WhatsApp', privacy: 'Aviso de privacidade',
   products: 'Produtos', unit: 'Unidade (UN ou KG)', featured: 'Destacar este plano', tag: 'Selo', q: 'Pergunta', a: 'Resposta', left: 'Texto à esquerda', right: 'Texto à direita',
