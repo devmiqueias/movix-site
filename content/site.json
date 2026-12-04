@@ -4,7 +4,7 @@
     "name": "Movix PDV",
     "title": "Programa de caixa PDV que funciona sem internet | Movix",
     "description": "Sistema PDV para mercadinho, distribuidora, depósito e conveniência: leitor, balança, PIX, crediário com limite, estoque e fechamento de caixa. Roda sem internet.",
-    "keywords": "programa de caixa, sistema PDV, frente de caixa, sistema de caixa sem internet, PDV offline, sistema para mercadinho, sistema para mercearia, sistema para distribuidora de bebidas, sistema para depósito de bebidas, sistema para adega, PDV para conveniência, caderneta de fiado digital, controle de fiado, controle de estoque, fechamento de caixa, sangria e suprimento, PDV com balança, sistema de caixa para Windows, Movix",
+    "keywords": "programa de caixa, sistema PDV, frente de caixa, sistema de caixa sem internet, PDV offline, sistema para mercadinho, sistema para mercearia, sistema para distribuidora de bebidas, sistema para depósito de bebidas, sistema para adega, PDV para conveniência, crediário, venda a prazo, limite de crédito, caderneta de fiado digital, controle de fiado, controle de estoque, fechamento de caixa, sangria e suprimento, PDV com balança, sistema de caixa para Windows, Movix",
     "shareTitle": "Movix PDV: o caixa da sua loja não para nem quando a internet cai",
     "shareDescription": "Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. Sistema de caixa no computador da loja, instalado pela nossa equipe.",
     "shareImage": "img/movix-og.jpg",
@@ -133,7 +133,7 @@
         "id": "fiado",
         "key": "F10",
         "exit": "Saída Clientes",
-        "title": "Crediário sem caderneta de fiado",
+        "title": "Crediário sem caderneta de papel",
         "text": "Cada cliente tem limite, extrato e botão de receber. Você vê quem deve, quanto deve e desde quando.",
         "ticks": [
           "**Limite por cliente**: o caixa não passa do combinado sem a senha do administrador.",
@@ -342,8 +342,8 @@
         "a": "Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nele. Se a internet cair ou oscilar, o caixa continua vendendo, recebendo o crediário e fechando o turno normalmente."
       },
       {
-        "q": "Como funciona o crediário (o fiado do balcão)?",
-        "a": "É o fiado do balcão, organizado: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador."
+        "q": "Como funciona o crediário?",
+        "a": "É a venda a prazo do balcão, organizada: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador."
       },
       {
         "q": "Funciona com balança e leitor de código de barras?",
@@ -417,7 +417,7 @@
     "steps": [
       {
         "title": "Você conta como é a loja",
-        "text": "Tipo de comércio, quantos caixas e o que já usa hoje: balança, impressora, crediário (fiado) ou entrega."
+        "text": "Tipo de comércio, quantos caixas e o que já usa hoje: balança, impressora, venda a prazo ou entrega."
       },
       {
         "title": "Mostramos o Movix com os seus produtos",
@@ -437,7 +437,7 @@
       "Outro tipo de comércio"
     ],
     "needs": [
-      "Crediário (fiado)",
+      "Crediário (venda a prazo)",
       "Balança",
       "Leitor de código de barras",
       "Impressora de cupom",
@@ -460,7 +460,7 @@
         "description": "Sistema para mercadinho simples: caixa com leitor e balança, PIX, crediário com limite, estoque com alerta de reposição e fechamento de caixa. Roda sem internet.",
         "eyebrow": "Mercadinho e mercearia",
         "h1": "Sistema para mercadinho: caixa rápido, crediário no controle e gôndola cheia",
-        "lead": "O Movix é o programa de caixa feito para o mercadinho de bairro. A compra passa no leitor ou na balança, o crediário da vizinhança (o antigo fiado) tem limite e extrato, e o estoque avisa antes de faltar. Tudo no computador da loja, mesmo sem internet.",
+        "lead": "O Movix é o programa de caixa feito para o mercadinho de bairro. A compra passa no leitor ou na balança, o crediário da vizinhança tem limite de crédito e extrato, e o estoque avisa antes de faltar. Tudo no computador da loja, mesmo sem internet.",
         "image": "img/pessoa-mercadinho.webp",
         "painsTitle": "O que tira o sono de quem tem mercadinho",
         "pains": [
@@ -469,7 +469,7 @@
             "text": "Procurar preço, somar na calculadora e contar troco deixa o cliente esperando. No Movix, bipou, apareceu: o total fica grande na tela e a venda fecha com F9."
           },
           {
-            "title": "Fiado que some na caderneta",
+            "title": "Conta a prazo que some na caderneta",
             "text": "Página rasgada, anotação ilegível, discussão no balcão. Cada cliente passa a ter limite, extrato com cada compra e recebimento parcial."
           },
           {
@@ -540,7 +540,7 @@
             "text": "O pedido anotado no papel some entre o telefone e o entregador. No Movix, os pedidos abertos ficam na tela, com itens e total."
           },
           {
-            "title": "Fiado de bar sem controle",
+            "title": "Conta de bar sem controle",
             "text": "O bar compra a semana inteira e paga quando dá. Cada cliente tem limite, extrato com o código de cada venda e pagamento parcial."
           },
           {
@@ -577,7 +577,7 @@
             "a": "Sim. Os pedidos ficam abertos com itens e total até o cliente pagar, e a cobrança é feita no caixa com um clique, em qualquer forma de pagamento, inclusive no crediário."
           },
           {
-            "q": "Dá para vender no crediário (fiado) para bares e restaurantes?",
+            "q": "Dá para vender a prazo para bares e restaurantes?",
             "a": "Sim. Cada cliente tem limite, extrato com cada compra e pagamento, e vender acima do limite exige a senha do administrador."
           },
           {
@@ -778,13 +778,13 @@
       },
       {
         "slug": "caderneta-de-fiado-digital",
-        "nav": "Crediário (caderneta de fiado)",
-        "audience": "controle do crediário (fiado)",
-        "title": "Crediário: a caderneta de fiado digital, com limite e extrato | Movix",
-        "description": "Troque a caderneta de fiado pelo crediário do Movix: limite de crédito por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.",
+        "nav": "Crediário e limite de crédito",
+        "audience": "controle do crediário",
+        "title": "Crediário com limite de crédito e extrato: a caderneta digital | Movix",
+        "description": "Troque a caderneta de papel pelo crediário do Movix: limite de crédito por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.",
         "eyebrow": "Crediário",
-        "h1": "Crediário no lugar da caderneta de fiado: quem deve, quanto deve e desde quando",
-        "lead": "O fiado é o que segura o cliente da vizinhança, e também o que mais some na caderneta de papel. No Movix ele vira crediário: cada cliente tem limite de crédito, extrato com cada compra e cada pagamento, e o recebimento entra direto no caixa do dia.",
+        "h1": "Crediário no lugar da caderneta de papel: quem deve, quanto deve e desde quando",
+        "lead": "Vender a prazo é o que segura o cliente da vizinhança, e também o que mais some na caderneta de papel. No crediário do Movix, cada cliente tem limite de crédito, extrato com cada compra e cada pagamento, e o recebimento entra direto no caixa do dia.",
         "image": "img/pessoa-atendimento.webp",
         "painsTitle": "Por que a caderneta de papel dá prejuízo",
         "pains": [
@@ -833,9 +833,9 @@
             "a": "Sim. O extrato lista cada compra com o código da venda, cada pagamento e o saldo atualizado."
           }
         ],
-        "ctaTitle": "Aposente a caderneta de fiado",
+        "ctaTitle": "Aposente a caderneta de papel",
         "ctaText": "Veja o crediário do Movix funcionando com os clientes da sua loja.",
-        "message": "Quero organizar o crediário (fiado) da minha loja no Movix",
+        "message": "Quero organizar o crediário da minha loja no Movix",
         "imageAlt": "Técnico mostrando a tela de caixa do Movix ao dono de um mercadinho, que segura um pacote de café ao lado do leitor de código de barras"
       },
       {

@@ -12,7 +12,7 @@ Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do tu
 - [Sistema para depósito de bebidas e adega](https://devmiqueias.github.io/movix-site/sistema-para-deposito-de-bebidas/): Sistema para depósito de bebidas e adega: venda por unidade ou em quantidade, estoque de freezer e depósito, margem por produto e fechamento de caixa.
 - [PDV para conveniência](https://devmiqueias.github.io/movix-site/pdv-para-conveniencia/): PDV para conveniência: atendimento rápido com leitor, PIX e cartão, turnos de caixa com sangria e suprimento e tela que bloqueia sozinha. Funciona sem internet.
 - [Sistema de caixa sem internet](https://devmiqueias.github.io/movix-site/sistema-de-caixa-sem-internet/): Programa de caixa PDV offline para Windows: vende, recebe o crediário e fecha o caixa mesmo com a internet fora do ar. Dados no seu computador, com backup diário.
-- [Crediário (caderneta de fiado)](https://devmiqueias.github.io/movix-site/caderneta-de-fiado-digital/): Troque a caderneta de fiado pelo crediário do Movix: limite de crédito por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.
+- [Crediário e limite de crédito](https://devmiqueias.github.io/movix-site/caderneta-de-fiado-digital/): Troque a caderneta de papel pelo crediário do Movix: limite de crédito por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.
 - [Fechamento de caixa e lucro](https://devmiqueias.github.io/movix-site/programa-de-fechamento-de-caixa/): Abra e feche o caixa com fundo de troco, sangria e suprimento, saiba quanto deve ter na gaveta e acompanhe o lucro real da loja com DRE simplificado.
 
 ## Perguntas frequentes
@@ -21,9 +21,9 @@ Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do tu
 
 Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nele. Se a internet cair ou oscilar, o caixa continua vendendo, recebendo o crediário e fechando o turno normalmente.
 
-### Como funciona o crediário (o fiado do balcão)?
+### Como funciona o crediário?
 
-É o fiado do balcão, organizado: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador.
+É a venda a prazo do balcão, organizada: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador.
 
 ### Funciona com balança e leitor de código de barras?
 
