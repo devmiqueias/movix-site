@@ -17,6 +17,7 @@ import {
   MessageCircle,
   Check,
   Expand,
+  ArrowRight,
 } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl, getWebpSrcSet } from '../utils/siteData';
@@ -183,6 +184,15 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
                       target="_blank"
                       rel="noopener noreferrer"
                     />
+                    {selectedItem.page && (
+                      <Button
+                        label={`Movix para ${selectedItem.title}`}
+                        variant="secondary"
+                        size="lg"
+                        icon={<ArrowRight size={17} />}
+                        href={`${selectedItem.page}/`}
+                      />
+                    )}
                   </HStack>
                 </VStack>
 

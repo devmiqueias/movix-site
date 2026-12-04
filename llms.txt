@@ -1,0 +1,78 @@
+# Movix PDV
+
+> Sistema PDV para mercadinho, distribuidora, depósito e conveniência: leitor, balança, PIX, fiado com limite, estoque e fechamento de caixa. Roda sem internet.
+
+Fila andando, fiado com limite, estoque em dia e caixa batendo no fim do turno. O Movix roda no computador da loja, mesmo sem internet, e a nossa equipe instala e ensina tudo. Desenvolvido pela Brantec. Contato pelo WhatsApp (73) 97400-7373.
+
+## Páginas
+
+- [Página inicial](https://devmiqueias.github.io/movix-site/): Programa de caixa PDV que funciona sem internet | Movix
+- [Sistema para mercadinho](https://devmiqueias.github.io/movix-site/sistema-para-mercadinho/): Sistema para mercadinho simples: caixa com leitor e balança, PIX, fiado com limite, estoque com alerta de reposição e fechamento de caixa. Roda sem internet.
+- [Sistema para distribuidora de bebidas](https://devmiqueias.github.io/movix-site/sistema-para-distribuidora-de-bebidas/): Sistema para distribuidora de bebidas: pedidos para entrega, fiado de bares e restaurantes, gelo e carvão no balcão e estoque de freezer. Funciona sem internet.
+- [Sistema para depósito de bebidas e adega](https://devmiqueias.github.io/movix-site/sistema-para-deposito-de-bebidas/): Sistema para depósito de bebidas e adega: venda por unidade ou em quantidade, estoque de freezer e depósito, margem por produto e fechamento de caixa.
+- [PDV para conveniência](https://devmiqueias.github.io/movix-site/pdv-para-conveniencia/): PDV para conveniência: atendimento rápido com leitor, PIX e cartão, turnos de caixa com sangria e suprimento e tela que bloqueia sozinha. Funciona sem internet.
+- [Sistema de caixa sem internet](https://devmiqueias.github.io/movix-site/sistema-de-caixa-sem-internet/): Programa de caixa PDV offline para Windows: vende, recebe fiado e fecha o caixa mesmo com a internet fora do ar. Dados no seu computador, com backup diário.
+- [Caderneta de fiado digital](https://devmiqueias.github.io/movix-site/caderneta-de-fiado-digital/): Troque a caderneta de papel: controle de fiado com limite por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.
+- [Fechamento de caixa e lucro](https://devmiqueias.github.io/movix-site/programa-de-fechamento-de-caixa/): Abra e feche o caixa com fundo de troco, sangria e suprimento, saiba quanto deve ter na gaveta e acompanhe o lucro real da loja com DRE simplificado.
+
+## Perguntas frequentes
+
+### O Movix funciona sem internet?
+
+Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nele. Se a internet cair ou oscilar, o caixa continua vendendo, recebendo fiado e fechando o turno normalmente.
+
+### Como funciona o controle de fiado?
+
+Cada cliente tem limite, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador.
+
+### Funciona com balança e leitor de código de barras?
+
+Sim. O leitor funciona como teclado e a balança é lida pela porta serial, com o botão "Configurar automaticamente". Produtos por quilo também entram pela etiqueta da balança, e peso digitado à mão pelo operador pede a senha do administrador. Informe o modelo da sua balança no pedido de orçamento.
+
+### Imprime comprovante na impressora de cupom?
+
+Sim. O comprovante sai em impressora térmica de 80 mm ou 58 mm instalada no Windows, ou pode ser salvo em PDF, com os dados da sua empresa, os itens, o total e o troco.
+
+### O Movix emite nota fiscal (NFC-e)?
+
+Ainda não. Hoje o Movix emite comprovante não fiscal. Se a sua loja precisa emitir NFC-e, marque isso no pedido de orçamento para conversarmos antes de você contratar.
+
+### Serve para lanchonete e açaiteria?
+
+Sim. Produtos "feitos na hora", como lanche, porção e açaí, vendem sem conferir estoque, e o açaí self-service é pesado na balança descontando o copo. Adicionais, observação por item e via da cozinha ainda não existem.
+
+### Serve para distribuidora de bebidas e depósito?
+
+Sim. O Movix nasceu no balcão de distribuidora: pedidos para entrega, gelo e carvão, venda em quantidade, fiado de bares e restaurantes e estoque separado por gôndola, freezer e depósito.
+
+### Posso ter vários operadores de caixa?
+
+Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por turno. O operador não vê lucro, não muda preço e não passa do limite de fiado sem a senha do administrador.
+
+### Já tenho produtos cadastrados. Preciso digitar tudo de novo?
+
+Não necessariamente. O Movix importa o catálogo de uma planilha CSV, que abre no Excel, e mostra uma prévia antes de gravar. A entrada de mercadoria pelo XML da nota fiscal ainda não existe.
+
+### Como são a instalação e o treinamento?
+
+A instalação e a ativação são realizadas por nossa equipe especializada, no computador da loja. No primeiro acesso, a Lia apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe.
+
+### E se eu precisar de ajuda depois?
+
+O suporte é direto com a Brantec pelo WhatsApp. Dentro do Movix, o menu Ajuda e suporte reabre o guia, lista os atalhos de teclado e leva ao WhatsApp com um clique.
+
+### Meus dados ficam seguros?
+
+Os dados ficam no seu computador, com backup automático e cópia extra para a pasta que você escolher: pendrive, HD externo ou a pasta da sua nuvem. Cada pessoa entra com a própria senha e a tela bloqueia sozinha quando o caixa fica parado.
+
+### E se eu trocar de computador ou formatar?
+
+A licença é assinada digitalmente e vale para o computador em que foi ativada. Para trocar de máquina ou depois de formatar, chame a Brantec no WhatsApp: nossa equipe especializada faz a nova ativação.
+
+### Qual computador eu preciso?
+
+Um computador com Windows 10 ou 11. A tela foi desenhada para monitores comuns de caixa, de 1366×768 em diante.
+
+### Quanto custa o Movix?
+
+Depende do formato: plano mensal, plano anual ou licença vitalícia. Preencha o pedido de orçamento nesta página e a Brantec responde no WhatsApp com os valores para a sua loja, sem compromisso.
