@@ -8,6 +8,7 @@ import { Button } from '@astryxdesign/core/Button';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Collapsible, CollapsibleGroup } from '@astryxdesign/core/Collapsible';
 import { Divider } from '@astryxdesign/core/Divider';
+import { Link } from '@astryxdesign/core/Link';
 import { useToast } from '@astryxdesign/core/Toast';
 import type { ReactNode } from 'react';
 import { Check, ClipboardList, Copy, MessageCircle, Sparkles, Phone } from 'lucide-react';
@@ -255,6 +256,17 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
               {data.footer.right}
             </Text>
           </HStack>
+          {data.segments && data.segments.items.length > 0 && (
+            <nav aria-label="O Movix para cada comércio" style={{ paddingTop: 'var(--spacing-3)' }}>
+              <HStack gap={4} wrap="wrap">
+                {data.segments.items.map((s) => (
+                  <Link key={s.slug} href={`${s.slug}/`} type="supporting" color="secondary" hasUnderline>
+                    {s.nav}
+                  </Link>
+                ))}
+              </HStack>
+            </nav>
+          )}
         </div>
       </footer>
     </>

@@ -73,7 +73,7 @@
     </section>
     <section>
       <h2>{{audiences.title}}</h2>
-      {{#audiences.items}}<h3>{{title}}</h3><p>{{text}}</p>
+      {{#audiences.items}}<h3>{{title}}</h3><p>{{text}}{{#page}} <a href="{{page}}/">Ver o Movix para {{title}}</a>{{/page}}</p>
       {{/audiences.items}}
     </section>
     <section>
@@ -95,6 +95,7 @@
     </section>
     <footer>
       <p>{{footer.left}}</p>
+      {{#segmentLinks.length}}<nav aria-label="O Movix para cada comércio"><ul>{{#segmentLinks}}<li><a href="{{slug}}/">{{nav}}</a></li>{{/segmentLinks}}</ul></nav>{{/segmentLinks.length}}
       <p>{{footer.right}}</p>
     </footer>
   </div>

@@ -698,12 +698,21 @@
     width: 100%;
   }
 
+  /* Celular: a tela do caixa desce para baixo da foto e só encosta na borda dela,
+     para não cobrir o rosto da dona nem o leitor de código de barras */
   @media (max-width: 640px) {
+    .movix-hero-people {
+      padding-bottom: 0;
+    }
     .movix-hero-photo {
       width: 100%;
     }
     .movix-hero-screen {
-      width: 72%;
+      position: relative;
+      display: block;
+      width: 84%;
+      margin-top: -28px;
+      margin-left: 8px;
     }
   }
 

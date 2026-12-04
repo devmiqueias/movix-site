@@ -24,6 +24,7 @@ const el = (tag, attrs = {}, ...kids) => {
 let token = '';
 let data = null;          // conteúdo em edição
 let template = '';
+let segmentTemplate = '';
 let dirty = false;
 const uploads = new Map(); // caminho no repositório → { base64, url }
 
@@ -64,7 +65,7 @@ async function login(t, remember) {
   const repo = await ghJson('');
   if (!repo.permissions?.push) throw new Error('Esta chave não tem permissão de escrita no repositório do site.');
   saveToken(token, remember);
-  [template, data] = await Promise.all([ghRaw('template/index.html'), ghRaw('content/site.json').then(JSON.parse)]);
+  [template, segmentTemplate, data] = await Promise.all([ghRaw('template/index.html'), ghRaw('template/segmento.html'), ghRaw('content/site.json').then(JSON.parse)]);
   $('#link-site').href = data.site.url;
   $('#login').hidden = true;
   $('#app').hidden = false;
@@ -100,9 +101,12 @@ const LABELS = {
   person: 'Foto de pessoa', businessTypes: 'Tipos de comércio', needs: 'O que a loja precisa (caixas de marcar)',
   submit: 'Texto do botão de enviar', messageIntro: 'Início da mensagem no WhatsApp', privacy: 'Aviso de privacidade',
   products: 'Produtos', unit: 'Unidade (UN ou KG)', featured: 'Destacar este plano', tag: 'Selo', q: 'Pergunta', a: 'Resposta', left: 'Texto à esquerda', right: 'Texto à direita',
+  slug: 'Endereço (sem espaços)', nav: 'Nome curto (links e trilha)', audience: 'Público ("Perguntas sobre o Movix para…")', h1: 'Título da página',
+  painsTitle: 'Título das dores', pains: 'Dores do comerciante', featuresTitle: 'Título dos recursos', features: 'Recursos', screen: 'Tela (âncora do percurso)',
+  ctaTitle: 'Título da chamada', ctaText: 'Texto da chamada', page: 'Página de busca (endereço)',
 };
 const LIMITS = { title: 65, description: 160, shareTitle: 70, shareDescription: 200, imageAlt: 160, alt: 160 };
-const LONG = new Set(['description', 'lead', 'text', 'intro', 'note', 'a', 'shareDescription', 'keywords', 'privacy']);
+const LONG = new Set(['description', 'lead', 'text', 'intro', 'note', 'a', 'shareDescription', 'keywords', 'privacy', 'ctaText']);
 const TABS = [
   ['site', 'SEO e Google', 'Como o site aparece no Google e ao ser compartilhado. Título até ~60 caracteres, descrição até ~155.'],
   ['contact', 'Contato', 'Todos os botões do site abrem o WhatsApp com a mensagem escolhida.'],
@@ -116,6 +120,7 @@ const TABS = [
   ['plans', 'Como contratar', 'Formatos de contratação. O site não mostra valores: cada botão leva ao pedido de orçamento com o plano já marcado.'],
   ['quote', 'Orçamento', 'Formulário que monta a mensagem e abre o WhatsApp. Nada fica guardado no site. Fotos de pessoas são ilustrativas.'],
   ['faq', 'Perguntas', 'Aparecem no Google como perguntas frequentes.'],
+  ['segments', 'Páginas de busca', 'Uma página por busca do comerciante (ex.: sistema para mercadinho). Endereço só com minúsculas e hífen; Tela = âncora de uma parada do percurso (caixa, pagamento, fiado, extrato, estoque, painel, pedidos, fechamento).'],
   ['final', 'Chamada final', ''],
   ['footer', 'Rodapé', ''],
   ['_status', 'Publicações', ''],
@@ -268,7 +273,7 @@ function alertMsg(text) {
 $('#btn-preview').addEventListener('click', () => {
   const errs = validate(data);
   showErrors(errs);
-  const files = buildSite(template, data, today());
+  const files = buildSite(template, data, today(), segmentTemplate);
   // Base no endereço publicado: imagens e fontes vêm do site; imagens novas ainda não enviadas usam a cópia local
   const site = data.site.url.endsWith('/') ? data.site.url : data.site.url + '/';
   let html = files['index.html']
@@ -301,7 +306,7 @@ async function publish() {
   const btn = $('#btn-publish');
   btn.disabled = true; btn.textContent = 'Publicando…';
   try {
-    const files = buildSite(template, data, today());
+    const files = buildSite(template, data, today(), segmentTemplate);
     files['content/site.json'] = JSON.stringify(data, null, 2) + '\n';
     const ref = await ghJson(`/git/ref/heads/${BRANCH}`);
     const head = await ghJson(`/git/commits/${ref.object.sha}`);

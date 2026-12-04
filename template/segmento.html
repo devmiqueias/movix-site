@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{seg.title}}</title>
+<meta name="description" content="{{seg.description}}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="{{site.company}}">
+<meta name="theme-color" content="#FFD200">
+<link rel="canonical" href="{{seg.url}}">
+<link rel="icon" href="{{root}}img/movix-icone.svg" type="image/svg+xml">
+<link rel="icon" href="{{root}}img/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="{{root}}fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="{{site.name}}">
+<meta property="og:title" content="{{seg.title}}">
+<meta property="og:description" content="{{seg.description}}">
+<meta property="og:url" content="{{seg.url}}">
+<meta property="og:image" content="{{site.shareImageAbs}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="{{root}}css/segmento.css">
+<script type="application/ld+json">
+{{{seg.jsonld}}}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="faixa">
+  <div class="largura faixa-linha">
+    <a class="marca" href="{{root}}" aria-label="{{site.name}}: página inicial">
+      <img src="{{root}}img/movix-icone.svg" width="34" height="34" alt=""><span>movix</span>
+    </a>
+    <nav class="faixa-nav" aria-label="Principal">
+      <a href="{{root}}#tour">Ver o sistema</a>
+      <a href="{{root}}#faq">Perguntas</a>
+      <a class="botao botao-tinta" href="{{root}}#orcamento">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <nav class="largura trilha" aria-label="Você está em">
+    <a href="{{root}}">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">{{seg.nav}}</span>
+  </nav>
+
+  <section class="largura topo">
+    <div class="topo-texto">
+      <h1>{{seg.h1}}</h1>
+      <p class="lead">{{seg.lead}}</p>
+      <div class="acoes">
+        <a class="botao botao-sinal" href="{{root}}#orcamento">Pedir orçamento</a>
+        <a class="botao botao-contorno" href="{{seg.whatsapp}}" rel="noopener">Falar no WhatsApp</a>
+      </div>
+      <ul class="fatos">
+        {{#strip}}<li><strong>{{value}}</strong> {{label}}</li>
+        {{/strip}}
+      </ul>
+    </div>
+    <figure class="topo-foto">
+      <img src="{{root}}{{seg.image}}" {{#seg.srcset}}srcset="{{seg.srcset}}" sizes="(max-width: 860px) 100vw, 560px" {{/seg.srcset}}width="896" height="1120" alt="{{seg.imageAlt}}" fetchpriority="high">
+    </figure>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="dores">
+    <h2 id="dores">{{seg.painsTitle}}</h2>
+    <ul class="placas placas-3">
+      {{#seg.pains}}<li class="placa"><h3>{{title}}</h3><p>{{text}}</p></li>
+      {{/seg.pains}}
+    </ul>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="solucao">
+    <h2 id="solucao">{{seg.featuresTitle}}</h2>
+    <div class="recursos">
+      {{#seg.features}}<article class="recurso">
+        {{#image}}<img src="{{root}}{{image}}" {{#srcset}}srcset="{{srcset}}" sizes="(max-width: 860px) 100vw, 520px" {{/srcset}}width="1440" height="900" alt="{{alt}}" loading="lazy">{{/image}}
+        <div>
+          <h3>{{title}}</h3>
+          <p>{{{textHtml}}}</p>
+        </div>
+      </article>
+      {{/seg.features}}
+    </div>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="como">
+    <h2 id="como">Como começar</h2>
+    <ol class="passos">
+      {{#quote.steps}}<li><strong>{{title}}</strong><span>{{text}}</span></li>
+      {{/quote.steps}}
+    </ol>
+    <p class="nota">{{plans.intro}}</p>
+  </section>
+
+  {{#seg.faq.length}}<section class="largura bloco" aria-labelledby="perguntas">
+    <h2 id="perguntas">Perguntas sobre o Movix para {{seg.audience}}</h2>
+    <div class="perguntas">
+      {{#seg.faq}}<details{{#first}} open{{/first}}><summary>{{q}}</summary><p>{{a}}</p></details>
+      {{/seg.faq}}
+    </div>
+  </section>{{/seg.faq.length}}
+
+  <section class="chamada" aria-labelledby="chamada">
+    <div class="largura">
+      <h2 id="chamada">{{seg.ctaTitle}}</h2>
+      <p>{{seg.ctaText}}</p>
+      <div class="acoes">
+        <a class="botao botao-tinta" href="{{root}}#orcamento">Pedir orçamento</a>
+        <a class="botao botao-contorno-tinta" href="{{seg.whatsapp}}" rel="noopener">WhatsApp {{contact.phoneDisplay}}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="outros">
+    <h2 id="outros">O Movix também é para</h2>
+    <ul class="links-segmentos">
+      {{#seg.related}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>
+      {{/seg.related}}
+    </ul>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="largura">
+    <p>{{footer.left}}</p>
+    <ul class="links-segmentos links-rodape">
+      <li><a href="{{root}}">Página inicial</a></li>
+      {{#segmentLinks}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>
+      {{/segmentLinks}}
+    </ul>
+    <p class="nota">{{footer.right}}</p>
+  </div>
+</footer>
+</body>
+</html>

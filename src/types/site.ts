@@ -86,6 +86,14 @@ export interface SimpleCardItem {
 export interface AudienceItem extends SimpleCardItem {
   image?: string;
   alt?: string;
+  /** Endereço da página de busca deste público (ex.: sistema-para-mercadinho). */
+  page?: string;
+}
+
+/** Página de busca gerada de template/segmento.html; o React só usa o endereço e o nome. */
+export interface SegmentPage {
+  slug: string;
+  nav: string;
 }
 
 export interface QuoteStep {
@@ -172,5 +180,9 @@ export interface SiteContent {
   footer: {
     left: string;
     right: string;
+  };
+  segments?: {
+    title: string;
+    items: SegmentPage[];
   };
 }
