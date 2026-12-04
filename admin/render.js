@@ -38,6 +38,7 @@ export function buildView(data) {
   d.tour.firstLabel = d.tour.steps[0]?.label || '';
   d.tour.firstImage = d.tour.steps[0]?.image || '';
   d.plans.items.forEach((p) => { p.link = waLink(d.contact.whatsapp, p.message); });
+  if (d.quote) d.quote.link = waLink(d.contact.whatsapp, d.quote.messageIntro || d.contact.message);
   // Versão de 720 px (celular) ao lado de cada .webp: o navegador escolhe pelo tamanho da tela
   const srcset = (img) => (/\.webp$/i.test(img || '') ? `${img.replace(/\.webp$/i, '-720.webp')} 720w, ${img} 1440w` : '');
   d.hero.srcset = srcset(d.hero.image);
@@ -172,6 +173,14 @@ export function validate(data) {
   if (String(data.contact.whatsapp).replace(/\D/g, '').length < 12) errs.push('WhatsApp com DDI e DDD, só números (ex.: 5573974007373).');
   if (!data.tour.steps.length) errs.push('O percurso precisa de ao menos uma tela.');
   data.tour.steps.forEach((s, i) => { req(s.title, `Percurso ${i + 1}: título`); req(s.image, `Percurso ${i + 1}: imagem`); req(s.alt, `Percurso ${i + 1}: descrição da imagem`); });
+  if (data.hero.person?.image) req(data.hero.person.alt, 'Topo: descrição da foto de pessoa');
+  (data.audiences.items || []).forEach((a, i) => { if (a.image) req(a.alt, `Para quem ${i + 1}: descrição da foto`); });
+  if (data.quote) {
+    req(data.quote.title, 'Orçamento: título');
+    req(data.quote.submit, 'Orçamento: texto do botão de enviar');
+    if (data.quote.image) req(data.quote.imageAlt, 'Orçamento: descrição da foto');
+    if (!(data.quote.businessTypes || []).filter((t) => String(t).trim()).length) errs.push('Orçamento: informe ao menos um tipo de comércio.');
+  }
   return errs;
 }
 

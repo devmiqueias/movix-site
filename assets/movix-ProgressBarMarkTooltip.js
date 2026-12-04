@@ -1,1 +1,1 @@
-import{n as e,t}from"./movix-app.js";var n=e();function r({content:e,children:r}){return(0,n.jsx)(t,{content:e,placement:`above`,focusTrigger:`always`,children:r})}export{r as default};
+import{H as e}from"./movix-app.js";import{vt as t}from"./movix-focusOutline.stylex.js";var n=t();function r({content:t,children:r}){return(0,n.jsx)(e,{content:t,placement:`above`,focusTrigger:`always`,children:r})}export{r as default};

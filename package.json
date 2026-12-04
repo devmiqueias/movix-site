@@ -5,7 +5,8 @@
     "build": "vite build && node build.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs"
+    "astryx": "node node_modules/@astryxdesign/cli/clients/cli/bin/astryx.mjs",
+    "test": "node --test tests/*.test.ts"
   },
   "dependencies": {
     "@astryxdesign/core": "^0.7.17",

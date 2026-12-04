@@ -1,18 +1,15 @@
-import { useState } from 'react';
 import { Card } from '@astryxdesign/core/Card';
 import { VStack } from '@astryxdesign/core/VStack';
 import { HStack } from '@astryxdesign/core/HStack';
 import { Grid } from '@astryxdesign/core/Grid';
 import { Badge } from '@astryxdesign/core/Badge';
 import { Text } from '@astryxdesign/core/Text';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
 import {
   Check,
   Expand,
   Keyboard,
   MessageCircle,
   Play,
-  ShieldCheck,
   WifiOff,
   HardDriveDownload,
   CreditCard,
@@ -25,14 +22,6 @@ interface HeroSectionProps {
   onOpenLightbox: (imageSrc: string) => void;
 }
 
-interface HeroPreviewTab {
-  id: string;
-  label: string;
-  image: string;
-  alt: string;
-  caption: string;
-}
-
 const STRIP_ICONS = [WifiOff, Keyboard, CreditCard, HardDriveDownload];
 
 export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
@@ -41,27 +30,8 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
     data.hero.ctaMessage || data.contact.message,
   );
 
-  const previewTabs: HeroPreviewTab[] = [
-    {
-      id: 'caixa',
-      label: 'Caixa',
-      image: data.hero.image,
-      alt: data.hero.imageAlt,
-      caption: data.hero.imageLabel || 'Movix · Caixa (F2)',
-    },
-    ...data.tour.steps
-      .filter((s) => ['pagamento', 'fiado', 'estoque', 'painel'].includes(s.id))
-      .map((s) => ({
-        id: s.id,
-        label: s.id === 'painel' ? 'Lucro' : s.label.split(' ')[0],
-        image: s.image,
-        alt: s.alt,
-        caption: `Movix · ${s.label}`,
-      })),
-  ];
-
-  const [activeTabId, setActiveTabId] = useState(previewTabs[0]?.id || 'caixa');
-  const activeTab = previewTabs.find((t) => t.id === activeTabId) || previewTabs[0];
+  // Sem caminho de imagem (ex.: apagado no painel), o topo volta a mostrar só a tela do caixa
+  const person = data.hero.person?.image ? data.hero.person : undefined;
 
   return (
     <section id="inicio" className="movix-hero">
@@ -119,77 +89,54 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
               </VStack>
             </div>
 
-            {/* Right: Clean Real Product Preview with Screen Switcher */}
-            <VStack gap={3}>
-              <div className="movix-stage-wrap">
-                <div className="movix-stage-card">
-                  <div className="movix-window-bar">
-                    <HStack align="center" gap={2}>
-                      <div className="movix-window-dots" aria-hidden="true">
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-                      <Text type="label" weight="semibold">
-                        {activeTab.caption}
-                      </Text>
-                    </HStack>
-                    <Text type="supporting" color="inherit">
-                      Windows 10 e 11
-                    </Text>
-                  </div>
+            {/* Direita: gente de verdade no balcão, com a tela real do caixa ao lado */}
+            <div className="movix-hero-people">
+              {person && (
+                <figure className="movix-photo movix-hero-photo">
+                  <img
+                    src={person.image}
+                    srcSet={getWebpSrcSet(person.image)}
+                    sizes="(max-width: 980px) 92vw, 640px"
+                    width={1264}
+                    height={848}
+                    fetchPriority="high"
+                    alt={person.alt}
+                  />
+                  {person.caption && <figcaption>{person.caption}</figcaption>}
+                </figure>
+              )}
 
-                  <div
-                    className="movix-shot-viewport"
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Ampliar tela: ${activeTab.caption}`}
-                    onClick={() => onOpenLightbox(activeTab.image)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onOpenLightbox(activeTab.image);
-                      }
-                    }}
-                  >
-                    <img
-                      key={activeTab.image}
-                      src={activeTab.image}
-                      srcSet={getWebpSrcSet(activeTab.image)}
-                      sizes="(max-width: 980px) 92vw, 680px"
-                      width={1440}
-                      height={900}
-                      fetchPriority="high"
-                      alt={activeTab.alt}
-                    />
-                    <span className="movix-shot-zoom-pill">
-                      <Expand size={13} />
-                      Ampliar tela
-                    </span>
-                  </div>
-                </div>
-              </div>
-
-              <HStack align="center" justify="between" gap={2} wrap="wrap">
-                <SegmentedControl
-                  label="Alternar tela real do Movix"
-                  size="md"
-                  value={activeTabId}
-                  onChange={setActiveTabId}
-                >
-                  {previewTabs.map((tab) => (
-                    <SegmentedControlItem key={tab.id} value={tab.id} label={tab.label} />
-                  ))}
-                </SegmentedControl>
-
-                <HStack align="center" gap={1.5}>
-                  <ShieldCheck size={15} color="var(--color-icon-accent)" />
-                  <Text type="supporting" color="secondary">
-                    Telas reais do sistema
-                  </Text>
-                </HStack>
-              </HStack>
-            </VStack>
+              <button
+                type="button"
+                className={person ? 'movix-hero-screen' : 'movix-hero-screen movix-hero-screen-solo'}
+                aria-label={`Ampliar tela real: ${data.hero.imageLabel}. ${data.hero.imageAlt}`}
+                onClick={() => onOpenLightbox(data.hero.image)}
+              >
+                <span className="movix-hero-screen-band">
+                  <span>
+                    {(data.hero.imageLabel || '').split(/\s*·\s*/).map((part, i) => (
+                      <span key={part + i}>
+                        {i > 0 && (
+                          <span className="movix-sep" aria-hidden="true">
+                            ·
+                          </span>
+                        )}
+                        {part}
+                      </span>
+                    ))}
+                  </span>
+                  <Expand size={13} aria-hidden="true" />
+                </span>
+                <img
+                  src={data.hero.image}
+                  srcSet={getWebpSrcSet(data.hero.image)}
+                  sizes="(max-width: 980px) 70vw, 340px"
+                  width={1440}
+                  height={900}
+                  alt={data.hero.imageAlt}
+                />
+              </button>
+            </div>
           </div>
 
           {/* 4-Benefit Proof Strip */}

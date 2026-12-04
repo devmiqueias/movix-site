@@ -1,0 +1,1 @@
+import{S as e,W as t,w as n,x as r}from"./movix-VelocityTracker.js";import{C as i,w as a}from"./movix-focusOutline.stylex.js";function o(o,s={}){if(!e()&&!t(o))return null;if(!(s.touchRelease===!0||r()))return{duration:0,easing:`linear`};o!=null&&a();let c=o==null?i.curve:n(o,i.curve);return{duration:i.durationMs,easing:`cubic-bezier(${c.join(`, `)})`}}export{o as t};

@@ -21,7 +21,7 @@
     "titleBefore": "O caixa do seu",
     "titleHighlight": "mercadinho",
     "titleAfter": "vendendo rápido, até sem internet.",
-    "lead": "Movix é o sistema PDV que junta frente de caixa, fiado, estoque, pedidos e fechamento de caixa. Instala no computador da loja e funciona offline.",
+    "lead": "Movix é o sistema PDV que junta frente de caixa, fiado, estoque, pedidos e fechamento de caixa. Fica no computador da loja e roda mesmo sem internet.",
     "cta": "Agendar demonstração",
     "ctaMessage": "Quero uma demonstração do Movix",
     "facts": [
@@ -31,7 +31,12 @@
     ],
     "image": "img/movix-pdv-frente-de-caixa.webp",
     "imageAlt": "Frente de caixa do Movix PDV: catálogo de produtos por categoria, carrinho com cerveja, gelo e carvão e total da venda em destaque",
-    "imageLabel": "Movix · Caixa (F2)"
+    "imageLabel": "Movix · Caixa (F2)",
+    "person": {
+      "image": "img/pessoa-dona-mercadinho.webp",
+      "alt": "Dona de mercadinho com lenço na cabeça passando um pacote de grãos no leitor de código de barras e conversando com uma cliente no balcão do caixa",
+      "caption": "No balcão de um mercadinho de bairro"
+    }
   },
   "strip": [
     {
@@ -259,7 +264,7 @@
       },
       {
         "title": "Licença presa à máquina",
-        "text": "A ativação é assinada digitalmente e vinculada ao computador. Copiar o programa para outro PC não funciona."
+        "text": "A ativação é assinada digitalmente e vinculada ao computador da loja: a licença vale só para a máquina ativada pela nossa equipe."
       }
     ]
   },
@@ -269,31 +274,39 @@
     "items": [
       {
         "title": "Mercadinho e mercearia",
-        "text": "Caixa rápido, balança, fiado da vizinhança e estoque de gôndola."
+        "text": "Caixa rápido, balança, fiado da vizinhança e estoque de gôndola.",
+        "image": "img/pessoa-mercadinho.webp",
+        "alt": "Comerciante pesando frios na balança do balcão de uma mercearia"
       },
       {
         "title": "Distribuidora de bebidas",
-        "text": "Pedidos para entrega, gelo e carvão, fiado de bares e restaurantes."
+        "text": "Pedidos para entrega, gelo e carvão, fiado de bares e restaurantes.",
+        "image": "img/pessoa-distribuidora.webp",
+        "alt": "Rapaz segurando um engradado de bebidas numa distribuidora, com fardos ao fundo"
       },
       {
         "title": "Depósito e adega",
-        "text": "Venda em quantidade, controle de freezer e depósito, margem por produto."
+        "text": "Venda em quantidade, controle de freezer e depósito, margem por produto.",
+        "image": "img/pessoa-deposito.webp",
+        "alt": "Mulher conferindo o estoque com uma prancheta entre caixas e o freezer de um depósito"
       },
       {
         "title": "Conveniência",
-        "text": "Atendimento rápido com PIX e cartão, turnos de caixa e sangria."
+        "text": "Atendimento rápido com PIX e cartão, turnos de caixa e sangria.",
+        "image": "img/pessoa-conveniencia.webp",
+        "alt": "Atendente de loja de conveniência entregando a maquininha de cartão ao cliente"
       }
     ]
   },
   "plans": {
     "eyebrow": "Como contratar",
     "title": "Escolha o formato que cabe na sua loja",
-    "intro": "Mostramos o Movix funcionando com os produtos da sua loja e passamos os valores do formato ideal para você. Instalação, ativação e suporte pela Brantec em todos.",
+    "intro": "Mostramos o Movix funcionando com os produtos da sua loja e passamos os valores do formato ideal para você. Em todos os formatos, instalação, ativação e suporte são realizados por nossa equipe especializada.",
     "items": [
       {
         "name": "Mensal",
         "note": "Para começar sem investimento alto e pagar mês a mês.",
-        "cta": "Pedir valores no WhatsApp",
+        "cta": "Pedir orçamento deste plano",
         "message": "Quero saber os valores do Movix no plano mensal",
         "featured": false,
         "tag": ""
@@ -301,7 +314,7 @@
       {
         "name": "Anual",
         "note": "Um ano de uso com condição melhor que o mensal.",
-        "cta": "Pedir valores no WhatsApp",
+        "cta": "Pedir orçamento deste plano",
         "message": "Quero saber os valores do Movix no plano anual",
         "featured": true,
         "tag": "Mais escolhido"
@@ -309,7 +322,7 @@
       {
         "name": "Vitalícia",
         "note": "Pague uma vez e use para sempre neste computador.",
-        "cta": "Pedir valores no WhatsApp",
+        "cta": "Pedir orçamento deste plano",
         "message": "Quero saber os valores da licença vitalícia do Movix",
         "featured": false,
         "tag": ""
@@ -325,28 +338,60 @@
         "a": "Sim. O Movix roda no computador da loja e guarda os dados nele. A internet pode cair que o caixa continua vendendo, recebendo fiado e fechando o turno."
       },
       {
-        "q": "O Movix controla fiado?",
-        "a": "Sim. Cada cliente tem limite de fiado, extrato com as compras e os pagamentos e botão de receber. Vender acima do limite ou mudar o limite exige a senha do administrador."
+        "q": "Como funciona o controle de fiado?",
+        "a": "Cada cliente tem limite, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador."
       },
       {
         "q": "Funciona com balança e leitor de código de barras?",
-        "a": "Sim. O leitor de código de barras funciona como teclado e a balança é lida pela porta serial. Produtos por quilo (frios, pão, carnes) também entram pela etiqueta da balança."
+        "a": "Sim. O leitor funciona como teclado e a balança é lida pela porta serial, com o botão \"Configurar automaticamente\". Produtos por quilo também entram pela etiqueta da balança, e peso digitado à mão pelo operador pede a senha do administrador. Informe o modelo da sua balança no pedido de orçamento."
+      },
+      {
+        "q": "Imprime comprovante na impressora de cupom?",
+        "a": "Sim. O comprovante sai em impressora térmica de 80 mm ou 58 mm instalada no Windows, ou pode ser salvo em PDF, com os dados da sua empresa, os itens, o total e o troco."
+      },
+      {
+        "q": "O Movix emite nota fiscal (NFC-e)?",
+        "a": "Ainda não. Hoje o Movix emite comprovante não fiscal. Se a sua loja precisa emitir NFC-e, marque isso no pedido de orçamento para conversarmos antes de você contratar."
+      },
+      {
+        "q": "Serve para lanchonete e açaiteria?",
+        "a": "Sim. Produtos \"feitos na hora\", como lanche, porção e açaí, vendem sem conferir estoque, e o açaí self-service é pesado na balança descontando o copo. Adicionais, observação por item e via da cozinha ainda não existem."
       },
       {
         "q": "Serve para distribuidora de bebidas e depósito?",
-        "a": "Sim. O Movix nasceu no balcão de distribuidora: pedidos para entrega, gelo e carvão, venda em quantidade, fiado de bares e restaurantes e controle de estoque por gôndola, freezer e depósito."
+        "a": "Sim. O Movix nasceu no balcão de distribuidora: pedidos para entrega, gelo e carvão, venda em quantidade, fiado de bares e restaurantes e estoque separado por gôndola, freezer e depósito."
+      },
+      {
+        "q": "Posso ter vários operadores de caixa?",
+        "a": "Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por turno. O operador não vê lucro, não muda preço e não passa do limite de fiado sem a senha do administrador."
+      },
+      {
+        "q": "Já tenho produtos cadastrados. Preciso digitar tudo de novo?",
+        "a": "Não necessariamente. O Movix importa o catálogo de uma planilha CSV, que abre no Excel, e mostra uma prévia antes de gravar. A entrada de mercadoria pelo XML da nota fiscal ainda não existe."
+      },
+      {
+        "q": "Como são a instalação e o treinamento?",
+        "a": "A instalação e a ativação são realizadas por nossa equipe especializada, no computador da loja. No primeiro acesso, a Lia apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe."
+      },
+      {
+        "q": "E se eu precisar de ajuda depois?",
+        "a": "O suporte é direto com a Brantec pelo WhatsApp. Dentro do Movix, o menu Ajuda e suporte reabre o guia, lista os atalhos de teclado e leva ao WhatsApp com um clique."
       },
       {
         "q": "Meus dados ficam seguros?",
-        "a": "Os dados ficam no seu computador, com backup automático e cópia extra para pendrive, HD externo ou pasta da nuvem. Cada pessoa entra com usuário e senha, e o operador de caixa só faz o que o administrador permitir."
+        "a": "Os dados ficam no seu computador, com backup automático e cópia extra para a pasta que você escolher: pendrive, HD externo ou a pasta da sua nuvem. Cada pessoa entra com a própria senha e a tela bloqueia sozinha quando o caixa fica parado."
       },
       {
-        "q": "Como contratar o Movix?",
-        "a": "Você escolhe entre plano mensal, plano anual ou licença vitalícia. Chame a Brantec no WhatsApp: mostramos o sistema funcionando com os produtos da sua loja e passamos os valores do formato ideal para você."
+        "q": "E se eu trocar de computador?",
+        "a": "A licença é assinada digitalmente e vale para o computador em que foi ativada. Para trocar de máquina, fale com a Brantec: nossa equipe especializada faz a nova ativação."
       },
       {
         "q": "Qual computador eu preciso?",
         "a": "Um computador com Windows 10 ou 11. A tela foi desenhada para monitores comuns de caixa, de 1366×768 em diante."
+      },
+      {
+        "q": "Quanto custa o Movix?",
+        "a": "Depende do formato: plano mensal, plano anual ou licença vitalícia. Preencha o pedido de orçamento nesta página e a Brantec responde no WhatsApp com os valores para a sua loja."
       }
     ]
   },
@@ -357,6 +402,47 @@
   },
   "footer": {
     "left": "Movix PDV · sistema de frente de caixa, fiado e estoque · desenvolvido pela Brantec",
-    "right": "Imagens: telas reais do Movix com dados de demonstração."
+    "right": "Telas reais do Movix com dados de demonstração. Fotos de pessoas: imagens ilustrativas."
+  },
+  "quote": {
+    "eyebrow": "Orçamento",
+    "title": "Peça o orçamento do Movix para a sua loja",
+    "intro": "Conte em um minuto como é o seu comércio. A mensagem sai pronta no WhatsApp da Brantec e a resposta vem com os valores do formato que combina com você.",
+    "image": "img/pessoa-atendimento.webp",
+    "imageAlt": "Técnico mostrando o sistema no notebook ao dono de uma loja, os dois sorrindo no balcão",
+    "steps": [
+      {
+        "title": "Você conta como é a loja",
+        "text": "Tipo de comércio, quantos caixas e o que não pode faltar."
+      },
+      {
+        "title": "Mostramos o Movix com os seus produtos",
+        "text": "Demonstração com a sua realidade, antes de você decidir."
+      },
+      {
+        "title": "Instalamos e ensinamos a equipe",
+        "text": "Instalação e ativação realizadas por nossa equipe especializada, e o guia narrado pela Lia dentro do sistema."
+      }
+    ],
+    "businessTypes": [
+      "Mercadinho ou mercearia",
+      "Distribuidora de bebidas",
+      "Depósito ou adega",
+      "Conveniência",
+      "Lanchonete ou açaiteria",
+      "Outro tipo de comércio"
+    ],
+    "needs": [
+      "Controle de fiado",
+      "Balança",
+      "Leitor de código de barras",
+      "Impressora de cupom",
+      "Pedidos para entrega",
+      "Produto feito na hora (lanche, açaí)",
+      "Nota fiscal (NFC-e)"
+    ],
+    "submit": "Enviar pedido pelo WhatsApp",
+    "messageIntro": "Olá, Brantec! Quero um orçamento do Movix PDV.",
+    "privacy": "Nada fica guardado neste site: o botão só abre o seu WhatsApp com a mensagem pronta, para você revisar e enviar à Brantec."
   }
 }

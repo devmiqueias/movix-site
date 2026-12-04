@@ -4,7 +4,7 @@ import { Drawer, DrawerHeader } from '@astryxdesign/core/Drawer';
 import { VStack } from '@astryxdesign/core/VStack';
 import { Divider } from '@astryxdesign/core/Divider';
 import { Tooltip } from '@astryxdesign/core/Tooltip';
-import { Menu, Moon, Sun, MessageCircle } from 'lucide-react';
+import { ClipboardList, Menu, Moon, Sun, MessageCircle } from 'lucide-react';
 import { MovixMark } from './MovixLogo';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl } from '../utils/siteData';
@@ -19,7 +19,6 @@ const NAV_ITEMS = [
   { href: '#caixa-demo', label: 'Demonstração' },
   { href: '#percurso', label: 'Como funciona' },
   { href: '#para-quem', label: 'Para quem é' },
-  { href: '#seguranca', label: 'Segurança' },
   { href: '#planos', label: 'Planos' },
   { href: '#perguntas', label: 'Dúvidas' },
 ];
@@ -61,15 +60,25 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
             </Tooltip>
 
             <div className="movix-desktop-only">
-              <Button
-                label="Falar no WhatsApp"
-                size="sm"
-                variant="primary"
-                icon={<MessageCircle size={15} />}
-                href={waUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              />
+              {data.quote ? (
+                <Button
+                  label="Pedir orçamento"
+                  size="sm"
+                  variant="primary"
+                  icon={<ClipboardList size={15} />}
+                  href="#orcamento"
+                />
+              ) : (
+                <Button
+                  label="Falar no WhatsApp"
+                  size="sm"
+                  variant="primary"
+                  icon={<MessageCircle size={15} />}
+                  href={waUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                />
+              )}
             </div>
 
             <div className="movix-mobile-only">
@@ -115,9 +124,21 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
 
           <Divider />
 
+          {data.quote && (
+            <Button
+              label="Pedir orçamento"
+              variant="primary"
+              size="lg"
+              width="100%"
+              icon={<ClipboardList size={16} />}
+              href="#orcamento"
+              onClick={() => setMobileOpen(false)}
+            />
+          )}
+
           <Button
             label="Falar no WhatsApp"
-            variant="primary"
+            variant={data.quote ? 'secondary' : 'primary'}
             size="lg"
             width="100%"
             icon={<MessageCircle size={16} />}
