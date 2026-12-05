@@ -25,6 +25,7 @@ let token = '';
 let data = null;          // conteúdo em edição
 let template = '';
 let segmentTemplate = '';
+let lessonsTemplate = '';  // template/aprenda.html (página das videoaulas)
 let dirty = false;
 const uploads = new Map(); // caminho no repositório → { base64, url }
 
@@ -65,7 +66,7 @@ async function login(t, remember) {
   const repo = await ghJson('');
   if (!repo.permissions?.push) throw new Error('Esta chave não tem permissão de escrita no repositório do site.');
   saveToken(token, remember);
-  [template, segmentTemplate, data] = await Promise.all([ghRaw('template/index.html'), ghRaw('template/segmento.html'), ghRaw('content/site.json').then(JSON.parse)]);
+  [template, segmentTemplate, lessonsTemplate, data] = await Promise.all([ghRaw('template/index.html'), ghRaw('template/segmento.html'), ghRaw('template/aprenda.html').catch(() => ''), ghRaw('content/site.json').then(JSON.parse)]);
   $('#link-site').href = data.site.url;
   $('#login').hidden = true;
   $('#app').hidden = false;
@@ -273,7 +274,7 @@ function alertMsg(text) {
 $('#btn-preview').addEventListener('click', () => {
   const errs = validate(data);
   showErrors(errs);
-  const files = buildSite(template, data, today(), segmentTemplate);
+  const files = buildSite(template, data, today(), segmentTemplate, lessonsTemplate);
   // Base no endereço publicado: imagens e fontes vêm do site; imagens novas ainda não enviadas usam a cópia local
   const site = data.site.url.endsWith('/') ? data.site.url : data.site.url + '/';
   let html = files['index.html']
@@ -306,7 +307,7 @@ async function publish() {
   const btn = $('#btn-publish');
   btn.disabled = true; btn.textContent = 'Publicando…';
   try {
-    const files = buildSite(template, data, today(), segmentTemplate);
+    const files = buildSite(template, data, today(), segmentTemplate, lessonsTemplate);
     files['content/site.json'] = JSON.stringify(data, null, 2) + '\n';
     const ref = await ghJson(`/git/ref/heads/${BRANCH}`);
     const head = await ghJson(`/git/commits/${ref.object.sha}`);

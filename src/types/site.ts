@@ -185,4 +185,28 @@ export interface SiteContent {
     title: string;
     items: SegmentPage[];
   };
+  /** Página "Aprenda a usar" com as videoaulas (gerada de template/aprenda.html). */
+  lessons?: {
+    slug: string;
+    nav: string;
+    title: string;
+    description: string;
+    h1: string;
+    lead: string;
+    ctaTitle: string;
+    ctaText: string;
+    message?: string;
+    uploadDate: string;
+    items: Lesson[];
+  };
+}
+
+export interface Lesson {
+  number: number;
+  title: string;
+  summary: string;
+  topics: string[];
+  seconds: number;
+  video: string;
+  poster: string;
 }

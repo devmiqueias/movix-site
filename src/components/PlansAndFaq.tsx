@@ -259,6 +259,11 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
           {data.segments && data.segments.items.length > 0 && (
             <nav aria-label="O Movix para cada comércio" style={{ paddingTop: 'var(--spacing-3)' }}>
               <HStack gap={4} wrap="wrap">
+                {data.lessons && (
+                  <Link href={`${data.lessons.slug}/`} type="supporting" hasUnderline>
+                    {data.lessons.nav}: videoaulas
+                  </Link>
+                )}
                 {data.segments.items.map((s) => (
                   <Link key={s.slug} href={`${s.slug}/`} type="supporting" color="secondary" hasUnderline>
                     {s.nav}

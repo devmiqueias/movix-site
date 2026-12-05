@@ -906,5 +906,150 @@
         "imageAlt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo"
       }
     ]
+  },
+  "lessons": {
+    "slug": "aprenda-a-usar",
+    "nav": "Aprenda a usar",
+    "title": "Aprenda a usar o Movix: 10 videoaulas curtas | Movix PDV",
+    "description": "Videoaulas gratuitas do Movix PDV: cadastrar produtos, vender, balança, crediário com cobrança pelo WhatsApp, pedidos, estoque e fechamento do caixa. Cerca de 1 minuto cada.",
+    "h1": "Aprenda a usar o Movix",
+    "lead": "Dez aulas curtas, com as telas reais do sistema, na ordem em que o dono da loja aprende. Assista quando quiser, quantas vezes precisar, e mostre para a sua equipe.",
+    "ctaTitle": "Ficou alguma dúvida?",
+    "ctaText": "Fale com a equipe da Brantec pelo WhatsApp. No próprio Movix, o botão Ajuda e suporte também reabre o guia narrado e mostra todos os atalhos.",
+    "message": "Vi as videoaulas do Movix e tenho uma dúvida",
+    "items": [
+      {
+        "number": 1,
+        "title": "Conhecendo o Movix",
+        "summary": "O que o Movix faz, o menu com as teclas F, o caixa que continua vendendo sem internet e onde pedir ajuda.",
+        "topics": [
+          "Menu e atalhos F2 a F10",
+          "Funciona sem internet",
+          "Ajuda e suporte"
+        ],
+        "seconds": 68,
+        "video": "videos/aula-01.mp4",
+        "poster": "videos/aula-01.webp"
+      },
+      {
+        "number": 2,
+        "title": "Sua empresa e sua equipe",
+        "summary": "Senha do administrador, dados da loja e chave PIX, cadastro do operador e o tema claro ou escuro.",
+        "topics": [
+          "Administrador e operador",
+          "Minha Empresa e chave PIX",
+          "Tema claro e escuro"
+        ],
+        "seconds": 60,
+        "video": "videos/aula-02.mp4",
+        "poster": "videos/aula-02.webp"
+      },
+      {
+        "number": 3,
+        "title": "Cadastrando produtos",
+        "summary": "Produto comum, preço de atacado por quantidade, produto de balança com código PLU e produto feito na hora.",
+        "topics": [
+          "Estoque mínimo",
+          "Atacado a partir de 12",
+          "Balança e PLU",
+          "Feito na hora"
+        ],
+        "seconds": 71,
+        "video": "videos/aula-03.mp4",
+        "poster": "videos/aula-03.webp"
+      },
+      {
+        "number": 4,
+        "title": "Abrindo o caixa e fazendo a primeira venda",
+        "summary": "Fundo de troco, bipar produtos, consultar preço com F7 e receber em PIX, dinheiro, cartão ou crediário.",
+        "topics": [
+          "Abrir o caixa com F8",
+          "Bipar e buscar",
+          "Troco em cédulas"
+        ],
+        "seconds": 62,
+        "video": "videos/aula-04.mp4",
+        "poster": "videos/aula-04.webp"
+      },
+      {
+        "number": 5,
+        "title": "Balança e etiquetas",
+        "summary": "Configurar a balança sozinha, vender por peso, descontar o copo ou pote e ler etiquetas da balança.",
+        "topics": [
+          "Configurar automaticamente",
+          "Peso estável",
+          "Recipientes e etiquetas"
+        ],
+        "seconds": 52,
+        "video": "videos/aula-05.mp4",
+        "poster": "videos/aula-05.webp"
+      },
+      {
+        "number": 6,
+        "title": "Segurança no caixa",
+        "summary": "Desconto acima do permitido, cancelamento de venda e crediário acima do limite pedem a senha do administrador.",
+        "topics": [
+          "Senha do administrador",
+          "Cancelamento devolve o estoque",
+          "Tudo registrado"
+        ],
+        "seconds": 46,
+        "video": "videos/aula-06.mp4",
+        "poster": "videos/aula-06.webp"
+      },
+      {
+        "number": 7,
+        "title": "Crediário sem caderneta",
+        "summary": "Cliente com limite, venda no crediário, extrato, recebimento e cobrança pronta pelo WhatsApp.",
+        "topics": [
+          "Limite de crédito",
+          "Extrato e Receber",
+          "Cobrar pelo WhatsApp"
+        ],
+        "seconds": 59,
+        "video": "videos/aula-07.mp4",
+        "poster": "videos/aula-07.webp"
+      },
+      {
+        "number": 8,
+        "title": "Pedidos para entrega",
+        "summary": "Lançar como pedido, acompanhar em F3, acrescentar itens e receber com o troco para o entregador.",
+        "topics": [
+          "Lançar como pedido",
+          "Pedidos em F3",
+          "Troco do entregador"
+        ],
+        "seconds": 34,
+        "video": "videos/aula-08.mp4",
+        "poster": "videos/aula-08.webp"
+      },
+      {
+        "number": 9,
+        "title": "Estoque, reposição e fornecedores",
+        "summary": "Ver o que está acabando, lançar a entrada de mercadoria e ter os fornecedores à mão em F5.",
+        "topics": [
+          "Estoque baixo em destaque",
+          "Entrada de mercadoria",
+          "Fornecedores"
+        ],
+        "seconds": 37,
+        "video": "videos/aula-09.mp4",
+        "poster": "videos/aula-09.webp"
+      },
+      {
+        "number": 10,
+        "title": "Fechando o caixa e acompanhando os resultados",
+        "summary": "Sangria, suprimento, fechamento do turno, fechamento do dia por forma de pagamento e gráficos.",
+        "topics": [
+          "Sangria e suprimento",
+          "Fechar o turno com F8",
+          "Fechamento do dia e gráficos"
+        ],
+        "seconds": 63,
+        "video": "videos/aula-10.mp4",
+        "poster": "videos/aula-10.webp"
+      }
+    ],
+    "uploadDate": "2026-12-05"
   }
 }
