@@ -37,6 +37,7 @@
     <nav class="faixa-nav" aria-label="Principal">
       <a href="{{root}}#tour">Ver o sistema</a>
       <a href="{{root}}#faq">Perguntas</a>
+      {{#lessonsLink}}<a href="{{root}}{{slug}}/">{{nav}}</a>{{/lessonsLink}}
       <a class="botao botao-tinta" href="{{root}}#orcamento">Pedir orçamento</a>
     </nav>
   </div>
@@ -129,6 +130,7 @@
     <p>{{footer.left}}</p>
     <ul class="links-segmentos links-rodape">
       <li><a href="{{root}}">Página inicial</a></li>
+      {{#lessonsLink}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>{{/lessonsLink}}
       {{#segmentLinks}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>
       {{/segmentLinks}}
     </ul>

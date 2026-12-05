@@ -8,7 +8,7 @@ const data = JSON.parse(readFileSync('content/site.json', 'utf8'));
 const errors = validate(data);
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
 const today = new Date().toISOString().slice(0, 10);
-const files = buildSite(readFileSync('template/index.html', 'utf8'), data, today, readFileSync('template/segmento.html', 'utf8'));
+const files = buildSite(readFileSync('template/index.html', 'utf8'), data, today, readFileSync('template/segmento.html', 'utf8'), readFileSync('template/aprenda.html', 'utf8'));
 for (const [name, body] of Object.entries(files)) {
   mkdirSync(dirname(name), { recursive: true });
   writeFileSync(name, body);

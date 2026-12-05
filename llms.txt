@@ -14,6 +14,7 @@ Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do tu
 - [Sistema de caixa sem internet](https://devmiqueias.github.io/movix-site/sistema-de-caixa-sem-internet/): Programa de caixa PDV offline para Windows: vende, recebe o crediário e fecha o caixa mesmo com a internet fora do ar. Dados no seu computador, com backup diário.
 - [Crediário e limite de crédito](https://devmiqueias.github.io/movix-site/caderneta-de-fiado-digital/): Troque a caderneta de papel pelo crediário do Movix: limite de crédito por cliente, extrato de compras e pagamentos e recebimento em dinheiro, PIX ou cartão.
 - [Fechamento de caixa e lucro](https://devmiqueias.github.io/movix-site/programa-de-fechamento-de-caixa/): Abra e feche o caixa com fundo de troco, sangria e suprimento, saiba quanto deve ter na gaveta e acompanhe o lucro real da loja com DRE simplificado.
+- [Aprenda a usar](https://devmiqueias.github.io/movix-site/aprenda-a-usar/): Videoaulas gratuitas do Movix PDV: cadastrar produtos, vender, balança, crediário com cobrança pelo WhatsApp, pedidos, estoque e fechamento do caixa. Cerca de 1 minuto cada.
 
 ## Perguntas frequentes
 

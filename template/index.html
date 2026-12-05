@@ -95,6 +95,7 @@
     </section>
     <footer>
       <p>{{footer.left}}</p>
+      {{#lessonsLink}}<p><a href="{{slug}}/">{{nav}}: videoaulas do Movix</a></p>{{/lessonsLink}}
       {{#segmentLinks.length}}<nav aria-label="O Movix para cada comércio"><ul>{{#segmentLinks}}<li><a href="{{slug}}/">{{nav}}</a></li>{{/segmentLinks}}</ul></nav>{{/segmentLinks.length}}
       <p>{{footer.right}}</p>
     </footer>

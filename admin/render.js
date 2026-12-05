@@ -62,6 +62,7 @@ export function buildView(data) {
   d.faq.items.forEach((f, i) => { f.open = i === 0; });
   d.root = '';
   d.segmentLinks = (d.segments?.items || []).map((s) => ({ slug: s.slug, nav: s.nav }));
+  d.lessonsLink = d.lessons ? { slug: d.lessons.slug, nav: d.lessons.nav } : null;
   d.jsonld = JSON.stringify(jsonLd(d), null, 2).replace(/</g, '\\u003c');
   d.siteJson = JSON.stringify(data).replace(/</g, '\\u003c');
   return d;
@@ -198,6 +199,17 @@ export function validate(data) {
   }
   const screens = new Set(data.tour.steps.map((s) => s.id));
   const slugs = new Set();
+  if (data.lessons) {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(data.lessons.slug || '')) errs.push('Aulas: endereço só com letras minúsculas sem acento, números e hífen (ex.: aprenda-a-usar).');
+    req(data.lessons.title, 'Aulas: título no Google');
+    req(data.lessons.description, 'Aulas: descrição no Google');
+    req(data.lessons.h1, 'Aulas: título da página');
+    (data.lessons.items || []).forEach((a, i) => {
+      req(a.title, `Aula ${i + 1}: título`);
+      req(a.video, `Aula ${i + 1}: vídeo`);
+      req(a.poster, `Aula ${i + 1}: capa`);
+    });
+  }
   (data.segments?.items || []).forEach((s, i) => {
     const n = `Página de busca ${i + 1}`;
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(s.slug || '')) errs.push(`${n}: endereço só com letras minúsculas sem acento, números e hífen (ex.: sistema-para-mercadinho).`);
@@ -279,6 +291,59 @@ export function segmentView(view, segment) {
   return { ...view, root: SEGMENT_ROOT, seg };
 }
 
+// --------------------------------------------------------------- aulas
+// Página "Aprenda a usar" (template/aprenda.html em <lessons.slug>/index.html): as videoaulas do sistema.
+
+const pad2 = (n) => String(n).padStart(2, '0');
+const isoDuration = (sec) => `PT${Math.floor(sec / 60)}M${Math.round(sec % 60)}S`;
+const clock = (sec) => `${Math.floor(sec / 60)}:${pad2(Math.round(sec % 60))}`;
+
+/** Dados da página de aulas, prontos para o modelo. */
+export function lessonsView(view) {
+  const base = view.site.url;
+  const les = structuredClone(view.lessons);
+  les.url = absUrl(base, `${les.slug}/`);
+  les.whatsapp = waLink(view.contact.whatsapp, les.message || view.contact.message);
+  les.items = les.items.map((a) => ({ ...a, anchor: `aula-${pad2(a.number)}`, clock: clock(a.seconds), topics: a.topics || [] }));
+  les.count = les.items.length;
+  les.minutes = Math.round(les.items.reduce((t, a) => t + a.seconds, 0) / 60);
+  const graph = [
+    {
+      '@type': 'WebPage',
+      '@id': les.url + '#pagina',
+      url: les.url,
+      name: les.title,
+      description: les.description,
+      inLanguage: 'pt-BR',
+      isPartOf: { '@id': base + '#site' },
+      about: { '@id': base + '#software' },
+      breadcrumb: { '@id': les.url + '#trilha' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': les.url + '#trilha',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Início', item: base },
+        { '@type': 'ListItem', position: 2, name: les.nav, item: les.url },
+      ],
+    },
+    ...les.items.map((a) => ({
+      '@type': 'VideoObject',
+      '@id': `${les.url}#${a.anchor}`,
+      name: `Aula ${a.number} · ${a.title}`,
+      description: a.summary,
+      thumbnailUrl: absUrl(base, a.poster),
+      contentUrl: absUrl(base, a.video),
+      duration: isoDuration(a.seconds),
+      uploadDate: les.uploadDate,
+      inLanguage: 'pt-BR',
+      publisher: { '@id': base + '#empresa' },
+    })),
+  ];
+  les.jsonld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2).replace(/</g, '\\u003c');
+  return { ...view, root: SEGMENT_ROOT, les };
+}
+
 /** Resumo em texto para buscadores de IA (llms.txt): o que é o Movix e onde está cada assunto. */
 function llmsTxt(view) {
   const base = view.site.url;
@@ -293,6 +358,7 @@ function llmsTxt(view) {
     '',
     `- [Página inicial](${base}): ${view.site.title}`,
     ...(view.segments?.items || []).map((s) => `- [${s.nav}](${absUrl(base, s.slug + '/')}): ${s.description}`),
+    ...(view.lessons ? [`- [${view.lessons.nav}](${absUrl(base, view.lessons.slug + '/')}): ${view.lessons.description}`] : []),
     '',
     '## Perguntas frequentes',
     '',
@@ -311,14 +377,15 @@ ${images.map((img) => `    <image:image><image:loc>${escapeHtml(absUrl(view.site
   </url>`;
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${[url(view.site.url, '1.0', view.tour.steps.map((s) => s.image)), ...pages.map((p) => url(p.url, '0.8', [p.image]))].join('\n')}
+${[url(view.site.url, '1.0', view.tour.steps.map((s) => s.image)), ...pages.map((p) => url(p.url, '0.8', p.image ? [p.image] : []))].join('\n')}
 </urlset>
 `;
 }
 
 /** Gera os arquivos do site. `today` no formato AAAA-MM-DD (data da publicação, para o sitemap).
- *  `segmentTemplate` (template/segmento.html) gera as páginas de busca; sem ele, só a página inicial. */
-export function buildSite(template, data, today, segmentTemplate) {
+ *  `segmentTemplate` (template/segmento.html) gera as páginas de busca; sem ele, só a página inicial.
+ *  `lessonsTemplate` (template/aprenda.html) gera a página das videoaulas, se houver `lessons` no conteúdo. */
+export function buildSite(template, data, today, segmentTemplate, lessonsTemplate) {
   const view = buildView(data);
   const html = render(template, view);
   const files = { 'index.html': html };
@@ -329,6 +396,11 @@ export function buildSite(template, data, today, segmentTemplate) {
       files[`${segment.slug}/index.html`] = render(segmentTemplate, segView);
       pages.push(segView.seg);
     }
+  }
+  if (lessonsTemplate && view.lessons) {
+    const lesView = lessonsView(view);
+    files[`${view.lessons.slug}/index.html`] = render(lessonsTemplate, lesView);
+    pages.push({ url: lesView.les.url, image: lesView.les.items[0]?.poster });
   }
   const sitemap = sitemapXml(view, today, pages);
   const robots = `User-agent: *

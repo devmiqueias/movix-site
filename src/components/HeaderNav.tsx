@@ -21,6 +21,7 @@ const NAV_ITEMS = [
   { href: '#para-quem', label: 'Para quem é' },
   { href: '#planos', label: 'Planos' },
   { href: '#perguntas', label: 'Dúvidas' },
+  { href: 'aprenda-a-usar/', label: 'Aprenda a usar' },
 ];
 
 export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
