@@ -137,7 +137,8 @@
         "text": "Cada cliente tem limite, extrato e botão de receber. Você vê quem deve, quanto deve e desde quando.",
         "ticks": [
           "**Limite por cliente**: o caixa não passa do combinado sem a senha do administrador.",
-          "**Recebimento em dinheiro, PIX ou cartão**, que entra direto no caixa do dia."
+          "**Recebimento em dinheiro, PIX ou cartão**, que entra direto no caixa do dia.",
+          "**Cobrança pelo WhatsApp** com mensagem pronta: saldo, últimas compras e a sua chave PIX."
         ],
         "image": "img/movix-clientes-fiado.webp",
         "label": "Clientes (F10)",
@@ -343,7 +344,7 @@
       },
       {
         "q": "Como funciona o crediário?",
-        "a": "É a venda a prazo do balcão, organizada: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador."
+        "a": "É a venda a prazo do balcão, organizada: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Para cobrar, o botão Cobrar abre o WhatsApp do cliente com a mensagem pronta: saldo, últimas compras e a chave PIX da loja. Vender acima do limite ou mudar o limite exige a senha do administrador."
       },
       {
         "q": "Funciona com balança e leitor de código de barras?",
@@ -799,6 +800,10 @@
           {
             "title": "Discussão no balcão",
             "text": "\"Eu já paguei isso!\" O extrato mostra a compra, quem atendeu e o saldo atualizado, em ordem."
+          },
+          {
+            "title": "Cobrança constrangedora",
+            "text": "Ninguém gosta de cobrar no balcão. No Movix, o botão Cobrar abre o WhatsApp do cliente com a mensagem pronta: saldo, últimas compras e a chave PIX da loja."
           }
         ],
         "featuresTitle": "Como funciona o crediário no Movix",

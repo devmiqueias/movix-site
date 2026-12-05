@@ -23,7 +23,7 @@ Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nel
 
 ### Como funciona o crediário?
 
-É a venda a prazo do balcão, organizada: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Vender acima do limite ou mudar o limite exige a senha do administrador.
+É a venda a prazo do balcão, organizada: cada cliente tem limite de crédito, extrato com as compras e os pagamentos e botão de receber em dinheiro, PIX, débito ou crédito, que entra no caixa do dia. Para cobrar, o botão Cobrar abre o WhatsApp do cliente com a mensagem pronta: saldo, últimas compras e a chave PIX da loja. Vender acima do limite ou mudar o limite exige a senha do administrador.
 
 ### Funciona com balança e leitor de código de barras?
 
