@@ -119,6 +119,8 @@ p { margin: 0; text-wrap: pretty; }
 
 .placas { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
 .placas-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Quatro placas: 2 × 2, para a última não ficar sozinha na linha. */
+.placas-3:has(> :nth-child(4)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .placa { background: var(--placa); color: var(--placa-texto); border-radius: var(--canto-cartao); border-top: 8px solid var(--sinal); padding: 22px 22px 24px; }
 .placa h3 { font-size: 1.15rem; font-weight: 800; color: var(--sinal); margin-bottom: 8px; }
 .placa p { color: var(--placa-2); }
@@ -180,7 +182,7 @@ p { margin: 0; text-wrap: pretty; }
   .topo { grid-template-columns: 1fr; }
   .topo-foto { order: -1; max-width: 520px; }
   .topo-foto img { aspect-ratio: 4 / 3; }
-  .placas-3, .passos { grid-template-columns: 1fr; }
+  .placas-3, .placas-3:has(> :nth-child(4)), .passos { grid-template-columns: 1fr; }
   .recurso { grid-template-columns: 1fr; }
   .recurso:nth-child(even) img { order: 0; }
   .faixa-nav a:not(.botao) { display: none; }
