@@ -40,7 +40,7 @@ Ainda não. Hoje o Movix emite comprovante não fiscal. Se a sua loja precisa em
 
 ### Serve para lanchonete e açaiteria?
 
-Sim. Produtos "feitos na hora", como lanche, porção e açaí, vendem sem conferir estoque, e o açaí self-service é pesado na balança descontando o copo. Adicionais, observação por item e via da cozinha ainda não existem.
+Sim. Ligando o modo lanchonete em Minha Empresa, o caixa ganha adicionais com preço (queijo extra, bacon, molho), observação por item ("sem cebola"), senha do pedido, pedidos de balcão, mesa e entrega com taxa, e a via da cozinha sem preços, impressa na mesma impressora do caixa. Produtos "feitos na hora" vendem sem conferir estoque, e o açaí self-service é pesado na balança descontando o copo.
 
 ### Serve para distribuidora de bebidas e depósito?
 
