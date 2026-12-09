@@ -191,7 +191,7 @@
         "key": "F3",
         "exit": "Saída Pedidos",
         "title": "Pedidos para mesa e entrega",
-        "text": "Lance o pedido da mesa ou da entrega, acompanhe o que está aberto e cobre no caixa quando o cliente pagar.",
+        "text": "Lance o pedido da mesa ou da entrega, acompanhe o que está aberto e cobre no caixa quando o cliente pagar. Na lanchonete, o pedido ganha senha, taxa de entrega e via da cozinha.",
         "ticks": [
           "**Pedidos abertos** com total e itens à vista.",
           "**Cobrança no caixa** com um clique, inclusive no crediário."
@@ -360,7 +360,7 @@
       },
       {
         "q": "Serve para lanchonete e açaiteria?",
-        "a": "Sim. Produtos \"feitos na hora\", como lanche, porção e açaí, vendem sem conferir estoque, e o açaí self-service é pesado na balança descontando o copo. Adicionais, observação por item e via da cozinha ainda não existem."
+        "a": "Sim. Ligando o modo lanchonete em Minha Empresa, o caixa ganha adicionais com preço (queijo extra, bacon, molho), observação por item (\"sem cebola\"), senha do pedido, pedidos de balcão, mesa e entrega com taxa, e a via da cozinha sem preços, impressa na mesma impressora do caixa. Produtos \"feitos na hora\" vendem sem conferir estoque, e o açaí self-service é pesado na balança descontando o copo."
       },
       {
         "q": "Serve para distribuidora de bebidas e depósito?",
