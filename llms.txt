@@ -56,7 +56,7 @@ Não necessariamente. O Movix importa o catálogo de uma planilha CSV, que abre 
 
 ### Como são a instalação e o treinamento?
 
-A instalação e a ativação são realizadas por nossa equipe especializada, no computador da loja. No primeiro acesso, a Lia apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe.
+A instalação e a ativação são realizadas por nossa equipe especializada, no computador da loja. No primeiro acesso, a Cami apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe.
 
 ### E se eu precisar de ajuda depois?
 
