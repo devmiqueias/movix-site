@@ -1,10 +1,10 @@
 import {
-  HardDrive,
-  WifiOff,
-  ShieldCheck,
+  Users,
+  KeyRound,
   Lock,
+  WifiOff,
   RefreshCw,
-  Info,
+  ShieldCheck,
   PlayCircle,
   ArrowRight,
   Clock,
@@ -16,7 +16,7 @@ interface SecurityAndVideosProps {
   lessons?: SiteContent['lessons'];
 }
 
-const SECURITY_ICONS = [HardDrive, WifiOff, ShieldCheck, Lock, RefreshCw, Info];
+const SECURITY_ICONS = [Users, KeyRound, Lock, WifiOff, RefreshCw, ShieldCheck];
 
 function formatDuration(seconds: number): string {
   const m = Math.floor(seconds / 60);

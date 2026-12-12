@@ -116,27 +116,29 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
                     </div>
 
                     <h3>{step.title}</h3>
-                    <p>{step.text}</p>
 
                     {isActive && (
-                      <ul className="mx-ticks">
-                        {step.ticks.map((tick, tIdx) => (
-                          <li key={tIdx}>
-                            <span className="mx-tick-dot" aria-hidden="true">
-                              <Check size={12} strokeWidth={3} />
-                            </span>
-                            <span>
-                              {parseRichBold(tick).map((part, pIdx) =>
-                                part.bold ? (
-                                  <strong key={pIdx}>{part.text}</strong>
-                                ) : (
-                                  <span key={pIdx}>{part.text}</span>
-                                ),
-                              )}
-                            </span>
-                          </li>
-                        ))}
-                      </ul>
+                      <>
+                        <p>{step.text}</p>
+                        <ul className="mx-ticks">
+                          {step.ticks.map((tick, tIdx) => (
+                            <li key={tIdx}>
+                              <span className="mx-tick-dot" aria-hidden="true">
+                                <Check size={12} strokeWidth={3} />
+                              </span>
+                              <span>
+                                {parseRichBold(tick).map((part, pIdx) =>
+                                  part.bold ? (
+                                    <strong key={pIdx}>{part.text}</strong>
+                                  ) : (
+                                    <span key={pIdx}>{part.text}</span>
+                                  ),
+                                )}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
                     )}
                   </button>
                 </article>

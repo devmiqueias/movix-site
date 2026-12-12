@@ -272,7 +272,7 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
 
             {data.segments && data.segments.items.length > 0 && (
               <div>
-                <h3>{data.segments.title || 'O Movix para cada comércio'}</h3>
+                <h3>O Movix para cada comércio</h3>
                 <ul className="mx-footer-links mx-footer-links-2col">
                   {data.segments.items.map((s) => (
                     <li key={s.slug}>

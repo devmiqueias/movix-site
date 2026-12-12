@@ -1,1 +1,0 @@
-import{H as e}from"./movix-app.js";import{vt as t}from"./movix-focusOutline.stylex.js";var n=t();function r({content:t,children:r}){return(0,n.jsx)(e,{content:t,placement:`above`,focusTrigger:`always`,children:r})}export{r as default};

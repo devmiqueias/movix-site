@@ -21,7 +21,7 @@ O site combina uma Home interativa ultraleve em **React 19 + TypeScript + Vite**
   5. Segurança do banco de dados + destaque das 10 videoaulas HD (`#seguranca`).
   6. Planos (`#planos`) e pedido de orçamento direto para WhatsApp (`#orcamento`).
   7. FAQ em 2 colunas (`#perguntas`), CTA final e rodapé em 3 colunas.
-- **Páginas estáticas unificadas (SEO + Videoaulas):** `aprenda-a-usar/` (10 videoaulas HD com `preload="none"` e schema `VideoObject`) e 8 páginas de segmento (`sistema-para-mercadinho/`, `sistema-para-distribuidora-de-bebidas/`, `sistema-para-deposito-de-bebidas/`, `sistema-para-adega/`, `sistema-para-loja-de-conveniencia/`, `sistema-para-lanchonete/`, `caderneta-de-fiado-digital/`, `pdv-offline-sem-internet/`), todas com tema claro/escuro sincronizado com a Home.
+- **Páginas estáticas unificadas (SEO + Videoaulas):** `aprenda-a-usar/` (10 videoaulas HD com `preload="none"` e schema `VideoObject`) e 8 páginas de segmento (`sistema-para-mercadinho/`, `sistema-para-distribuidora-de-bebidas/`, `sistema-para-deposito-de-bebidas/`, `pdv-para-conveniencia/`, `sistema-de-caixa-sem-internet/`, `caderneta-de-fiado-digital/`, `programa-de-fechamento-de-caixa/`, `sistema-para-lanchonete/`), todas com tema claro/escuro sincronizado com a Home.
 - **Ponte CMS `/admin`:** `admin/render.js` gera `index.html`, as páginas estáticas, `sitemap.xml`, `robots.txt` e `llms.txt` direto de `content/site.json`.
 
 ---

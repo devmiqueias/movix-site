@@ -292,13 +292,13 @@ export function QuoteRequest({ quote, contact, planNames, planRequest }: QuoteRe
               <div className="mx-form-actions">
                 <button
                   type="button"
-                  className="mx-btn mx-btn-outline mx-btn-lg"
+                  className="mx-btn mx-btn-outline"
                   onClick={handleCopy}
                 >
                   <Copy size={16} aria-hidden="true" />
                   <span>Copiar mensagem</span>
                 </button>
-                <button type="submit" className="mx-btn mx-btn-sign mx-btn-lg">
+                <button type="submit" className="mx-btn mx-btn-sign">
                   <Send size={16} aria-hidden="true" />
                   <span>{quote.submit}</span>
                 </button>

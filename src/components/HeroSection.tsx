@@ -58,8 +58,8 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
         <div className="mx-hero-grid">
           <div className="mx-hero-copy">
             <div className="mx-eyebrow">
-              <span className="mx-eyebrow-tag">PDV 100% offline</span>
-              <span>{data.hero.route}</span>
+              <span className="mx-eyebrow-tag">Movix 2.18</span>
+              <span>{data.hero.route.replace(/\s*·\s*Movix\s+2\.18/i, '')}</span>
             </div>
 
             <h1>

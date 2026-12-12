@@ -22,6 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{if(localStorage.getItem('movix_site_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){ } })();</script>
 <link rel="stylesheet" href="../css/segmento.css">
 <script type="application/ld+json">
 {
@@ -211,12 +212,18 @@
 <header class="faixa">
   <div class="largura faixa-linha">
     <a class="marca" href="../" aria-label="Movix PDV: página inicial">
-      <img src="../img/movix-icone.svg" width="34" height="34" alt=""><span>movix</span>
+      <img src="../img/movix-icone.svg" width="34" height="34" alt="">
+      <span class="marca-texto">
+        <span class="marca-nome">movix</span>
+        <span class="marca-sub">by brantec</span>
+      </span>
     </a>
     <nav class="faixa-nav" aria-label="Principal">
-      <a href="../#tour">Ver o sistema</a>
-      <a href="../#faq">Perguntas</a>
+      <a href="../#caixa-demo">Testar caixa</a>
+      <a href="../#percurso">Recursos</a>
+      <a href="../#perguntas">Perguntas</a>
       <a href="../aprenda-a-usar/" aria-current="page">Aprenda a usar</a>
+      <button type="button" class="tema-btn" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">◐</button>
       <a class="botao botao-tinta" href="../#orcamento">Pedir orçamento</a>
     </nav>
   </div>
@@ -228,7 +235,7 @@
   </nav>
 
   <section class="largura aulas-topo">
-    <p class="rotulo">Videoaulas · Movix 2.14</p>
+    <p class="rotulo">Videoaulas · Movix 2.18</p>
     <h1>Aprenda a usar o Movix</h1>
     <p class="lead">Dez aulas curtas, com as telas reais do sistema, na ordem em que o dono da loja aprende. Assista quando quiser, quantas vezes precisar, e mostre para a sua equipe.</p>
     <ul class="fatos">
@@ -417,13 +424,15 @@
     
   </section>
 
-  <section class="chamada" aria-labelledby="chamada">
-    <div class="largura">
-      <h2 id="chamada">Ficou alguma dúvida?</h2>
-      <p>Fale com a equipe da Brantec pelo WhatsApp. No próprio Movix, o botão Ajuda e suporte também reabre o guia narrado e mostra todos os atalhos.</p>
+  <section class="largura bloco" aria-labelledby="chamada">
+    <div class="chamada">
+      <div class="chamada-texto">
+        <h2 id="chamada">Ficou alguma dúvida?</h2>
+        <p>Fale com a equipe da Brantec pelo WhatsApp. No próprio Movix, o botão Ajuda e suporte também reabre o guia narrado e mostra todos os atalhos.</p>
+      </div>
       <div class="acoes">
-        <a class="botao botao-tinta" href="https://wa.me/5573974007373?text=Vi%20as%20videoaulas%20do%20Movix%20e%20tenho%20uma%20d%C3%BAvida" rel="noopener">WhatsApp (73) 97400-7373</a>
-        <a class="botao botao-contorno-tinta" href="../#orcamento">Ainda não tenho o Movix</a>
+        <a class="botao botao-sinal" href="https://wa.me/5573974007373?text=Vi%20as%20videoaulas%20do%20Movix%20e%20tenho%20uma%20d%C3%BAvida" rel="noopener">WhatsApp (73) 97400-7373</a>
+        <a class="botao botao-contorno-claro" href="../#orcamento">Ainda não tenho o Movix</a>
       </div>
     </div>
   </section>
@@ -438,6 +447,7 @@
       <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
       <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
       <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
+      <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
       
     </ul>
   </section>
@@ -445,7 +455,7 @@
 
 <footer class="rodape">
   <div class="largura">
-    <p>Movix PDV · programa de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec</p>
+    <p class="rodape-intro">Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec</p>
     <ul class="links-segmentos links-rodape">
       <li><a href="../">Página inicial</a></li>
       <li><a href="../sistema-para-mercadinho/">Sistema para mercadinho</a></li>
@@ -455,10 +465,12 @@
       <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
       <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
       <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
+      <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
       
     </ul>
-    <p class="nota">Telas reais do Movix com dados de demonstração. Fotos de pessoas: imagens ilustrativas.</p>
+    <p class="nota">Telas reais do Movix 2.18 com dados de demonstração. Fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL).</p>
   </div>
 </footer>
+<script>(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });})();</script>
 </body>
 </html>
