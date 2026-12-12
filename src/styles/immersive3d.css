@@ -10,9 +10,9 @@ main {
 
 /* Cabeçalho sutilmente translúcido para conversar com os palcos escuros */
 .mx-header {
-  background: color-mix(in srgb, var(--bg) 92%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 }
 
 /* ---------------------------------------------------------------- Palcos 3D */
@@ -535,6 +535,11 @@ main {
   display: flex;
   justify-content: space-between;
   gap: 8px;
+}
+
+.mx-receipt-items strong {
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .mx-receipt-total {
