@@ -1,23 +1,28 @@
 # Site Oficial do Movix PDV
 
-Site institucional e demonstração interativa do **Movix**, sistema PDV de frente de caixa 100% offline para mercadinho, distribuidora de bebidas, depósito, adega e conveniência — desenvolvido pela **Brantec**.
+Site institucional, demonstração interativa e central de videoaulas do **Movix 2.18**, sistema PDV de frente de caixa 100% offline para mercadinho, distribuidora de bebidas, lanchonete, depósito, adega e conveniência — desenvolvido pela **Brantec**.
 
 Publicado via GitHub Pages em [https://devmiqueias.github.io/movix-site/](https://devmiqueias.github.io/movix-site/).
 
-> As imagens exibidas são telas reais do Movix capturadas numa loja de demonstração com dados fictícios.
+> As imagens exibidas são telas reais do Movix 2.18.0 capturadas numa loja de demonstração com dados fictícios.
 
 ---
 
 ## Arquitetura & Stack
 
-O site combina uma aplicação interativa em **React 19 + TypeScript + Vite** construída sobre o design system **`@astryxdesign/core`** (Meta) com o gerador estático compatível com o painel **`/admin`** e com o **GitHub Pages** sem depender de servidor:
+O site combina uma Home interativa ultraleve em **React 19 + TypeScript + Vite** (CSS semântico puro, sem frameworks pesados de UI) com um gerador estático compatível com o painel **`/admin`** e com o **GitHub Pages**:
 
-- **UI & Design System:** `@astryxdesign/core` (`v0.7.17`) + tema local customizado **`movix`** (`src/themes/movix/`) estendendo `@astryxdesign/theme-neutral`, com a identidade **Sinalização** do app Movix 2.12 (amarelo-sinal `#FFD200`, tinta `#111111`, placas chapadas com cantos de 3–4px, fonte `Overpass` hospedada localmente, modo claro por padrão e escuro alternável, atalhos `F1`–`F10`).
-- **Apresentação & Conversão:**
-  - **Hero focado em proposta de valor:** placa principal do Movix com CTA direto para WhatsApp e vitrine interativa de telas reais (`Caixa`, `Pagamento`, `Crediário`, `Estoque`, `Lucro`) com ampliação em `Lightbox`.
-  - **Demonstração rápida do caixa (`F2`):** simulação direta de 1 clique por produto (sem formulários ou campos extras), com cálculo instantâneo de total, troco em dinheiro e trava de limite no crediário, direcionando para agendamento no WhatsApp.
-  - **Percurso tela a tela, personalizador por tipo de loja, galeria real com zoom, segurança, planos e FAQ em acordeão.**
-- **Ponte CMS `/admin` + SEO Estático:** o `template/index.html` recebe os dados de `content/site.json` via `admin/render.js`, gerando `index.html` (com meta tags, Open Graph, JSON-LD e fallback semântico de SEO para indexadores sem JS), `sitemap.xml` e `robots.txt`. A aplicação React lê `#movix-site-data` diretamente do HTML, de modo que qualquer edição publicada pelo `/admin` atualiza o site automaticamente sem precisar rodar build em Node.
+- **Identidade visual ("Sinalização Editorial"):** tokens próprios claro/escuro (`src/styles/tokens.css`, `src/styles/site.css` e `css/segmento.css`), fonte `Overpass` hospedada localmente em `fonts/`, amarelo-sinal `#FFD200`, tinta `#111111` e ícones `lucide-react`.
+- **Home enxuta em 7 seções:**
+  1. Hero aberto com vitrine de 3 telas reais do Movix 2.18 (`Caixa`, `Cadastro rápido`, `Lucro DRE`) e faixa de provas.
+  2. Caixa interativo (`#caixa-demo`) com atacado automático, balança por kg e simulação do cadastro rápido da versão 2.18.
+  3. Percurso guiado pelas 8 telas do sistema (`#percurso`) com ampliação em Lightbox.
+  4. Perfis por tipo de comércio (`#para-quem`), incluindo **Lanchonete e açaiteria**.
+  5. Segurança do banco de dados + destaque das 10 videoaulas HD (`#seguranca`).
+  6. Planos (`#planos`) e pedido de orçamento direto para WhatsApp (`#orcamento`).
+  7. FAQ em 2 colunas (`#perguntas`), CTA final e rodapé em 3 colunas.
+- **Páginas estáticas unificadas (SEO + Videoaulas):** `aprenda-a-usar/` (10 videoaulas HD com `preload="none"` e schema `VideoObject`) e 8 páginas de segmento (`sistema-para-mercadinho/`, `sistema-para-distribuidora-de-bebidas/`, `sistema-para-deposito-de-bebidas/`, `pdv-para-conveniencia/`, `sistema-de-caixa-sem-internet/`, `caderneta-de-fiado-digital/`, `programa-de-fechamento-de-caixa/`, `sistema-para-lanchonete/`), todas com tema claro/escuro sincronizado com a Home.
+- **Ponte CMS `/admin`:** `admin/render.js` gera `index.html`, as páginas estáticas, `sitemap.xml`, `robots.txt` e `llms.txt` direto de `content/site.json`.
 
 ---
 
@@ -25,18 +30,17 @@ O site combina uma aplicação interativa em **React 19 + TypeScript + Vite** co
 
 | Caminho | Função |
 |---|---|
-| `src/App.tsx` e `src/main.tsx` | Entrada da aplicação React 19, `<Theme>`, `<LayerProvider>`, atalhos globais (`Ctrl+K`, `F1`–`F10`) e `Lightbox`. |
-| `src/components/` | Componentes modulares em `@astryxdesign/core` (`HeaderNav`, `HeroSection`, `InteractivePosSandbox`, `InteractiveTour`, `AudienceCustomizer`, `ScreensGallery`, `SecurityShowcase`, `PlansAndFaq`, `MovixLogo`). |
-| `src/themes/movix/` | Fonte (`movixTheme.ts`), descriptor (`movixTheme.doc.mjs`), fonte self-hosted (`movix.fonts.css`) e artefatos compilados (`movix.js`, `movix.css`) do tema Astryx do Movix. |
-| `src/styles/movix.css` | Camada de estilos complementares (`@layer movix-custom`) respeitando `@layer reset, astryx-base, astryx-theme`. |
-| `src/types/` e `src/utils/` | Tipagem do schema de `content/site.json` e utilitários de formatação BRL, WhatsApp e `srcset`. |
-| `astryx-themes.js` | Módulo gerado automaticamente por `astryx theme add` que registra os temas compilados. |
-| `content/site.json` | Todo o conteúdo editável do site (também alterado pelo painel `/admin`). |
-| `template/index.html` | Molde HTML com SEO, JSON-LD, fallback semântico e injeção de `#movix-site-data` + bundles de `assets/`. |
-| `assets/` | Bundle de produção gerado pelo Vite (`movix-app.js`, `movix-app.css` e fontes). |
+| `src/App.tsx` e `src/main.tsx` | Entrada React 19, tema claro/escuro, barra de progresso e `Lightbox`. |
+| `src/components/` | Componentes da Home (`HeaderNav`, `HeroSection`, `InteractivePosSandbox`, `InteractiveTour`, `AudienceCustomizer`, `SecurityAndVideos`, `PlansAndFaq`, `QuoteRequest`, `MovixLogo`) + primitivos em `src/components/ui/` (`Drawer`, `Lightbox`, `Toast`). |
+| `src/styles/` | `tokens.css` (paleta claro/escuro e reset) e `site.css` (estilos da Home, zero `!important`). |
+| `src/types/` e `src/utils/` | Schema de `content/site.json`, formatação BRL, WhatsApp e validação do formulário de orçamento (`quote.ts`). |
+| `content/site.json` | Todo o conteúdo editável do site (também editável pelo painel `/admin`). |
+| `template/` | Moldes HTML (`index.html`, `segmento.html`, `aprenda.html`) usados por `build.mjs` e `/admin`. |
+| `css/segmento.css` | CSS unificado (claro/escuro) das páginas de segmento e de videoaulas. |
+| `assets/` | Bundle de produção gerado pelo Vite (`movix-app.js`, `movix-app.css`). |
 | `admin/` | Painel web sem servidor (`/admin`) + `render.js` compartilhado com `build.mjs`. |
-| `img/` e `fonts/` | Capturas reais do Movix (WebP 1440px e 720px), ícone SVG, Open Graph e fonte Overpass (licença OFL). |
-| `index.html`, `sitemap.xml`, `robots.txt` | Arquivos finais gerados por `npm run build` / `node build.mjs` (ou pelo `/admin`). **Não edite à mão.** |
+| `img/`, `videos/`, `fonts/` | Capturas reais do Movix 2.18 (WebP 1440px e 720px), 10 videoaulas HD e fonte `Overpass` local. |
+| `tests/` | Testes automatizados (`quote.test.ts`, `segmentos.test.ts`, `aulas.test.ts`, `links.test.ts`). |
 
 ---
 
@@ -48,21 +52,17 @@ Requer **Node.js >= 22.13** (testado em Node 24) e npm.
 # Instalar dependências
 npm install
 
-# Rodar servidor de desenvolvimento com HMR (usa app.html + content/site.json)
+# Rodar servidor de desenvolvimento com HMR
 npm run dev
 
 # Checar tipagem TypeScript
 npm run typecheck
 
-# Recompilar o tema customizado do Movix no Astryx (quando editar src/themes/movix/movixTheme.ts)
-npm run astryx -- theme build src/themes/movix/movixTheme.ts
-npm run astryx -- theme add movix
+# Rodar testes automatizados
+npm test
 
-# Build completo de produção (Vite -> assets/ + node build.mjs -> index.html, sitemap.xml, robots.txt)
+# Build completo de produção (Vite -> assets/ + node build.mjs -> HTMLs, sitemap.xml, robots.txt, llms.txt)
 npm run build
-
-# Diagnóstico de integridade do Design System Astryx
-npm run astryx -- doctor
 ```
 
 ---
@@ -71,16 +71,6 @@ npm run astryx -- doctor
 
 Abra **`/admin`** no site publicado ([https://devmiqueias.github.io/movix-site/admin/](https://devmiqueias.github.io/movix-site/admin/)):
 
-1. Na primeira vez, crie um Fine-Grained Personal Access Token no GitHub restrito a este repositório com as permissões *Contents: Read and write* e *Pages: Read-only*.
-2. Edite textos, WhatsApp, produtos do caixa de demonstração, etapas do percurso, formatos de contratação, perguntas frequentes, imagens e SEO.
-3. **Pré-visualizar** mostra a estrutura atualizada; **Publicar** grava `content/site.json`, `index.html`, `sitemap.xml` e `robots.txt` num único commit e o GitHub Pages publica em cerca de 1 minuto.
-
-Segurança do painel: não há senha própria nem backend. Sem uma chave com permissão de escrita neste repositório, nada é alterado. A chave permanece apenas no navegador e só se comunica com `api.github.com` (garantido pela CSP). A rota `/admin` possui `noindex, nofollow` e está bloqueada em `robots.txt`.
-
----
-
-## SEO e Domínio Próprio
-
-- Metadados, Open Graph e dados estruturados JSON-LD (`SoftwareApplication`, `Organization`, `FAQPage`) gerados no HTML estático a partir de `content/site.json`.
-- O site não exibe preços fixos nos planos por padrão; caso um preço seja preenchido no `/admin`, ele passa a aparecer nos cartões e no bloco `Offer` do JSON-LD.
-- **Domínio próprio (recomendado):** configure o DNS apontando para o GitHub Pages (*Settings → Pages → Custom domain*), atualize o **Endereço do site** no `/admin`, publique e cadastre o `sitemap.xml` no [Google Search Console](https://search.google.com/search-console).
+1. Crie um Fine-Grained Personal Access Token no GitHub restrito a este repositório (*Contents: Read and write* e *Pages: Read-only*).
+2. Edite textos, WhatsApp, produtos do caixa de demonstração, etapas do percurso, planos, segmentos, videoaulas e SEO.
+3. **Publicar** grava `content/site.json` e regenera os HTMLs, `sitemap.xml`, `robots.txt` e `llms.txt` num único commit.

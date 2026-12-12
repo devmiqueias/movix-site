@@ -1,20 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Card } from '@astryxdesign/core/Card';
-import { VStack } from '@astryxdesign/core/VStack';
-import { HStack } from '@astryxdesign/core/HStack';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { Button } from '@astryxdesign/core/Button';
-import { TextInput } from '@astryxdesign/core/TextInput';
-import { TextArea } from '@astryxdesign/core/TextArea';
-import { Selector } from '@astryxdesign/core/Selector';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
-import { RadioList, RadioListItem } from '@astryxdesign/core/RadioList';
-import { CheckboxList, CheckboxListItem } from '@astryxdesign/core/CheckboxList';
-import { useToast } from '@astryxdesign/core/Toast';
-import { Copy, Lock, Send } from 'lucide-react';
+import { Check, Copy, Lock, Send } from 'lucide-react';
 import type { SiteContact, SiteQuote } from '../types/site';
 import { buildWhatsappUrl, getWebpSrcSet } from '../utils/siteData';
+import { useToast } from './ui/Toast';
 import {
   EMPTY_QUOTE,
   buildPlanOptions,
@@ -30,9 +18,7 @@ import {
 interface QuoteRequestProps {
   quote: SiteQuote;
   contact: SiteContact;
-  /** Nomes dos planos de "Como contratar" (editáveis no painel). */
   planNames: readonly string[];
-  /** Plano escolhido num cartão de "Como contratar"; `nonce` muda a cada clique. */
   planRequest?: { plan: string; nonce: number };
 }
 
@@ -41,7 +27,7 @@ export function QuoteRequest({ quote, contact, planNames, planRequest }: QuoteRe
   const [form, setForm] = useState<QuoteForm>(EMPTY_QUOTE);
   const [errors, setErrors] = useState<QuoteErrors>({});
   const formRef = useRef<HTMLFormElement>(null);
-  // Itens em branco criados no painel não viram opção (nem passam na validação)
+
   const businessTypes = useMemo(
     () => [...new Set(quote.businessTypes.filter((t) => t.trim()))],
     [quote.businessTypes],
@@ -71,216 +57,261 @@ export function QuoteRequest({ quote, contact, planNames, planRequest }: QuoteRe
     const found = validateQuote(form, businessTypes);
     setErrors(found);
     if (Object.keys(found).length) {
-      // Leva o foco ao primeiro campo com erro (teclado e leitor de tela)
-      const first = found.name ? 'input[autocomplete="name"]' : '[role="combobox"]';
+      const first = found.name ? '#quote-name' : '#quote-business-type';
       formRef.current?.querySelector<HTMLElement>(first)?.focus();
-      showToast({ uniqueID: 'quote-invalid', body: Object.values(found).join(' ') });
+      showToast(Object.values(found).join(' '), 'quote-invalid');
       return;
     }
     window.open(buildWhatsappUrl(contact.whatsapp, message), '_blank', 'noopener,noreferrer');
-    // Com noopener não dá para saber se o navegador bloqueou a janela: sempre deixa a saída
-    showToast({
-      uniqueID: 'quote-sent',
-      body: `Se o WhatsApp não abriu, use "Copiar mensagem" e mande para ${contact.phoneDisplay}.`,
-    });
+    showToast(
+      `Se o WhatsApp não abriu, use "Copiar mensagem" e mande para ${contact.phoneDisplay}.`,
+      'quote-sent',
+    );
   };
 
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(message);
-      showToast({ uniqueID: 'quote-copy', body: `Mensagem copiada. Cole no WhatsApp ${contact.phoneDisplay}.` });
+      showToast(`Mensagem copiada. Cole no WhatsApp ${contact.phoneDisplay}.`, 'quote-copy');
     } catch {
-      showToast({ uniqueID: 'quote-copy-fail', body: `Não deu para copiar. Chame no WhatsApp ${contact.phoneDisplay}.` });
+      showToast(`Não deu para copiar. Chame no WhatsApp ${contact.phoneDisplay}.`, 'quote-copy-fail');
     }
   };
 
   return (
-    <section id="orcamento" className="movix-section" aria-labelledby="t-orcamento">
-      <div className="movix-wrap">
-        <div className="movix-quote-grid">
-          {/* Esquerda: quem atende e como funciona */}
-          <VStack gap={4} className="movix-quote-aside">
-            <VStack gap={2}>
-              <Heading level={2} id="t-orcamento" textWrap="balance">
-                {quote.title}
-              </Heading>
-              <Text type="body" color="secondary">
-                {quote.intro}
-              </Text>
-            </VStack>
+    <section id="orcamento" className="mx-section" aria-labelledby="t-orcamento">
+      <div className="mx-wrap">
+        <div className="mx-quote-grid">
+          <div className="mx-quote-aside">
+            <div className="mx-sec-head" style={{ marginBottom: 0 }}>
+              <span className="mx-eyebrow">
+                <span className="mx-eyebrow-tag">{quote.eyebrow}</span>
+                <span>Resposta rápida no WhatsApp</span>
+              </span>
+              <h2 id="t-orcamento">{quote.title}</h2>
+              <p>{quote.intro}</p>
+            </div>
 
             {quote.image && (
-            <figure className="movix-photo movix-photo-wide">
-              <img
-                src={quote.image}
-                srcSet={getWebpSrcSet(quote.image)}
-                sizes="(max-width: 980px) 92vw, 520px"
-                width={1264}
-                height={848}
-                loading="lazy"
-                alt={quote.imageAlt}
-              />
-            </figure>
+              <figure className="mx-quote-photo">
+                <img
+                  src={quote.image}
+                  srcSet={getWebpSrcSet(quote.image)}
+                  sizes="(max-width: 900px) 94vw, 520px"
+                  width={1264}
+                  height={848}
+                  loading="lazy"
+                  alt={quote.imageAlt}
+                />
+              </figure>
             )}
 
-            <ol className="movix-quote-steps">
+            <ol className="mx-steps">
               {quote.steps.map((step, idx) => (
                 <li key={step.title}>
-                  <span className="movix-quote-step-num" aria-hidden="true">
+                  <span className="mx-step-num mx-num" aria-hidden="true">
                     {idx + 1}
                   </span>
-                  <VStack gap={0.5}>
-                    <Text type="body" weight="bold">
-                      {step.title}
-                    </Text>
-                    <Text type="supporting" color="secondary">
-                      {step.text}
-                    </Text>
-                  </VStack>
+                  <div>
+                    <strong>{step.title}</strong>
+                    <span>{step.text}</span>
+                  </div>
                 </li>
               ))}
             </ol>
-          </VStack>
+          </div>
 
-          {/* Direita: formulário */}
-          <Card padding={5} elevation="low" className="movix-quote-card">
-            <form ref={formRef} onSubmit={handleSubmit} noValidate className="movix-quote-form">
-              <VStack gap={4}>
-                <div className="movix-quote-row">
-                  <TextInput
-                    label="Seu nome"
+          <div className="mx-quote-card">
+            <form ref={formRef} onSubmit={handleSubmit} noValidate className="mx-form">
+              <div className="mx-form-row">
+                <div className="mx-field">
+                  <label htmlFor="quote-name">
+                    Seu nome <span className="mx-field-req" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    id="quote-name"
+                    type="text"
+                    className="mx-input"
                     value={form.name}
-                    onChange={(v) => update('name', v.slice(0, QUOTE_LIMITS.name))}
-                    isRequired
+                    onChange={(e) => update('name', e.target.value.slice(0, QUOTE_LIMITS.name))}
+                    required
                     autoComplete="name"
                     autoCapitalize="words"
                     placeholder="Como podemos chamar você"
-                    status={errors.name ? { type: 'error', message: errors.name } : undefined}
-                    width="100%"
+                    aria-invalid={errors.name ? 'true' : undefined}
+                    aria-describedby={errors.name ? 'quote-name-err' : undefined}
                   />
-                  <TextInput
-                    label="Nome da loja"
-                    value={form.store}
-                    onChange={(v) => update('store', v.slice(0, QUOTE_LIMITS.store))}
-                    isOptional
-                    autoComplete="organization"
-                    width="100%"
-                  />
+                  {errors.name && (
+                    <span id="quote-name-err" className="mx-field-err" role="alert">
+                      {errors.name}
+                    </span>
+                  )}
                 </div>
 
-                <div className="movix-quote-row">
-                  <Selector
-                    label="Tipo de comércio"
-                    options={businessTypes}
-                    value={form.businessType || undefined}
-                    onChange={(v) => update('businessType', v ?? '')}
-                    placeholder="Escolha uma opção"
-                    isRequired
-                    presentation="adaptive"
-                    status={errors.businessType ? { type: 'error', message: errors.businessType } : undefined}
-                    width="100%"
+                <div className="mx-field">
+                  <label htmlFor="quote-store">
+                    Nome da loja <span className="mx-field-opt">(opcional)</span>
+                  </label>
+                  <input
+                    id="quote-store"
+                    type="text"
+                    className="mx-input"
+                    value={form.store}
+                    onChange={(e) => update('store', e.target.value.slice(0, QUOTE_LIMITS.store))}
+                    autoComplete="organization"
+                    placeholder="Ex.: Mercadinho Central"
                   />
-                  <TextInput
-                    label="Cidade"
+                </div>
+              </div>
+
+              <div className="mx-form-row">
+                <div className="mx-field">
+                  <label htmlFor="quote-business-type">
+                    Tipo de comércio <span className="mx-field-req" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    id="quote-business-type"
+                    className="mx-select"
+                    value={form.businessType}
+                    onChange={(e) => update('businessType', e.target.value)}
+                    required
+                    aria-invalid={errors.businessType ? 'true' : undefined}
+                    aria-describedby={errors.businessType ? 'quote-type-err' : undefined}
+                  >
+                    <option value="">Escolha uma opção</option>
+                    {businessTypes.map((type) => (
+                      <option key={type} value={type}>
+                        {type}
+                      </option>
+                    ))}
+                  </select>
+                  {errors.businessType && (
+                    <span id="quote-type-err" className="mx-field-err" role="alert">
+                      {errors.businessType}
+                    </span>
+                  )}
+                </div>
+
+                <div className="mx-field">
+                  <label htmlFor="quote-city">
+                    Cidade <span className="mx-field-opt">(opcional)</span>
+                  </label>
+                  <input
+                    id="quote-city"
+                    type="text"
+                    className="mx-input"
                     value={form.city}
-                    onChange={(v) => update('city', v.slice(0, QUOTE_LIMITS.city))}
-                    isOptional
+                    onChange={(e) => update('city', e.target.value.slice(0, QUOTE_LIMITS.city))}
                     autoComplete="address-level2"
                     placeholder="Ex.: Itabuna (BA)"
-                    width="100%"
                   />
                 </div>
+              </div>
 
-                <VStack gap={1.5}>
-                  <Text type="label" weight="semibold">
-                    Computadores de caixa na loja
-                  </Text>
-                  <SegmentedControl
-                    label="Computadores de caixa na loja"
-                    value={form.registers}
-                    onChange={(v) => update('registers', v)}
-                  >
-                    {REGISTER_OPTIONS.map((o) => (
-                      <SegmentedControlItem key={o} value={o} label={o} />
-                    ))}
-                  </SegmentedControl>
-                </VStack>
-
-                <RadioList
-                  containerClassName="movix-quote-plans"
-                  label="Formato de contratação"
-                  value={form.plan}
-                  onChange={(v) => update('plan', v)}
-                  orientation="horizontal"
-                  htmlName="plano"
-                >
-                  {planOptions.map((p) => (
-                    <RadioListItem key={p} value={p} label={p} />
+              <div className="mx-field">
+                <span className="mx-field-label" id="quote-registers-label">
+                  Computadores de caixa na loja
+                </span>
+                <div className="mx-seg" role="group" aria-labelledby="quote-registers-label">
+                  {REGISTER_OPTIONS.map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      aria-pressed={form.registers === opt}
+                      onClick={() => update('registers', opt)}
+                    >
+                      {opt}
+                    </button>
                   ))}
-                </RadioList>
+                </div>
+              </div>
 
-                <CheckboxList
-                  label="O que não pode faltar"
-                  description="Marque o que a sua loja usa ou precisa."
-                  value={[...form.needs]}
-                  onChange={(values) => update('needs', toggleFromList(form.needs, values, needs))}
-                  isOptional
-                  density="compact"
-                  containerClassName="movix-quote-needs"
-                >
-                  {needs.map((n) => (
-                    <CheckboxListItem key={n} value={n} label={n} />
+              <div className="mx-field">
+                <span className="mx-field-label" id="quote-plan-label">
+                  Formato de contratação
+                </span>
+                <div className="mx-chips" role="group" aria-labelledby="quote-plan-label">
+                  {planOptions.map((plan) => (
+                    <button
+                      key={plan}
+                      type="button"
+                      className="mx-chip"
+                      aria-pressed={form.plan === plan}
+                      onClick={() => update('plan', plan)}
+                    >
+                      {form.plan === plan && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                      <span>{plan}</span>
+                    </button>
                   ))}
-                </CheckboxList>
+                </div>
+              </div>
 
-                <TextArea
-                  label="Algo mais que devemos saber?"
-                  value={form.notes}
-                  onChange={(v) => update('notes', v.slice(0, QUOTE_LIMITS.notes))}
-                  isOptional
+              <div className="mx-field">
+                <span className="mx-field-label" id="quote-needs-label">
+                  O que não pode faltar <span className="mx-field-opt">(opcional)</span>
+                </span>
+                <div className="mx-chips" role="group" aria-labelledby="quote-needs-label">
+                  {needs.map((need) => {
+                    const selected = form.needs.includes(need);
+                    return (
+                      <button
+                        key={need}
+                        type="button"
+                        className="mx-chip"
+                        aria-pressed={selected}
+                        onClick={() => update('needs', toggleNeed(form.needs, need, needs))}
+                      >
+                        {selected && <Check size={14} strokeWidth={3} aria-hidden="true" />}
+                        <span>{need}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="mx-field">
+                <label htmlFor="quote-notes">
+                  Algo mais que devemos saber? <span className="mx-field-opt">(opcional)</span>
+                </label>
+                <textarea
+                  id="quote-notes"
+                  className="mx-textarea"
                   rows={3}
                   maxLength={QUOTE_LIMITS.notes}
-                  htmlMaxLength={QUOTE_LIMITS.notes}
+                  value={form.notes}
+                  onChange={(e) => update('notes', e.target.value.slice(0, QUOTE_LIMITS.notes))}
                   placeholder="Ex.: modelo da balança, se já tem impressora, melhor horário para a demonstração"
-                  width="100%"
                 />
+              </div>
 
-                <details className="movix-quote-preview">
-                  <summary>Ver a mensagem que será enviada</summary>
-                  <pre>{message}</pre>
-                </details>
+              <details className="mx-quote-preview">
+                <summary>Ver a mensagem que será enviada</summary>
+                <pre>{message}</pre>
+              </details>
 
-                <HStack gap={3} justify="end" align="center" wrap="wrap">
-                  <Button
-                    label="Copiar mensagem"
-                    type="button"
-                    variant="secondary"
-                    size="lg"
-                    icon={<Copy size={16} />}
-                    onClick={handleCopy}
-                  />
-                  <Button label={quote.submit} variant="primary" size="lg" type="submit" icon={<Send size={16} />} />
-                </HStack>
+              <div className="mx-form-actions">
+                <button
+                  type="button"
+                  className="mx-btn mx-btn-outline"
+                  onClick={handleCopy}
+                >
+                  <Copy size={16} aria-hidden="true" />
+                  <span>Copiar mensagem</span>
+                </button>
+                <button type="submit" className="mx-btn mx-btn-sign">
+                  <Send size={16} aria-hidden="true" />
+                  <span>{quote.submit}</span>
+                </button>
+              </div>
 
-                <HStack gap={1.5} align="start">
-                  <Lock size={14} aria-hidden="true" className="movix-quote-lock" />
-                  <Text type="supporting" color="secondary">
-                    {quote.privacy}
-                  </Text>
-                </HStack>
-              </VStack>
+              <p className="mx-privacy">
+                <Lock size={14} aria-hidden="true" style={{ flexShrink: 0, marginTop: 2 }} />
+                <span>{quote.privacy}</span>
+              </p>
             </form>
-          </Card>
+          </div>
         </div>
       </div>
     </section>
   );
-}
-
-/** O CheckboxList devolve a lista nova inteira; normaliza a ordem pelas opções do conteúdo. */
-function toggleFromList(current: readonly string[], next: string[], options: readonly string[]): string[] {
-  const added = next.find((n) => !current.includes(n));
-  const removed = current.find((c) => !next.includes(c));
-  const changed = added ?? removed;
-  return changed ? toggleNeed(current, changed, options) : [...current];
 }

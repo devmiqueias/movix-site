@@ -1,0 +1,149 @@
+/* Identidade "Sinalização Editorial" — tokens oficiais do Movix 2.18 (claro e escuro). */
+
+:root {
+  --sign: #FFD200;
+  --sign-hover: #FFDC33;
+  --sign-ink: #111111;
+
+  --bg: #FFFFFF;
+  --surface: #F5F5F2;
+  --surface-hover: #ECECE7;
+  --card: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #4A4A46;
+  --ink-3: #666660;
+  --border: #DCDCD6;
+  --border-strong: #8A8A84;
+  --rule: #111111;
+
+  --board: #111111;
+  --board-surface: #1B1B1B;
+  --board-text: #FFFFFF;
+  --board-muted: #C9C9C4;
+  --board-border: #2F2F2D;
+
+  --success: #0E7A46;
+  --success-bg: #E4F3EA;
+  --danger: #C4261D;
+  --danger-bg: #FCEAE8;
+  --warn-bg: #FFF4BF;
+  --warn-ink: #5A4400;
+
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --wrap: 1200px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+
+html[data-theme='dark'] {
+  --bg: #111111;
+  --surface: #181818;
+  --surface-hover: #222222;
+  --card: #161616;
+  --ink: #F3F3EF;
+  --ink-2: #BDBDB7;
+  --ink-3: #96968F;
+  --border: #2E2E2B;
+  --border-strong: #6A6A64;
+  --rule: #F3F3EF;
+
+  --board: #000000;
+  --board-surface: #141414;
+  --board-text: #F3F3EF;
+  --board-muted: #BDBDB7;
+  --board-border: #2C2C2A;
+
+  --success: #5CCB94;
+  --success-bg: rgba(92, 203, 148, 0.14);
+  --danger: #FF8A7E;
+  --danger-bg: rgba(255, 138, 126, 0.14);
+  --warn-bg: rgba(255, 210, 0, 0.15);
+  --warn-ink: #FFD200;
+  color-scheme: dark;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  font-family: "Overpass", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Overpass", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+h1, h2, h3, h4 {
+  margin: 0;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+::selection {
+  background: var(--sign);
+  color: var(--sign-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px var(--sign);
+  border-radius: var(--radius-xs);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

@@ -22,6 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{if(localStorage.getItem('movix_site_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){ } })();</script>
 <link rel="stylesheet" href="../css/segmento.css">
 <script type="application/ld+json">
 {
@@ -101,12 +102,18 @@
 <header class="faixa">
   <div class="largura faixa-linha">
     <a class="marca" href="../" aria-label="Movix PDV: página inicial">
-      <img src="../img/movix-icone.svg" width="34" height="34" alt=""><span>movix</span>
+      <img src="../img/movix-icone.svg" width="34" height="34" alt="">
+      <span class="marca-texto">
+        <span class="marca-nome">movix</span>
+        <span class="marca-sub">by brantec</span>
+      </span>
     </a>
     <nav class="faixa-nav" aria-label="Principal">
-      <a href="../#tour">Ver o sistema</a>
-      <a href="../#faq">Perguntas</a>
+      <a href="../#caixa-demo">Testar caixa</a>
+      <a href="../#percurso">Recursos</a>
+      <a href="../#perguntas">Perguntas</a>
       <a href="../aprenda-a-usar/">Aprenda a usar</a>
+      <button type="button" class="tema-btn" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">◐</button>
       <a class="botao botao-tinta" href="../#orcamento">Pedir orçamento</a>
     </nav>
   </div>
@@ -119,6 +126,7 @@
 
   <section class="largura topo">
     <div class="topo-texto">
+      <p class="rotulo">Movix 2.18 · PDV 100% offline</p>
       <h1>Sistema para distribuidora de bebidas: entrega, balcão e crediário de bares</h1>
       <p class="lead">O Movix nasceu no balcão de distribuidora. Pedido de entrega aberto até o cliente pagar, gelo e carvão saindo rápido no sábado e o crediário de bares e restaurantes com extrato organizado, sem depender da internet.</p>
       <div class="acoes">
@@ -127,9 +135,9 @@
       </div>
       <ul class="fatos">
         <li><strong>100% offline</strong> vende com a internet fora do ar</li>
-        <li><strong>F1 a F10</strong> cada tela num atalho de teclado</li>
-        <li><strong>5 formas</strong> PIX, dinheiro, débito, crédito e crediário</li>
-        <li><strong>Backup diário</strong> com cópia para pendrive ou nuvem</li>
+        <li><strong>3.600+ produtos</strong> base pronta que sugere nome e foto ao bipar</li>
+        <li><strong>F1 a F10</strong> cada tela num atalho direto no teclado</li>
+        <li><strong>Backup diário</strong> automático, com cópia extra e restauração segura</li>
         
       </ul>
     </div>
@@ -166,7 +174,7 @@
         </div>
       </article>
       <article class="recurso">
-        <img src="../img/movix-controle-de-estoque.webp" srcset="../img/movix-controle-de-estoque-720.webp 720w, ../img/movix-controle-de-estoque.webp 1440w" sizes="(max-width: 860px) 100vw, 520px" width="1440" height="900" alt="Controle de estoque do Movix com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição" loading="lazy">
+        <img src="../img/movix-controle-de-estoque.webp" srcset="../img/movix-controle-de-estoque-720.webp 720w, ../img/movix-controle-de-estoque.webp 1440w" sizes="(max-width: 860px) 100vw, 520px" width="1440" height="900" alt="Controle de estoque do Movix 2.18 com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição" loading="lazy">
         <div>
           <h3>Estoque separado por local</h3>
           <p>Saiba o que está no freezer, na gôndola e no depósito, com <b>custo e margem</b> de cada bebida.</p>
@@ -204,13 +212,15 @@
     </div>
   </section>
 
-  <section class="chamada" aria-labelledby="chamada">
-    <div class="largura">
-      <h2 id="chamada">Veja o Movix rodando na sua distribuidora</h2>
-      <p>Demonstração com os seus produtos, sem compromisso. Instalação e treinamento feitos pela nossa equipe.</p>
+  <section class="largura bloco" aria-labelledby="chamada">
+    <div class="chamada">
+      <div class="chamada-texto">
+        <h2 id="chamada">Veja o Movix rodando na sua distribuidora</h2>
+        <p>Demonstração com os seus produtos, sem compromisso. Instalação e treinamento feitos pela nossa equipe.</p>
+      </div>
       <div class="acoes">
-        <a class="botao botao-tinta" href="../#orcamento">Pedir orçamento</a>
-        <a class="botao botao-contorno-tinta" href="https://wa.me/5573974007373?text=Quero%20ver%20o%20Movix%20funcionando%20na%20minha%20distribuidora%20de%20bebidas" rel="noopener">WhatsApp (73) 97400-7373</a>
+        <a class="botao botao-sinal" href="../#orcamento">Pedir orçamento</a>
+        <a class="botao botao-contorno-claro" href="https://wa.me/5573974007373?text=Quero%20ver%20o%20Movix%20funcionando%20na%20minha%20distribuidora%20de%20bebidas" rel="noopener">WhatsApp (73) 97400-7373</a>
       </div>
     </div>
   </section>
@@ -224,6 +234,7 @@
       <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
       <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
       <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
+      <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
       
     </ul>
   </section>
@@ -231,7 +242,7 @@
 
 <footer class="rodape">
   <div class="largura">
-    <p>Movix PDV · programa de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec</p>
+    <p class="rodape-intro">Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec</p>
     <ul class="links-segmentos links-rodape">
       <li><a href="../">Página inicial</a></li>
       <li><a href="../aprenda-a-usar/">Aprenda a usar</a></li>
@@ -242,10 +253,12 @@
       <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
       <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
       <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
+      <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
       
     </ul>
-    <p class="nota">Telas reais do Movix com dados de demonstração. Fotos de pessoas: imagens ilustrativas.</p>
+    <p class="nota">Telas reais do Movix 2.18 com dados de demonstração. Fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL).</p>
   </div>
 </footer>
+<script>(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });})();</script>
 </body>
 </html>

@@ -1,26 +1,15 @@
 import { useState, useMemo, useCallback, useEffect } from 'react';
-import { Card } from '@astryxdesign/core/Card';
-import { VStack } from '@astryxdesign/core/VStack';
-import { HStack } from '@astryxdesign/core/HStack';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { Button } from '@astryxdesign/core/Button';
-import { Badge } from '@astryxdesign/core/Badge';
-import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl';
-import { ProgressBar } from '@astryxdesign/core/ProgressBar';
-import { Kbd } from '@astryxdesign/core/Kbd';
-import { Theme } from '@astryxdesign/core/theme';
 import {
+  Barcode,
+  CheckCircle2,
+  MessageCircle,
+  Minus,
+  Plus,
+  RotateCcw,
+  ShieldAlert,
   ShoppingCart,
   Trash2,
-  Plus,
-  Minus,
-  CheckCircle2,
-  ShieldAlert,
-  MessageCircle,
-  RotateCcw,
 } from 'lucide-react';
-import { themes, defaultThemeSlug } from '../../astryx-themes.js';
 import type { SiteContact, SiteDemo } from '../types/site';
 import { buildWhatsappUrl, formatBrl, parseBrNumber } from '../utils/siteData';
 
@@ -34,6 +23,8 @@ type PaymentMethod = 'PIX' | 'DINHEIRO' | 'CARTAO' | 'FIADO';
 interface CartLine {
   name: string;
   price: number;
+  wholesalePrice?: number;
+  wholesaleMin?: number;
   qty: number;
   isKg: boolean;
 }
@@ -47,15 +38,20 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
   const customerDebt = useMemo(() => parseBrNumber(demo.customerDebt), [demo.customerDebt]);
   const customerLimit = useMemo(() => parseBrNumber(demo.customerLimit), [demo.customerLimit]);
 
-  const products = useMemo(
+  const baseProducts = useMemo(
     () =>
       demo.products.map((p, index) => {
         const isKg = /^kg$/i.test(p.unit || '');
+        const price = parseBrNumber(p.price);
+        // Primeiro item (cerveja) demonstra preço de atacado automático a partir de 6 un
+        const hasWholesale = index === 0 && !isKg;
         return {
           id: `prod-${index}`,
           name: p.name,
-          price: parseBrNumber(p.price),
+          price,
           priceDisplay: p.price,
+          wholesalePrice: hasWholesale ? Math.round(price * 0.88 * 100) / 100 : undefined,
+          wholesaleMin: hasWholesale ? 6 : undefined,
           isKg,
           unitLabel: isKg ? 'kg' : 'un',
           step: isKg ? 0.25 : 1,
@@ -68,9 +64,19 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
   const [method, setMethod] = useState<PaymentMethod>('PIX');
   const [flashedProduct, setFlashedProduct] = useState<string | null>(null);
   const [saleState, setSaleState] = useState<'idle' | 'auth' | 'done'>('idle');
+  const [quickDemoAdded, setQuickDemoAdded] = useState(false);
+
+  const effectiveUnitPrice = (line: CartLine) =>
+    line.wholesalePrice && line.wholesaleMin && line.qty >= line.wholesaleMin
+      ? line.wholesalePrice
+      : line.price;
 
   const cartTotal = useMemo(
-    () => cart.reduce((acc, item) => acc + Math.round(item.price * item.qty * 100) / 100, 0),
+    () =>
+      cart.reduce(
+        (acc, item) => acc + Math.round(effectiveUnitPrice(item) * item.qty * 100) / 100,
+        0,
+      ),
     [cart],
   );
 
@@ -81,7 +87,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
   const cashNote = suggestedCashNote(cartTotal);
   const cashChange = Math.max(0, cashNote - cartTotal);
 
-  const addProduct = (prod: (typeof products)[number]) => {
+  const addProduct = (prod: (typeof baseProducts)[number]) => {
     if (saleState !== 'idle') setSaleState('idle');
     setCart((prev) => {
       const existing = prev.find((l) => l.name === prod.name);
@@ -92,10 +98,33 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
             : l,
         );
       }
-      return [...prev, { name: prod.name, price: prod.price, qty: prod.step, isKg: prod.isKg }];
+      return [
+        ...prev,
+        {
+          name: prod.name,
+          price: prod.price,
+          wholesalePrice: prod.wholesalePrice,
+          wholesaleMin: prod.wholesaleMin,
+          qty: prod.step,
+          isKg: prod.isKg,
+        },
+      ];
     });
     setFlashedProduct(prod.name);
-    window.setTimeout(() => setFlashedProduct(null), 260);
+    window.setTimeout(() => setFlashedProduct(null), 240);
+  };
+
+  const simulateQuickScan = () => {
+    if (saleState !== 'idle') setSaleState('idle');
+    const name = 'Coca-Cola Lata 350ml (base 3.600+)';
+    setCart((prev) => {
+      const existing = prev.find((l) => l.name === name);
+      if (existing) {
+        return prev.map((l) => (l.name === name ? { ...l, qty: l.qty + 1 } : l));
+      }
+      return [...prev, { name, price: 5.5, qty: 1, isKg: false }];
+    });
+    setQuickDemoAdded(true);
   };
 
   const updateLineQty = (name: string, delta: number) => {
@@ -111,6 +140,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
   const resetSale = () => {
     setCart([]);
     setSaleState('idle');
+    setQuickDemoAdded(false);
   };
 
   const finishSale = useCallback(() => {
@@ -122,7 +152,6 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
     }
   }, [cart.length, cartTotal, customerDebt, customerLimit, method, saleState]);
 
-  // Allow pressing real F9 on desktop when cart has items
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'F9' && cart.length > 0 && saleState === 'idle') {
@@ -147,296 +176,273 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
   );
 
   return (
-    <section id="caixa-demo" className="movix-section movix-section-surface" aria-labelledby="t-demo">
-      <div className="movix-wrap">
-        <VStack gap={5}>
-          <VStack gap={2} maxWidth={720}>
-            <HStack align="center" gap={2} wrap="wrap">
-              <Heading level={2} id="t-demo" textWrap="balance">
-                {demo.title}
-              </Heading>
-              <Kbd keys="F2" />
-            </HStack>
-            <Text type="body" color="secondary">
-              {demo.intro}
-            </Text>
-          </VStack>
+    <section id="caixa-demo" className="mx-section mx-section-surface" aria-labelledby="t-demo">
+      <div className="mx-wrap">
+        <div className="mx-sec-row">
+          <div className="mx-sec-head">
+            <div className="mx-eyebrow">
+              <span className="mx-kbd">F2</span>
+              <span>{demo.eyebrow || 'Teste agora'}</span>
+            </div>
+            <h2 id="t-demo">{demo.title}</h2>
+            <p>{demo.intro}</p>
+          </div>
+          <button
+            type="button"
+            className="mx-btn mx-btn-sm mx-btn-outline"
+            onClick={simulateQuickScan}
+          >
+            <Barcode size={16} />
+            <span>Simular bip de código novo (2.18)</span>
+          </button>
+        </div>
 
-          <Card padding={4} elevation="low">
-            <div className="movix-pos-layout">
-              {/* Left: Simple 1-click product grid (zero unnecessary inputs) */}
-              <div className="movix-pos-products" role="group" aria-label="Produtos da demonstração">
-                {products.map((prod) => (
+        <div className="mx-pos-shell">
+          <div className="mx-pos-grid">
+            <div>
+              {quickDemoAdded && (
+                <div
+                  style={{
+                    marginBottom: 12,
+                    padding: '9px 12px',
+                    borderRadius: 4,
+                    background: 'var(--warn-bg)',
+                    color: 'var(--warn-ink)',
+                    fontSize: '0.86rem',
+                    fontWeight: 700,
+                  }}
+                >
+                  Código 7894900011517 reconhecido na base escondida: nome preenchido na hora e lançado no carrinho.
+                </div>
+              )}
+
+              <div className="mx-pos-products" role="group" aria-label="Produtos da demonstração">
+                {baseProducts.map((prod) => (
                   <button
                     key={prod.id}
                     type="button"
-                    className="movix-pos-prod-btn"
+                    className="mx-pos-prod"
                     data-flash={flashedProduct === prod.name ? 'true' : 'false'}
                     onClick={() => addProduct(prod)}
                   >
-                    <HStack justify="between" align="center" width="100%">
-                      <Badge
-                        variant={prod.isKg ? 'yellow' : 'neutral'}
-                        label={prod.isKg ? 'BALANÇA · KG' : 'UN'}
-                      />
-                      <Plus size={16} color="var(--color-icon-accent)" />
-                    </HStack>
-
-                    <Text type="body" weight="bold">
-                      {prod.name}
-                    </Text>
-
-                    <Text type="body" weight="bold" color="accent" hasTabularNumbers>
-                      R$ {prod.priceDisplay}
-                      <Text as="span" type="supporting" color="secondary">
-                        /{prod.unitLabel}
-                      </Text>
-                    </Text>
+                    <div className="mx-pos-prod-head">
+                      <span className={prod.isKg ? 'mx-badge mx-badge-sign' : 'mx-badge'}>
+                        {prod.isKg ? 'Balança · kg' : 'Unidade'}
+                      </span>
+                      <Plus size={15} aria-hidden="true" />
+                    </div>
+                    <div className="mx-pos-prod-name">{prod.name}</div>
+                    <div>
+                      <div className="mx-pos-prod-price">
+                        R$ {prod.priceDisplay}
+                        <small>/{prod.unitLabel}</small>
+                      </div>
+                      {prod.wholesalePrice && prod.wholesaleMin && (
+                        <div className="mx-pos-prod-wholesale">
+                          Atacado {prod.wholesaleMin}+: {formatBrl(prod.wholesalePrice)}
+                        </div>
+                      )}
+                    </div>
                   </button>
                 ))}
               </div>
+            </div>
 
-              {/* Right: Clean Sale Summary */}
-              <div className="movix-subsurface">
-                {saleState === 'idle' && (
-                  <VStack gap={4}>
-                    <HStack align="center" justify="between">
-                      <HStack align="center" gap={2}>
-                        <ShoppingCart size={17} color="var(--color-icon-accent)" />
-                        <Heading level={3} style={{ fontSize: '1.05rem' }}>
-                          Carrinho de venda
-                        </Heading>
-                      </HStack>
-                      {cart.length > 0 && (
-                        <Button
-                          label="Limpar"
-                          size="sm"
-                          variant="ghost"
-                          icon={<Trash2 size={14} />}
-                          onClick={resetSale}
-                        />
-                      )}
-                    </HStack>
+            <div className="mx-pos-cart">
+              {saleState === 'idle' && (
+                <>
+                  <div className="mx-pos-cart-head">
+                    <h3>
+                      <ShoppingCart size={17} />
+                      <span>Venda atual</span>
+                    </h3>
+                    {cart.length > 0 && (
+                      <button
+                        type="button"
+                        className="mx-btn mx-btn-sm mx-btn-ghost"
+                        onClick={resetSale}
+                      >
+                        <Trash2 size={14} />
+                        <span>Limpar</span>
+                      </button>
+                    )}
+                  </div>
 
-                    {cart.length === 0 ? (
-                      <div className="movix-subsurface-row" style={{ paddingBlock: 22 }}>
-                        <VStack gap={1} align="center" style={{ textAlign: 'center' }}>
-                          <Text type="body" weight="semibold">
-                            Toque nos produtos ao lado para montar uma venda
-                          </Text>
-                          <Text type="supporting" color="secondary">
-                            Itens por KG entram por peso, como na balança do balcão.
-                          </Text>
-                        </VStack>
-                      </div>
-                    ) : (
-                      <VStack gap={1} style={{ maxHeight: 210, overflowY: 'auto' }}>
-                        {cart.map((line) => (
-                          <div key={line.name} className="movix-subsurface-row">
-                            <HStack align="center" justify="between" gap={2}>
-                              <VStack gap={0} style={{ minWidth: 0, flex: 1 }}>
-                                <Text type="label" weight="bold">
-                                  {line.name}
-                                </Text>
-                                <Text type="supporting" color="secondary" hasTabularNumbers>
-                                  {line.isKg
-                                    ? `${line.qty.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} kg`
-                                    : `${line.qty}×`}{' '}
-                                  · {formatBrl(line.price)}
-                                </Text>
-                              </VStack>
-
-                              <HStack align="center" gap={1}>
-                                <Button
-                                  label="Diminuir"
-                                  size="sm"
-                                  variant="ghost"
-                                  isIconOnly
-                                  icon={<Minus size={13} />}
-                                  onClick={() => updateLineQty(line.name, line.isKg ? -0.25 : -1)}
-                                />
-                                <Text type="label" weight="bold" hasTabularNumbers>
-                                  {formatBrl(line.price * line.qty)}
-                                </Text>
-                                <Button
-                                  label="Aumentar"
-                                  size="sm"
-                                  variant="ghost"
-                                  isIconOnly
-                                  icon={<Plus size={13} />}
-                                  onClick={() => updateLineQty(line.name, line.isKg ? 0.25 : 1)}
-                                />
-                              </HStack>
-                            </HStack>
+                  {cart.length === 0 ? (
+                    <div className="mx-pos-empty">
+                      <strong>Clique nos produtos ao lado para montar a venda</strong>
+                      <span>Itens por kg entram por peso; 6+ latas viram preço de atacado.</span>
+                    </div>
+                  ) : (
+                    <div className="mx-pos-lines">
+                      {cart.map((line) => {
+                        const unitPrice = effectiveUnitPrice(line);
+                        const isWholesale = unitPrice < line.price;
+                        return (
+                          <div key={line.name} className="mx-pos-line">
+                            <div className="mx-pos-line-info">
+                              <strong>{line.name}</strong>
+                              <span>
+                                {line.isKg
+                                  ? `${line.qty.toLocaleString('pt-BR', { minimumFractionDigits: 3 })} kg`
+                                  : `${line.qty}×`}{' '}
+                                · {formatBrl(unitPrice)}
+                                {isWholesale ? ' (atacado)' : ''}
+                              </span>
+                            </div>
+                            <div className="mx-pos-qty">
+                              <button
+                                type="button"
+                                aria-label={`Diminuir ${line.name}`}
+                                onClick={() => updateLineQty(line.name, line.isKg ? -0.25 : -1)}
+                              >
+                                <Minus size={12} />
+                              </button>
+                              <strong style={{ fontSize: '0.88rem', minWidth: 64, textAlign: 'right' }}>
+                                {formatBrl(unitPrice * line.qty)}
+                              </strong>
+                              <button
+                                type="button"
+                                aria-label={`Aumentar ${line.name}`}
+                                onClick={() => updateLineQty(line.name, line.isKg ? 0.25 : 1)}
+                              >
+                                <Plus size={12} />
+                              </button>
+                            </div>
                           </div>
-                        ))}
-                      </VStack>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  <div className="mx-pos-total-board">
+                    <div className="mx-pos-total-row">
+                      <span className="mx-pos-total-label">Total</span>
+                      <span className="mx-pos-total-val">{formatBrl(cartTotal)}</span>
+                    </div>
+
+                    <div className="mx-pay-tabs" role="group" aria-label="Forma de pagamento">
+                      {(
+                        [
+                          ['PIX', 'PIX'],
+                          ['DINHEIRO', 'Dinheiro'],
+                          ['CARTAO', 'Cartão'],
+                          ['FIADO', 'Crediário'],
+                        ] as const
+                      ).map(([val, lbl]) => (
+                        <button
+                          key={val}
+                          type="button"
+                          className="mx-pay-tab"
+                          aria-pressed={method === val}
+                          onClick={() => setMethod(val)}
+                        >
+                          {lbl}
+                        </button>
+                      ))}
+                    </div>
+
+                    {method === 'DINHEIRO' && cartTotal > 0 && (
+                      <div className="mx-pay-info">
+                        <div className="mx-pay-info-row">
+                          <span>Cliente pagou com {formatBrl(cashNote)}</span>
+                          <strong style={{ color: 'var(--sign)' }}>Troco {formatBrl(cashChange)}</strong>
+                        </div>
+                      </div>
                     )}
 
-                    <Theme theme={themes[defaultThemeSlug] || themes.neutral} mode="dark">
-                      <div className="movix-plate" style={{ padding: 20, borderRadius: 14 }}>
-                        <VStack gap={3} style={{ position: 'relative', zIndex: 1 }}>
-                          <HStack align="end" justify="between">
-                            <Text
-                              type="label"
-                              color="inherit"
-                              style={{ opacity: 0.88, letterSpacing: '0.08em', textTransform: 'uppercase' }}
-                            >
-                              Total
-                            </Text>
-                            <span
-                              className="movix-num"
-                              style={{ fontSize: 'clamp(1.9rem, 3vw, 2.35rem)', fontWeight: 800 }}
-                            >
-                              {formatBrl(cartTotal)}
-                            </span>
-                          </HStack>
-
-                          <SegmentedControl
-                            label="Forma de pagamento"
-                            size="md"
-                            layout="fill"
-                            value={method}
-                            onChange={(v) => setMethod(v as PaymentMethod)}
-                          >
-                            <SegmentedControlItem value="PIX" label="PIX" />
-                            <SegmentedControlItem value="DINHEIRO" label="Dinheiro" />
-                            <SegmentedControlItem value="CARTAO" label="Cartão" />
-                            <SegmentedControlItem value="FIADO" label="Crediário" />
-                          </SegmentedControl>
-
-                          {method === 'DINHEIRO' && cartTotal > 0 && (
-                            <HStack
-                              justify="between"
-                              align="center"
-                              style={{ background: 'rgba(255,255,255,0.1)', borderRadius: 3, padding: '8px 12px' }}
-                            >
-                              <Text type="supporting" color="inherit">
-                                Cliente pagou com {formatBrl(cashNote)}
-                              </Text>
-                              <Text
-                                type="label"
-                                weight="bold"
-                                color="inherit"
-                                hasTabularNumbers
-                                style={{ color: '#FFD200' }}
-                              >
-                                Troco {formatBrl(cashChange)}
-                              </Text>
-                            </HStack>
-                          )}
-
-                          {method === 'FIADO' && (
-                            <VStack
-                              gap={1.5}
-                              style={{ background: 'rgba(255,255,255,0.1)', borderRadius: 3, padding: '10px 12px' }}
-                            >
-                              <HStack justify="between" align="center">
-                                <Text type="label" color="inherit">
-                                  {demo.customer} · limite {formatBrl(customerLimit)}
-                                </Text>
-                                <Text type="supporting" color="inherit" hasTabularNumbers>
-                                  {formatBrl(projectedDebt)}
-                                </Text>
-                              </HStack>
-                              <ProgressBar
-                                label="Limite de crédito"
-                                isLabelHidden
-                                value={debtPercent}
-                                max={100}
-                                variant={fiadoOverLimit ? 'warning' : 'success'}
-                              />
-                              <Text
-                                type="supporting"
-                                color="inherit"
-                                style={{ color: fiadoOverLimit ? '#FFD200' : '#C9C9C4' }}
-                              >
-                                {fiadoOverLimit
-                                  ? 'Ultrapassa o limite: o caixa pede a senha do administrador.'
-                                  : `Já deve ${formatBrl(customerDebt)} · dentro do limite combinado.`}
-                              </Text>
-                            </VStack>
-                          )}
-
-                          <button
-                            type="button"
-                            disabled={cart.length === 0}
-                            onClick={finishSale}
-                            className="movix-cta-amber"
-                            style={{
-                              width: '100%',
-                              opacity: cart.length === 0 ? 0.55 : 1,
-                              cursor: cart.length === 0 ? 'not-allowed' : 'pointer',
-                            }}
-                          >
-                            <CheckCircle2 size={18} />
-                            <span>Finalizar venda</span>
-                            <Kbd keys="F9" />
-                          </button>
-                        </VStack>
+                    {method === 'FIADO' && (
+                      <div className="mx-pay-info">
+                        <div className="mx-pay-info-row">
+                          <span>
+                            {demo.customer} · limite {formatBrl(customerLimit)}
+                          </span>
+                          <strong>{formatBrl(projectedDebt)}</strong>
+                        </div>
+                        <div className="mx-bar-track" aria-hidden="true">
+                          <div
+                            className={fiadoOverLimit ? 'mx-bar-fill is-warn' : 'mx-bar-fill'}
+                            style={{ width: `${debtPercent}%` }}
+                          />
+                        </div>
+                        <span style={{ color: fiadoOverLimit ? 'var(--sign)' : 'var(--board-muted)' }}>
+                          {fiadoOverLimit
+                            ? 'Ultrapassa o limite: o caixa pede a senha do administrador.'
+                            : `Saldo atual ${formatBrl(customerDebt)} · dentro do limite combinado.`}
+                        </span>
                       </div>
-                    </Theme>
-                  </VStack>
-                )}
+                    )}
 
-                {saleState === 'auth' && (
-                  <VStack gap={4} align="center" style={{ textAlign: 'center', paddingBlock: 20 }}>
-                    <ShieldAlert size={44} color="var(--color-warning)" />
-                    <Heading level={3} style={{ fontSize: '1.25rem' }}>
-                      Limite de crédito protegido
-                    </Heading>
-                    <Text type="body" color="secondary" style={{ maxWidth: '38ch' }}>
-                      {demo.customer} passaria a dever{' '}
-                      <strong>{formatBrl(customerDebt + cartTotal)}</strong>, acima do limite de{' '}
-                      <strong>{formatBrl(customerLimit)}</strong>. No Movix, só o administrador libera.
-                    </Text>
-                    <HStack gap={2} wrap="wrap" justify="center">
-                      <Button
-                        label="Autorizar (simulação)"
-                        variant="primary"
-                        onClick={() => setSaleState('done')}
-                      />
-                      <Button label="Voltar" variant="secondary" onClick={() => setSaleState('idle')} />
-                    </HStack>
-                  </VStack>
-                )}
+                    <button
+                      type="button"
+                      className="mx-pos-finish-btn"
+                      disabled={cart.length === 0}
+                      onClick={finishSale}
+                    >
+                      <CheckCircle2 size={18} />
+                      <span>Finalizar venda</span>
+                      <span className="mx-kbd">F9</span>
+                    </button>
+                  </div>
+                </>
+              )}
 
-                {saleState === 'done' && (
-                  <VStack gap={4} align="center" style={{ textAlign: 'center', paddingBlock: 20 }}>
-                    <CheckCircle2 size={46} color="var(--color-icon-accent)" />
-                    <Heading level={3} style={{ fontSize: '1.3rem' }}>
-                      Venda concluída em segundos
-                    </Heading>
-                    <Text type="body" color="secondary" style={{ maxWidth: '38ch' }}>
-                      <strong>{formatBrl(cartTotal)}</strong> recebidos {methodSummary[method]}. No
-                      Movix real, o estoque baixa na hora e o valor entra no fechamento do turno.
-                    </Text>
-                    <HStack gap={2} wrap="wrap" justify="center">
-                      <Button
-                        label="Agendar demonstração"
-                        variant="primary"
-                        icon={<MessageCircle size={15} />}
-                        href={waDemoUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                      <Button
-                        label="Nova venda"
-                        variant="secondary"
-                        icon={<RotateCcw size={15} />}
-                        onClick={resetSale}
-                      />
-                    </HStack>
-                  </VStack>
-                )}
-              </div>
+              {saleState === 'auth' && (
+                <div className="mx-pos-result">
+                  <ShieldAlert size={40} color="var(--danger)" />
+                  <h3>Limite de crédito protegido</h3>
+                  <p>
+                    {demo.customer} passaria a dever{' '}
+                    <strong>{formatBrl(customerDebt + cartTotal)}</strong>, acima do limite de{' '}
+                    <strong>{formatBrl(customerLimit)}</strong>. No Movix, só o administrador libera.
+                  </p>
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+                    <button
+                      type="button"
+                      className="mx-btn mx-btn-sign"
+                      onClick={() => setSaleState('done')}
+                    >
+                      Autorizar (simulação)
+                    </button>
+                    <button
+                      type="button"
+                      className="mx-btn mx-btn-outline"
+                      onClick={() => setSaleState('idle')}
+                    >
+                      Voltar
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {saleState === 'done' && (
+                <div className="mx-pos-result">
+                  <CheckCircle2 size={42} color="var(--success)" />
+                  <h3>Venda concluída em segundos</h3>
+                  <p>
+                    <strong>{formatBrl(cartTotal)}</strong> recebidos {methodSummary[method]}. No
+                    Movix real, o estoque baixa na hora e o valor entra no fechamento do turno.
+                  </p>
+                  <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
+                    <a
+                      href={waDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mx-btn mx-btn-sign"
+                    >
+                      <MessageCircle size={16} />
+                      <span>Agendar demonstração</span>
+                    </a>
+                    <button type="button" className="mx-btn mx-btn-outline" onClick={resetSale}>
+                      <RotateCcw size={15} />
+                      <span>Nova venda</span>
+                    </button>
+                  </div>
+                </div>
+              )}
             </div>
-          </Card>
-
-          <Text type="supporting" color="secondary">
-            Simulação com produtos de exemplo. Na sua loja, o leitor de código de barras e a balança fazem esse trabalho automaticamente.
-          </Text>
-        </VStack>
+          </div>
+        </div>
       </div>
     </section>
   );

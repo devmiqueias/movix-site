@@ -1,13 +1,4 @@
 import { useState, useEffect, useRef } from 'react';
-import { Card } from '@astryxdesign/core/Card';
-import { VStack } from '@astryxdesign/core/VStack';
-import { HStack } from '@astryxdesign/core/HStack';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { Button } from '@astryxdesign/core/Button';
-import { Badge } from '@astryxdesign/core/Badge';
-import { ProgressBar } from '@astryxdesign/core/ProgressBar';
-import { Kbd } from '@astryxdesign/core/Kbd';
 import { Check, ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { getWebpSrcSet, parseRichBold } from '../utils/siteData';
@@ -32,7 +23,7 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
           }
         });
       },
-      { rootMargin: '-38% 0px -46% 0px' },
+      { rootMargin: '-36% 0px -46% 0px' },
     );
 
     stepRefs.current.forEach((el) => {
@@ -54,169 +45,164 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
   };
 
   return (
-    <section id="percurso" className="movix-section" aria-labelledby="t-tour">
-      <div className="movix-wrap">
-        <VStack gap={6}>
-          <HStack align="end" justify="between" gap={4} wrap="wrap">
-            <VStack gap={2} maxWidth={720}>
-              <Heading level={2} id="t-tour" textWrap="balance">
-                {tour.title}
-              </Heading>
-              <Text type="body" color="secondary">
-                {tour.intro}
-              </Text>
-            </VStack>
+    <section id="percurso" className="mx-section" aria-labelledby="t-tour">
+      <div className="mx-wrap">
+        <div className="mx-sec-row">
+          <div className="mx-sec-head">
+            <span className="mx-eyebrow">
+              <span className="mx-eyebrow-tag">{tour.eyebrow}</span>
+              <span>Telas reais da versão 2.18</span>
+            </span>
+            <h2 id="t-tour">{tour.title}</h2>
+            <p>{tour.intro}</p>
+          </div>
 
-            <HStack gap={2} align="center">
-              <Button
-                label="Anterior"
-                size="sm"
-                variant="secondary"
-                icon={<ChevronLeft size={16} />}
-                onClick={() => selectStep(activeIndex - 1, true)}
-              />
-              <Badge variant="neutral" label={`${activeIndex + 1} de ${tour.steps.length}`} />
-              <Button
-                label="Próxima"
-                size="sm"
-                variant="secondary"
-                endContent={<ChevronRight size={16} />}
-                onClick={() => selectStep(activeIndex + 1, true)}
-              />
-            </HStack>
-          </HStack>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <button
+              type="button"
+              className="mx-btn mx-btn-outline mx-btn-sm"
+              onClick={() => selectStep(activeIndex - 1, true)}
+              aria-label="Tela anterior"
+            >
+              <ChevronLeft size={16} aria-hidden="true" />
+              <span>Anterior</span>
+            </button>
+            <span className="mx-badge mx-num" aria-live="polite">
+              {activeIndex + 1} / {tour.steps.length}
+            </span>
+            <button
+              type="button"
+              className="mx-btn mx-btn-outline mx-btn-sm"
+              onClick={() => selectStep(activeIndex + 1, true)}
+              aria-label="Próxima tela"
+            >
+              <span>Próxima</span>
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
 
-          <div className="movix-tour-grid">
-            <VStack gap={3}>
-              {tour.steps.map((step, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <article
-                    key={step.id}
-                    id={step.id}
-                    data-step-idx={idx}
-                    ref={(el) => {
-                      stepRefs.current[idx] = el;
-                    }}
-                    style={{ scrollMarginTop: 92 }}
+        <div className="mx-tour-grid">
+          <div className="mx-tour-list">
+            {tour.steps.map((step, idx) => {
+              const isActive = idx === activeIndex;
+              return (
+                <article
+                  key={step.id}
+                  id={step.id}
+                  data-step-idx={idx}
+                  ref={(el) => {
+                    stepRefs.current[idx] = el;
+                  }}
+                  style={{ scrollMarginTop: 88 }}
+                >
+                  <button
+                    type="button"
+                    className="mx-tour-item"
+                    data-active={isActive ? 'true' : 'false'}
+                    onClick={() => selectStep(idx, false)}
+                    aria-current={isActive ? 'step' : undefined}
                   >
-                    <button
-                      type="button"
-                      className="movix-tour-step-btn"
-                      data-active={isActive ? 'true' : 'false'}
-                      onClick={() => selectStep(idx, false)}
-                      aria-current={isActive ? 'step' : undefined}
-                    >
-                      <VStack gap={3}>
-                        <HStack justify="between" align="center" gap={2}>
-                          <HStack gap={2} align="center">
-                            <Kbd keys={step.key} />
-                            <Badge variant={isActive ? 'yellow' : 'neutral'} label={step.exit} />
-                          </HStack>
-                          <Text type="supporting" color="secondary" hasTabularNumbers>
-                            0{idx + 1}
-                          </Text>
-                        </HStack>
-
-                        <Heading level={3} style={{ fontSize: '1.2rem' }} textWrap="balance">
-                          {step.title}
-                        </Heading>
-
-                        <Text type="body" color="secondary">
-                          {step.text}
-                        </Text>
-
-                        {isActive && (
-                          <ul className="movix-ticks" style={{ paddingTop: 4 }}>
-                            {step.ticks.map((tick, tIdx) => (
-                              <li key={tIdx}>
-                                <span className="movix-tick-icon" aria-hidden="true">
-                                  <Check size={13} strokeWidth={3} />
-                                </span>
-                                <span>
-                                  {parseRichBold(tick).map((part, pIdx) =>
-                                    part.bold ? (
-                                      <strong key={pIdx}>{part.text}</strong>
-                                    ) : (
-                                      <span key={pIdx}>{part.text}</span>
-                                    ),
-                                  )}
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        )}
-                      </VStack>
-                    </button>
-                  </article>
-                );
-              })}
-            </VStack>
-
-            {activeStep && (
-              <div className="movix-tour-sticky">
-                <Card padding={4} elevation="low">
-                  <VStack gap={3}>
-                    <HStack justify="between" align="center" gap={2} wrap="wrap">
-                      <HStack align="center" gap={2}>
-                        <Kbd keys={activeStep.key} />
-                        <Text type="body" weight="bold">
-                          {activeStep.label}
-                        </Text>
-                      </HStack>
-                      <Button
-                        label="Ampliar"
-                        size="sm"
-                        variant="secondary"
-                        icon={<Expand size={14} />}
-                        onClick={() => onOpenLightbox(activeStep.image)}
-                      />
-                    </HStack>
-
-                    <div className="movix-stage-card" style={{ boxShadow: 'none' }}>
-                      <div
-                        className="movix-shot-viewport"
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`Ampliar tela: ${activeStep.label}`}
-                        onClick={() => onOpenLightbox(activeStep.image)}
-                        onKeyDown={(e) => {
-                          if (e.key === 'Enter' || e.key === ' ') {
-                            e.preventDefault();
-                            onOpenLightbox(activeStep.image);
-                          }
-                        }}
-                      >
-                        <img
-                          key={activeStep.image}
-                          src={activeStep.image}
-                          srcSet={getWebpSrcSet(activeStep.image)}
-                          sizes="(max-width: 960px) 92vw, 660px"
-                          width={1440}
-                          height={900}
-                          loading="lazy"
-                          alt={activeStep.alt}
-                        />
-                        <span className="movix-shot-zoom-pill">
-                          <Expand size={13} />
-                          Ver em tela cheia
+                    <div className="mx-tour-item-head">
+                      <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                        <kbd className="mx-kbd">{step.key}</kbd>
+                        <span className={isActive ? 'mx-badge mx-badge-sign' : 'mx-badge'}>
+                          {step.exit}
                         </span>
-                      </div>
+                      </span>
+                      <span className="mx-num" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-3)' }}>
+                        0{idx + 1}
+                      </span>
                     </div>
 
-                    <ProgressBar
-                      label="Progresso no percurso de telas"
-                      isLabelHidden
-                      value={progress}
-                      max={100}
-                      variant="accent"
-                    />
-                  </VStack>
-                </Card>
-              </div>
-            )}
+                    <h3>{step.title}</h3>
+
+                    {isActive && (
+                      <>
+                        <p>{step.text}</p>
+                        <ul className="mx-ticks">
+                          {step.ticks.map((tick, tIdx) => (
+                            <li key={tIdx}>
+                              <span className="mx-tick-dot" aria-hidden="true">
+                                <Check size={12} strokeWidth={3} />
+                              </span>
+                              <span>
+                                {parseRichBold(tick).map((part, pIdx) =>
+                                  part.bold ? (
+                                    <strong key={pIdx}>{part.text}</strong>
+                                  ) : (
+                                    <span key={pIdx}>{part.text}</span>
+                                  ),
+                                )}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </>
+                    )}
+                  </button>
+                </article>
+              );
+            })}
           </div>
-        </VStack>
+
+          {activeStep && (
+            <div className="mx-tour-sticky">
+              <div className="mx-stage">
+                <div className="mx-stage-bar">
+                  <span className="mx-stage-bar-left">
+                    <kbd className="mx-kbd">{activeStep.key}</kbd>
+                    <span>{activeStep.label}</span>
+                  </span>
+                  <button
+                    type="button"
+                    className="mx-stage-zoom-btn"
+                    onClick={() => onOpenLightbox(activeStep.image)}
+                  >
+                    <Expand size={13} aria-hidden="true" />
+                    <span>Ampliar</span>
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  className="mx-stage-viewport"
+                  aria-label={`Ampliar tela: ${activeStep.label}`}
+                  onClick={() => onOpenLightbox(activeStep.image)}
+                >
+                  <img
+                    key={activeStep.image}
+                    src={activeStep.image}
+                    srcSet={getWebpSrcSet(activeStep.image)}
+                    sizes="(max-width: 960px) 94vw, 660px"
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    alt={activeStep.alt}
+                  />
+                </button>
+
+                <div
+                  role="progressbar"
+                  aria-label="Progresso no percurso de telas"
+                  aria-valuenow={progress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  style={{ height: 4, background: 'var(--border)' }}
+                >
+                  <div
+                    style={{
+                      width: `${progress}%`,
+                      height: '100%',
+                      background: 'var(--sign)',
+                      transition: 'width 180ms var(--ease)',
+                    }}
+                  />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

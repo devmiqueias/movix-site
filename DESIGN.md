@@ -1,24 +1,29 @@
 # DESIGN.md — Movix PDV Site
 
-## Identidade visual ("Sinalização", a mesma do app Movix 2.12)
+## Identidade visual ("Sinalização Editorial", alinhada ao Movix 2.18)
 
-- **Conceito:** placas de sinalização de aeroporto: amarelo-sinal com tinta preta para "você está aqui / faça isto agora", quadros pretos com texto branco, superfícies chapadas. Sem vidro, sem desfoque, sem sombra e sem degradê.
-- **Marca Movix:** placa amarela `#FFD200` com o "M" em tinta `#111111` e o ponto como quadrado de pictograma (`img/movix-icone.svg`, `src/components/MovixLogo.tsx`; mesmo desenho do app, do instalador, das Ferramentas e do Ativador).
-- **Cores:** amarelo-sinal `#FFD200` (CTA principal, seleção, item ativo, filete no topo das placas, barra de progresso de rolagem); tinta `#111111`; chão branco `#FFFFFF` (claro) ou `#121212` (escuro); superfície `#F4F4F1` / `#1A1A1A`; linhas `#DCDCD7` / `#333333`. Verde só para sucesso (`#0F7A45` / `#5CCB94`).
-- **Placa principal** (`.movix-plate`): quadro preto, filete amarelo de 8px no topo, título branco com destaque em amarelo, CTA amarelo com tinta preta e ação secundária com contorno.
-- **Moldura das telas** (`.movix-stage-card`): faixa amarela com o nome da tela, como a faixa "você está aqui" do app.
-- **Cantos:** 3px (elementos) e 4px (cartões e placas).
-- **Tipografia:** `Overpass` variável (self-hosted em `fonts/`, licença OFL), `tabular-nums` em valores e `text-wrap: balance` em títulos.
-- **Modos de cor:** claro (padrão, como o app) e escuro, alternáveis no cabeçalho.
-- **Imagens:** capturas reais do Movix 2.12 numa loja de demonstração (1440×900 e 720×450 em webp; `img/movix-og.jpg` 1200×630).
-- **Pessoas:** fotos ilustrativas geradas com o Gemini (Agy) em 03/12/2026 (`img/pessoa-*.webp`, com versão `-720`): comerciantes brasileiros no balcão, luz natural, um toque de amarelo-sinal em objeto (avental, cesta, engradado), sem texto nem marcas. Ficam chapadas, cantos de 4px, sem sombra; legenda é uma faixa amarela no canto. O rodapé avisa que são ilustrativas; nunca usar uma foto dessas como depoimento ou cliente real.
-- **Pedido de orçamento** (`#orcamento`): formulário curto (nome e tipo de comércio obrigatórios) que monta a mensagem e abre o WhatsApp; nada é guardado no site. Ação principal à direita, "Copiar mensagem" à esquerda.
+- **Conceito:** placas de sinalização de aeroporto em ritmo editorial limpo: chão branco `#FFFFFF` (ou `#111110` no modo escuro), amarelo-sinal `#FFD200` reservado para CTA principal, seleção ativa e filete no topo das placas escuras (`#111111`), sem sombras difusas, sem vidro e sem degradês.
+- **Marca Movix:** placa amarela `#FFD200` com o "M" em tinta `#111111` e o ponto quadrado (`img/movix-icone.svg`, `src/components/MovixLogo.tsx`), acompanhada por `movix / by brantec` na Home, em `aprenda-a-usar/` e nas 8 páginas de segmento.
+- **Paleta:**
+  - Claro: chão `#FFFFFF`, superfície `#F5F5F2`, tinta `#111111`, texto secundário `#4A4A46`, borda `#E2E2DC`, amarelo-sinal `#FFD200`.
+  - Escuro (`html[data-theme="dark"]`, sincronizado em todas as páginas via `localStorage.movix_site_theme`): chão `#111110`, superfície `#1B1B19`, cartão `#181816`, tinta `#F6F6F2`, amarelo-sinal `#FFD200`.
+  - Sucesso: `#0F7A45` (claro) / `#4ADE80` (escuro).
+- **Cantos:** retos e consistentes (`3px` em controles/badges e `4px` em cartões e placas).
+- **Tipografia:** `Overpass` variável hospedada localmente em `fonts/` (licença OFL), `tabular-nums` em preços/números e `text-wrap: balance` em títulos. Nenhuma fonte externa nem fallback `Figtree`.
+- **Capturas reais:** telas reais do **Movix 2.18.0** em `1440×900` e `720×450` (WebP) mais `img/movix-og.jpg` (`1200×630`), incluindo o cadastro rápido no caixa (`img/movix-cadastro-rapido.webp`).
+- **Fotos ilustrativas:** comerciantes no balcão (`img/pessoa-*.webp`) usadas nos perfis de público e no bloco de orçamento. Nunca apresentadas como depoimento real.
 
-## Sistema de componentes (`@astryxdesign/core`)
+## Arquitetura de UI e CSS (leve, sem framework de design externo)
 
-- Controles interativos usam componentes acessíveis de `@astryxdesign/core`: `Button`, `Card`, `ClickableCard`, `SelectableCard`, `SegmentedControl`, `ProgressBar`, `Drawer`, `Lightbox`, `CollapsibleGroup`/`Collapsible`, `Badge`, `Kbd`, `Tooltip` e `useToast`.
-- Tema local em `src/themes/movix/movixTheme.ts` (`extends: neutralTheme`), compilado com `npx astryx theme build src/themes/movix/movixTheme.ts` e registrado em `astryx-themes.js`.
-- Selos de estado ativo usam `variant="yellow"`; verde (`success`) só para resultado positivo.
-- Hierarquia plana: sem `Card` dentro de `Card` (usar `.movix-subsurface` / `.movix-subsurface-row`).
-- No celular, seletores (`SegmentedControl`) rolam de lado em vez de cortar o nome.
-- Superfícies do navegador estilizadas (`::selection`, `caret-color`, `:focus-visible`, `scrollbar-color`) e respeito a `prefers-reduced-motion: reduce`.
+- **Stack da Home:** React 19 + TypeScript + Vite + `lucide-react`, sem `@astryxdesign/*` nem `@stylexjs/stylex`.
+- **Tokens e estilos:** `src/styles/tokens.css` (tokens claro/escuro e reset) + `src/styles/site.css` (zero `!important`).
+- **Primitivos acessíveis próprios (`src/components/ui/`):** `Drawer.tsx` (Escape + backdrop), `Lightbox.tsx` (zoom 1:1, setas de teclado, Escape) e `Toast.tsx` (`role="status"` / `aria-live="polite"`).
+- **7 seções na Home:**
+  1. Hero aberto com vitrine em 3 abas (`Caixa F2`, `Cadastro rápido`, `Lucro DRE`) + faixa de 4 provas.
+  2. Caixa interativo (`#caixa-demo`) com atacado automático (6+ un), balança por kg e simulação de bip de código novo (2.18).
+  3. Percurso tela a tela (`#percurso`) preservando os 8 IDs (`caixa`, `pagamento`, `fiado`, `extrato`, `estoque`, `painel`, `pedidos`, `fechamento`).
+  4. Para quem é (`#para-quem`) com 5 perfis (incluindo **Lanchonete e açaiteria**).
+  5. Segurança + vitrine das 10 videoaulas HD (`#seguranca`).
+  6. Planos (`#planos`) + Pedido de orçamento (`#orcamento`).
+  7. Perguntas frequentes em 2 colunas (`#perguntas`) + CTA final + Rodapé de 3 colunas.
+- **Unificação das subpáginas (`css/segmento.css`):** `aprenda-a-usar/` e todas as 8 páginas de segmento compartilham cabeçalho claro/escuro, marca `movix by brantec`, botão de tema, placas escuras com filete amarelo e rodapé alinhado à Home.

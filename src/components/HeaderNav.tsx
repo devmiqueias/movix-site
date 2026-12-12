@@ -1,11 +1,7 @@
 import { useState } from 'react';
-import { Button } from '@astryxdesign/core/Button';
-import { Drawer, DrawerHeader } from '@astryxdesign/core/Drawer';
-import { VStack } from '@astryxdesign/core/VStack';
-import { Divider } from '@astryxdesign/core/Divider';
-import { Tooltip } from '@astryxdesign/core/Tooltip';
-import { ClipboardList, Menu, Moon, Sun, MessageCircle } from 'lucide-react';
+import { ClipboardList, Menu, MessageCircle, Moon, Sun } from 'lucide-react';
 import { MovixMark } from './MovixLogo';
+import { Drawer } from './ui/Drawer';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl } from '../utils/siteData';
 
@@ -16,12 +12,11 @@ interface HeaderNavProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#caixa-demo', label: 'Demonstração' },
-  { href: '#percurso', label: 'Como funciona' },
-  { href: '#para-quem', label: 'Para quem é' },
+  { href: '#caixa-demo', label: 'Testar caixa' },
+  { href: '#percurso', label: 'Recursos' },
+  { href: '#para-quem', label: 'Para sua loja' },
   { href: '#planos', label: 'Planos' },
-  { href: '#perguntas', label: 'Dúvidas' },
-  { href: 'aprenda-a-usar/', label: 'Aprenda a usar' },
+  { href: 'aprenda-a-usar/', label: 'Videoaulas' },
 ];
 
 export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
@@ -30,124 +25,104 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
 
   return (
     <>
-      <header className="movix-header">
-        <div className="movix-header-inner">
-          <a href="#inicio" className="movix-brand" aria-label={`${data.site.name}, início`}>
-            <MovixMark size={36} />
-            <VStack gap={0}>
-              <span>movix</span>
-              <span className="movix-brand-sub">by {data.site.company.toLowerCase()}</span>
-            </VStack>
+      <header className="mx-header">
+        <div className="mx-wrap mx-header-inner">
+          <a href="#inicio" className="mx-brand" aria-label={`${data.site.name}, início`}>
+            <MovixMark size={34} />
+            <span className="mx-brand-text">
+              <span className="mx-brand-name">movix</span>
+              <span className="mx-brand-sub">by {data.site.company.toLowerCase()}</span>
+            </span>
           </a>
 
-          <nav className="movix-nav-links" aria-label="Navegação principal">
+          <nav className="mx-nav" aria-label="Navegação principal">
             {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href} className="movix-nav-link">
+              <a key={item.href} href={item.href}>
                 {item.label}
               </a>
             ))}
           </nav>
 
-          <div className="movix-header-actions">
-            <Tooltip content={themeMode === 'dark' ? 'Modo claro' : 'Modo escuro'}>
-              <Button
-                label={themeMode === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
-                size="sm"
-                variant="ghost"
-                isIconOnly
-                icon={themeMode === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
-                onClick={onToggleTheme}
-              />
-            </Tooltip>
+          <div className="mx-header-actions">
+            <button
+              type="button"
+              className="mx-icon-btn"
+              onClick={onToggleTheme}
+              title={themeMode === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
+              aria-label={themeMode === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
+            >
+              {themeMode === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            </button>
 
-            <div className="movix-desktop-only">
+            <div className="mx-desktop-only">
               {data.quote ? (
-                <Button
-                  label="Pedir orçamento"
-                  size="sm"
-                  variant="primary"
-                  icon={<ClipboardList size={15} />}
-                  href="#orcamento"
-                />
+                <a href="#orcamento" className="mx-btn mx-btn-sm mx-btn-ink">
+                  <ClipboardList size={15} />
+                  <span>Pedir orçamento</span>
+                </a>
               ) : (
-                <Button
-                  label="Falar no WhatsApp"
-                  size="sm"
-                  variant="primary"
-                  icon={<MessageCircle size={15} />}
+                <a
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                />
+                  className="mx-btn mx-btn-sm mx-btn-ink"
+                >
+                  <MessageCircle size={15} />
+                  <span>Falar no WhatsApp</span>
+                </a>
               )}
             </div>
 
-            <div className="movix-mobile-only">
-              <Button
-                label="Abrir menu"
-                size="sm"
-                variant="secondary"
-                isIconOnly
-                icon={<Menu size={18} />}
-                onClick={() => setMobileOpen(true)}
-              />
-            </div>
+            <button
+              type="button"
+              className="mx-icon-btn mx-mobile-only"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Abrir menu"
+            >
+              <Menu size={18} />
+            </button>
           </div>
         </div>
       </header>
 
       <Drawer
         isOpen={mobileOpen}
-        onOpenChange={setMobileOpen}
-        label="Menu do Movix PDV"
-        side="end"
-        width={320}
+        onClose={() => setMobileOpen(false)}
+        title="Movix PDV"
+        subtitle={`Sistema de caixa · ${data.site.company}`}
       >
-        <VStack gap={4}>
-          <DrawerHeader
-            title="Movix PDV"
-            subtitle={`Sistema de caixa · ${data.site.company}`}
-            onOpenChange={setMobileOpen}
-          />
+        <nav className="mx-drawer-nav" aria-label="Menu mobile">
+          {NAV_ITEMS.map((item) => (
+            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>
+              {item.label}
+            </a>
+          ))}
+          <a href="#perguntas" onClick={() => setMobileOpen(false)}>
+            Dúvidas frequentes
+          </a>
+        </nav>
 
-          <VStack gap={1}>
-            {NAV_ITEMS.map((item) => (
-              <Button
-                key={item.href}
-                label={item.label}
-                variant="ghost"
-                width="100%"
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-              />
-            ))}
-          </VStack>
+        <hr className="mx-divider" />
 
-          <Divider />
-
-          {data.quote && (
-            <Button
-              label="Pedir orçamento"
-              variant="primary"
-              size="lg"
-              width="100%"
-              icon={<ClipboardList size={16} />}
-              href="#orcamento"
-              onClick={() => setMobileOpen(false)}
-            />
-          )}
-
-          <Button
-            label="Falar no WhatsApp"
-            variant={data.quote ? 'secondary' : 'primary'}
-            size="lg"
-            width="100%"
-            icon={<MessageCircle size={16} />}
-            href={waUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          />
-        </VStack>
+        {data.quote && (
+          <a
+            href="#orcamento"
+            className="mx-btn mx-btn-sign mx-btn-full"
+            onClick={() => setMobileOpen(false)}
+          >
+            <ClipboardList size={16} />
+            <span>Pedir orçamento</span>
+          </a>
+        )}
+        <a
+          href={waUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mx-btn mx-btn-outline mx-btn-full"
+        >
+          <MessageCircle size={16} />
+          <span>Falar no WhatsApp</span>
+        </a>
       </Drawer>
     </>
   );

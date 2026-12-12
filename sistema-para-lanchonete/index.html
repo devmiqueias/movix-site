@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistema para lanchonete, pastelaria e açaiteria offline | Movix PDV</title>
+<meta name="description" content="Sistema PDV para lanchonete e açaiteria: adicionais com preço, observação por item, combos e ficha técnica, senha do pedido, via da cozinha, balança para açaí e entrega com taxa. Roda sem internet.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Brantec">
+<meta name="theme-color" content="#FFD200">
+<link rel="canonical" href="https://devmiqueias.github.io/movix-site/sistema-para-lanchonete/">
+<link rel="icon" href="../img/movix-icone.svg" type="image/svg+xml">
+<link rel="icon" href="../img/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="preload" href="../fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Movix PDV">
+<meta property="og:title" content="Sistema para lanchonete, pastelaria e açaiteria offline | Movix PDV">
+<meta property="og:description" content="Sistema PDV para lanchonete e açaiteria: adicionais com preço, observação por item, combos e ficha técnica, senha do pedido, via da cozinha, balança para açaí e entrega com taxa. Roda sem internet.">
+<meta property="og:url" content="https://devmiqueias.github.io/movix-site/sistema-para-lanchonete/">
+<meta property="og:image" content="https://devmiqueias.github.io/movix-site/img/movix-og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{if(localStorage.getItem('movix_site_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){ } })();</script>
+<link rel="stylesheet" href="../css/segmento.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://devmiqueias.github.io/movix-site/sistema-para-lanchonete/#pagina",
+      "url": "https://devmiqueias.github.io/movix-site/sistema-para-lanchonete/",
+      "name": "Sistema para lanchonete, pastelaria e açaiteria offline | Movix PDV",
+      "description": "Sistema PDV para lanchonete e açaiteria: adicionais com preço, observação por item, combos e ficha técnica, senha do pedido, via da cozinha, balança para açaí e entrega com taxa. Roda sem internet.",
+      "inLanguage": "pt-BR",
+      "isPartOf": {
+        "@id": "https://devmiqueias.github.io/movix-site/#site"
+      },
+      "about": {
+        "@id": "https://devmiqueias.github.io/movix-site/#software"
+      },
+      "primaryImageOfPage": "https://devmiqueias.github.io/movix-site/img/pessoa-atendimento.webp",
+      "breadcrumb": {
+        "@id": "https://devmiqueias.github.io/movix-site/sistema-para-lanchonete/#trilha"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://devmiqueias.github.io/movix-site/sistema-para-lanchonete/#trilha",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://devmiqueias.github.io/movix-site/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Sistema para lanchonete e açaiteria",
+          "item": "https://devmiqueias.github.io/movix-site/sistema-para-lanchonete/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Preciso comprar uma segunda impressora só para a cozinha?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não. A via da cozinha (sem valores, com senha, adicionais e observações) pode sair na mesma impressora térmica de 80 mm ou 58 mm do caixa."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona a ficha técnica de um lanche ou combo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Você escolhe os insumos (ex.: pão, carne, queijo, embalagem) e a quantidade de cada um. O Movix calcula o custo total do lanche automaticamente e baixa os insumos do estoque toda vez que o lanche é vendido."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Funciona para açaí por quilo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sim. O Movix lê a balança pela porta serial com configuração automática, desconta a tara do copo/pote e calcula o preço na hora."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "O Movix cobra taxa por pedido ou precisa de internet?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Não cobra comissão por pedido e roda 100% no computador da loja, mesmo quando a internet cai."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="faixa">
+  <div class="largura faixa-linha">
+    <a class="marca" href="../" aria-label="Movix PDV: página inicial">
+      <img src="../img/movix-icone.svg" width="34" height="34" alt="">
+      <span class="marca-texto">
+        <span class="marca-nome">movix</span>
+        <span class="marca-sub">by brantec</span>
+      </span>
+    </a>
+    <nav class="faixa-nav" aria-label="Principal">
+      <a href="../#caixa-demo">Testar caixa</a>
+      <a href="../#percurso">Recursos</a>
+      <a href="../#perguntas">Perguntas</a>
+      <a href="../aprenda-a-usar/">Aprenda a usar</a>
+      <button type="button" class="tema-btn" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">◐</button>
+      <a class="botao botao-tinta" href="../#orcamento">Pedir orçamento</a>
+    </nav>
+  </div>
+</header>
+
+<main id="conteudo">
+  <nav class="largura trilha" aria-label="Você está em">
+    <a href="../">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Sistema para lanchonete e açaiteria</span>
+  </nav>
+
+  <section class="largura topo">
+    <div class="topo-texto">
+      <p class="rotulo">Movix 2.18 · PDV 100% offline</p>
+      <h1>Sistema para lanchonete e açaiteria: pedidos claros na cozinha, açaí na balança e custo real na ficha técnica</h1>
+      <p class="lead">O modo lanchonete do Movix organiza balcão, mesa e entrega no mesmo computador, sem mensalidade por pedido e sem travar quando a internet oscila. Adicionais, observações, senha diária, via da cozinha sem preços e ficha técnica que baixa os insumos sozinha.</p>
+      <div class="acoes">
+        <a class="botao botao-sinal" href="../#orcamento">Pedir orçamento</a>
+        <a class="botao botao-contorno" href="https://wa.me/5573974007373?text=Tenho%20uma%20lanchonete%20ou%20a%C3%A7aiteria%20e%20quero%20ver%20o%20Movix%20funcionando" rel="noopener">Falar no WhatsApp</a>
+      </div>
+      <ul class="fatos">
+        <li><strong>100% offline</strong> vende com a internet fora do ar</li>
+        <li><strong>3.600+ produtos</strong> base pronta que sugere nome e foto ao bipar</li>
+        <li><strong>F1 a F10</strong> cada tela num atalho direto no teclado</li>
+        <li><strong>Backup diário</strong> automático, com cópia extra e restauração segura</li>
+        
+      </ul>
+    </div>
+    <figure class="topo-foto">
+      <img src="../img/pessoa-atendimento.webp" srcset="../img/pessoa-atendimento-720.webp 720w, ../img/pessoa-atendimento.webp 1440w" sizes="(max-width: 860px) 100vw, 560px" width="896" height="1120" alt="Atendimento e demonstração do sistema Movix PDV para lanchonete, pastelaria e açaiteria" fetchpriority="high">
+    </figure>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="dores">
+    <h2 id="dores">O que atrapalha o atendimento na hora do pico</h2>
+    <ul class="placas placas-3">
+      <li class="placa"><h3>Pedido errado na cozinha</h3><p>Comanda rabiscada à mão confunde o chapeiro e atrasa a entrega. No Movix, a via da cozinha sai limpa na impressora com a senha do dia, adicionais e observação (&quot;sem cebola&quot;), sem mostrar preços.</p></li>
+      <li class="placa"><h3>Sem saber o lucro real de cada lanche</h3><p>Vender muito sem saber quanto custou o pão, a carne e o queijo engole a margem. A ficha técnica soma o custo dos insumos e baixa o estoque automaticamente a cada venda.</p></li>
+      <li class="placa"><h3>Açaí self-service lento na balança</h3><p>Fazer conta do peso do copo na calculadora gera fila. O Movix lê a balança direto, desconta a tara do pote e já lança o valor exato no caixa.</p></li>
+      
+    </ul>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="solucao">
+    <h2 id="solucao">Como o Movix organiza lanchonete, pastelaria e açaiteria</h2>
+    <div class="recursos">
+      <article class="recurso">
+        <img src="../img/movix-pedidos-comandas-entrega.webp" srcset="../img/movix-pedidos-comandas-entrega-720.webp 720w, ../img/movix-pedidos-comandas-entrega.webp 1440w" sizes="(max-width: 860px) 100vw, 520px" width="1440" height="900" alt="Pedidos do Movix para mesa e entrega, com total e botão de cobrar no caixa" loading="lazy">
+        <div>
+          <h3>Pedidos de balcão, mesa e entrega com via da cozinha</h3>
+          <p>Controle <b>pedidos abertos</b> com senha sequencial do dia, taxa de entrega editável na hora, adicionais com preço e envio direto para a cozinha.</p>
+        </div>
+      </article>
+      <article class="recurso">
+        <img src="../img/movix-controle-de-estoque.webp" srcset="../img/movix-controle-de-estoque-720.webp 720w, ../img/movix-controle-de-estoque.webp 1440w" sizes="(max-width: 860px) 100vw, 520px" width="1440" height="900" alt="Controle de estoque do Movix 2.18 com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição" loading="lazy">
+        <div>
+          <h3>Produtos feitos na hora, combos e ficha técnica</h3>
+          <p>Lanches e porções vendem sem travar por saldo; <b>combos e fichas técnicas</b> calculam o custo real e baixam cada insumo automaticamente.</p>
+        </div>
+      </article>
+      <article class="recurso">
+        <img src="../img/movix-pdv-frente-de-caixa.webp" srcset="../img/movix-pdv-frente-de-caixa-720.webp 720w, ../img/movix-pdv-frente-de-caixa.webp 1440w" sizes="(max-width: 860px) 100vw, 520px" width="1440" height="900" alt="Frente de caixa do Movix 2.18 com catálogo de produtos, preço de atacado, carrinho de venda e total em destaque" loading="lazy">
+        <div>
+          <h3>Balança para açaí e frente de caixa ágil</h3>
+          <p>Leitura automática de peso descontando o recipiente, <b>cadastro rápido</b> no caixa para bebidas e fechamento rápido no PIX, dinheiro ou cartão.</p>
+        </div>
+      </article>
+      <article class="recurso">
+        <img src="../img/movix-graficos-vendas-dre.webp" srcset="../img/movix-graficos-vendas-dre-720.webp 720w, ../img/movix-graficos-vendas-dre.webp 1440w" sizes="(max-width: 860px) 100vw, 520px" width="1440" height="900" alt="Dashboard do Movix com evolução do faturamento, vendas por categoria, formas de pagamento e demonstrativo de resultado (DRE)" loading="lazy">
+        <div>
+          <h3>Lucro real do dia e fechamento de turno</h3>
+          <p>Veja o <b>faturamento, custo dos insumos e lucro líquido</b> no painel DRE e feche o caixa do turno sem surpresa na gaveta.</p>
+        </div>
+      </article>
+      
+    </div>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="como">
+    <h2 id="como">Como começar</h2>
+    <ol class="passos">
+      <li><strong>Você conta como é a loja</strong><span>Tipo de comércio, quantos caixas e o que já usa hoje: balança, impressora, venda a prazo ou entrega.</span></li>
+      <li><strong>Mostramos o Movix com os seus produtos</strong><span>Demonstração com a sua realidade antes de você decidir. Se a sua loja precisa de NFC-e, avisamos com sinceridade.</span></li>
+      <li><strong>Instalamos e ensinamos a equipe</strong><span>Instalação e ativação realizadas por nossa equipe especializada, e o guia narrado pela Cami dentro do sistema.</span></li>
+      
+    </ol>
+    <p class="nota">Antes de fechar, mostramos o Movix funcionando com os produtos da sua loja e conferimos se ele atende os seus equipamentos. Em todos os formatos, instalação, ativação e suporte pelo WhatsApp são realizados por nossa equipe especializada.</p>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="perguntas">
+    <h2 id="perguntas">Perguntas sobre o Movix para lanchonete, pastelaria e açaiteria</h2>
+    <div class="perguntas">
+      <details open><summary>Preciso comprar uma segunda impressora só para a cozinha?</summary><p>Não. A via da cozinha (sem valores, com senha, adicionais e observações) pode sair na mesma impressora térmica de 80 mm ou 58 mm do caixa.</p></details>
+      <details><summary>Como funciona a ficha técnica de um lanche ou combo?</summary><p>Você escolhe os insumos (ex.: pão, carne, queijo, embalagem) e a quantidade de cada um. O Movix calcula o custo total do lanche automaticamente e baixa os insumos do estoque toda vez que o lanche é vendido.</p></details>
+      <details><summary>Funciona para açaí por quilo?</summary><p>Sim. O Movix lê a balança pela porta serial com configuração automática, desconta a tara do copo/pote e calcula o preço na hora.</p></details>
+      <details><summary>O Movix cobra taxa por pedido ou precisa de internet?</summary><p>Não cobra comissão por pedido e roda 100% no computador da loja, mesmo quando a internet cai.</p></details>
+      
+    </div>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="chamada">
+    <div class="chamada">
+      <div class="chamada-texto">
+        <h2 id="chamada">Veja o modo lanchonete funcionando no seu cardápio</h2>
+        <p>Mostramos o Movix com seus lanches, adicionais, entregas e balança antes de você decidir.</p>
+      </div>
+      <div class="acoes">
+        <a class="botao botao-sinal" href="../#orcamento">Pedir orçamento</a>
+        <a class="botao botao-contorno-claro" href="https://wa.me/5573974007373?text=Tenho%20uma%20lanchonete%20ou%20a%C3%A7aiteria%20e%20quero%20ver%20o%20Movix%20funcionando" rel="noopener">WhatsApp (73) 97400-7373</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="largura bloco" aria-labelledby="outros">
+    <h2 id="outros">O Movix também é para</h2>
+    <ul class="links-segmentos">
+      <li><a href="../sistema-para-mercadinho/">Sistema para mercadinho</a></li>
+      <li><a href="../sistema-para-distribuidora-de-bebidas/">Sistema para distribuidora de bebidas</a></li>
+      <li><a href="../sistema-para-deposito-de-bebidas/">Sistema para depósito de bebidas e adega</a></li>
+      <li><a href="../pdv-para-conveniencia/">PDV para conveniência</a></li>
+      <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
+      <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
+      <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
+      
+    </ul>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="largura">
+    <p class="rodape-intro">Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec</p>
+    <ul class="links-segmentos links-rodape">
+      <li><a href="../">Página inicial</a></li>
+      <li><a href="../aprenda-a-usar/">Aprenda a usar</a></li>
+      <li><a href="../sistema-para-mercadinho/">Sistema para mercadinho</a></li>
+      <li><a href="../sistema-para-distribuidora-de-bebidas/">Sistema para distribuidora de bebidas</a></li>
+      <li><a href="../sistema-para-deposito-de-bebidas/">Sistema para depósito de bebidas e adega</a></li>
+      <li><a href="../pdv-para-conveniencia/">PDV para conveniência</a></li>
+      <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
+      <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
+      <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
+      <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
+      
+    </ul>
+    <p class="nota">Telas reais do Movix 2.18 com dados de demonstração. Fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL).</p>
+  </div>
+</footer>
+<script>(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });})();</script>
+</body>
+</html>

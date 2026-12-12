@@ -3,7 +3,7 @@
     "url": "https://devmiqueias.github.io/movix-site/",
     "name": "Movix PDV",
     "title": "Programa de caixa PDV que funciona sem internet | Movix",
-    "description": "Sistema PDV para mercadinho, distribuidora, depósito e conveniência: leitor, balança, PIX, crediário com limite, estoque e fechamento de caixa. Roda sem internet.",
+    "description": "Sistema PDV para mercadinho, distribuidora, depósito, conveniência e lanchonete: leitor, balança, PIX, crediário com limite, cadastro rápido, base de produtos, estoque com fotos e fechamento de caixa. Roda sem internet.",
     "keywords": "programa de caixa, sistema PDV, frente de caixa, sistema de caixa sem internet, PDV offline, sistema para mercadinho, sistema para mercearia, sistema para distribuidora de bebidas, sistema para depósito de bebidas, sistema para adega, PDV para conveniência, crediário, venda a prazo, limite de crédito, caderneta de fiado digital, controle de fiado, controle de estoque, fechamento de caixa, sangria e suprimento, PDV com balança, sistema de caixa para Windows, Movix",
     "shareTitle": "Movix PDV: o caixa da sua loja não para nem quando a internet cai",
     "shareDescription": "Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. Sistema de caixa no computador da loja, instalado pela nossa equipe.",
@@ -17,21 +17,21 @@
     "message": "Quero conhecer o Movix"
   },
   "hero": {
-    "route": "Sistema de caixa (PDV) para o comércio de bairro",
-    "titleBefore": "O caixa do seu",
-    "titleHighlight": "mercadinho",
+    "route": "PDV 100% offline para Windows · Movix 2.18",
+    "titleBefore": "O caixa da sua",
+    "titleHighlight": "loja",
     "titleAfter": "não para nem quando a internet cai.",
-    "lead": "Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. O Movix roda no computador da loja, mesmo sem internet, e a nossa equipe instala e ensina tudo.",
+    "lead": "Mercadinho, distribuidora, depósito, conveniência ou lanchonete. Venda com leitor, balança, PIX e crediário com limite, cadastre produtos na hora e feche o turno sem diferença. Nossa equipe instala e ensina tudo.",
     "cta": "Agendar demonstração",
     "ctaMessage": "Quero uma demonstração do Movix",
     "facts": [
       "Leitor e balança",
-      "PIX e cartão",
+      "Base com 3.600+ produtos",
       "Crediário com limite"
     ],
     "image": "img/movix-pdv-frente-de-caixa.webp",
-    "imageAlt": "Frente de caixa do Movix PDV: catálogo de produtos por categoria, carrinho com cerveja, gelo e carvão e total da venda em destaque",
-    "imageLabel": "Movix · Caixa (F2)",
+    "imageAlt": "Frente de caixa do Movix 2.18: catálogo de produtos por categoria, atacado automático, carrinho de venda e total em destaque",
+    "imageLabel": "Movix 2.18 · Caixa (F2)",
     "person": {
       "image": "img/pessoa-dona-mercadinho.webp",
       "alt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo",
@@ -44,16 +44,16 @@
       "label": "vende com a internet fora do ar"
     },
     {
-      "value": "F1 a F10",
-      "label": "cada tela num atalho de teclado"
+      "value": "3.600+ produtos",
+      "label": "base pronta que sugere nome e foto ao bipar"
     },
     {
-      "value": "5 formas",
-      "label": "PIX, dinheiro, débito, crédito e crediário"
+      "value": "F1 a F10",
+      "label": "cada tela num atalho direto no teclado"
     },
     {
       "value": "Backup diário",
-      "label": "com cópia para pendrive ou nuvem"
+      "label": "automático, com cópia extra e restauração segura"
     }
   ],
   "demo": {
@@ -104,16 +104,16 @@
       {
         "id": "caixa",
         "key": "F2",
-        "exit": "Saída Caixa",
-        "title": "Frente de caixa feita para fila de sábado",
-        "text": "Bipe o código de barras, digite parte do nome ou toque no produto. O total aparece grande e a venda fecha com F9.",
+        "exit": "Caixa e cadastro rápido",
+        "title": "Frente de caixa rápida, com cadastro na hora e atacado automático",
+        "text": "Bipe o código de barras, digite parte do nome ou toque no produto. Se um item ainda não estiver cadastrado, o cadastro rápido no caixa consulta a base de 3.600+ produtos brasileiros, preenche o nome e já vende com autorização do administrador.",
         "ticks": [
-          "**Leitor de código de barras e balança**: frios e pão francês entram pelo peso ou pela etiqueta da balança.",
-          "**Venda sai do estoque na hora** e o sistema avisa quando um item acaba no meio da venda."
+          "**Leitor, balança e atacado automático**: frios entram pelo peso ou etiqueta, e fardos viram preço de atacado sozinhos ao atingir a quantidade.",
+          "**Cadastro rápido no caixa**: bipou código novo, informa preço e quantidade e o item já entra no carrinho sem travar a fila."
         ],
         "image": "img/movix-pdv-frente-de-caixa.webp",
         "label": "Caixa (F2)",
-        "alt": "Frente de caixa do Movix PDV com catálogo de produtos, carrinho de venda e total em destaque"
+        "alt": "Frente de caixa do Movix 2.18 com catálogo de produtos, preço de atacado, carrinho de venda e total em destaque"
       },
       {
         "id": "pagamento",
@@ -161,16 +161,16 @@
       {
         "id": "estoque",
         "key": "F6",
-        "exit": "Saída Estoque",
-        "title": "Estoque que avisa antes de faltar",
-        "text": "Saiba quanto dinheiro está parado na prateleira, a margem de cada produto e o que repor hoje.",
+        "exit": "Estoque, fotos e ficha técnica",
+        "title": "Estoque com fotos, alertas, combos e ficha técnica",
+        "text": "Saiba quanto dinheiro está parado na prateleira, a margem de cada item e o que repor hoje. Cadastre produtos com foto pelo computador, câmera ou download automático da base, e monte combos ou ficha técnica que baixam os insumos sozinhos.",
         "ticks": [
-          "**Alerta de reposição** com estoque mínimo por produto.",
-          "**Custo, venda e margem** lado a lado, com local: gôndola, freezer ou depósito."
+          "**Fotos leves dentro do banco**: aparecem no Caixa e no Estoque e vão juntas nos backups automáticos.",
+          "**Combos, ficha técnica e alertas**: controle de estoque mínimo, margem real e filtro para completar itens do cadastro rápido."
         ],
         "image": "img/movix-controle-de-estoque.webp",
         "label": "Estoque (F6)",
-        "alt": "Controle de estoque do Movix com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição"
+        "alt": "Controle de estoque do Movix 2.18 com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição"
       },
       {
         "id": "painel",
@@ -260,12 +260,12 @@
         "text": "Vendas e clientes ficam na loja, sem depender de servidor de terceiros e sem internet para funcionar."
       },
       {
-        "title": "Backup automático",
-        "text": "Cópia de segurança diária, com envio extra para pendrive, HD externo ou a pasta da sua nuvem."
+        "title": "Backup automático e atualização segura",
+        "text": "Cópia diária com envio extra para pendrive, HD externo ou nuvem. Antes de atualizar o programa, o Movix faz cópia obrigatória e protege os dados da loja."
       },
       {
-        "title": "Licença vinculada ao seu computador",
-        "text": "A ativação é assinada digitalmente para a máquina da loja. Trocou de computador? Nossa equipe faz a nova ativação."
+        "title": "Licença que sobrevive às atualizações",
+        "text": "A ativação é assinada digitalmente para a máquina da loja e nunca pede chave nova quando você atualiza o Movix. Trocou de computador? Nossa equipe reativa."
       }
     ]
   },
@@ -300,6 +300,13 @@
         "image": "img/pessoa-conveniencia.webp",
         "alt": "Atendente de loja de conveniência entregando a maquininha de cartão ao cliente",
         "page": "pdv-para-conveniencia"
+      },
+      {
+        "title": "Lanchonete e açaiteria",
+        "text": "Adicionais com preço, observação por item, combos e ficha técnica, via da cozinha sem valores, senha do pedido e entrega com taxa.",
+        "image": "img/pessoa-atendimento.webp",
+        "alt": "Atendimento de balcão e gestão de pedidos para lanchonete, pastelaria e açaiteria no Movix",
+        "page": "sistema-para-lanchonete"
       }
     ]
   },
@@ -360,7 +367,11 @@
       },
       {
         "q": "Serve para lanchonete e açaiteria?",
-        "a": "Sim. Ligando o modo lanchonete em Minha Empresa, o caixa ganha adicionais com preço (queijo extra, bacon, molho), observação por item (\"sem cebola\"), senha do pedido, pedidos de balcão, mesa e entrega com taxa, e a via da cozinha sem preços, impressa na mesma impressora do caixa. Produtos \"feitos na hora\" vendem sem conferir estoque, e o açaí self-service é pesado na balança descontando o copo."
+        "a": "Sim. Ligando o modo lanchonete em Minha Empresa, o caixa ganha adicionais com preço (queijo extra, bacon, molho), observação por item (\"sem cebola\"), combos e ficha técnica (que calculam o custo e baixam os insumos na venda), senha do pedido, balcão, mesa e entrega com taxa, além da via da cozinha sem preços na mesma impressora do caixa."
+      },
+      {
+        "q": "Já tenho produtos ou códigos de barras. Preciso digitar tudo na mão?",
+        "a": "Não. O Movix já traz uma base escondida com mais de 3.600 produtos brasileiros: ao bipar um código novo no caixa ou no cadastro, ele sugere nome, categoria e baixa a foto em segundo plano quando há internet. Você também pode importar uma planilha CSV (Excel) com prévia antes de gravar ou tirar foto dos itens pela câmera."
       },
       {
         "q": "Serve para distribuidora de bebidas e depósito?",
@@ -369,10 +380,6 @@
       {
         "q": "Posso ter vários operadores de caixa?",
         "a": "Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por turno. O operador não vê lucro, não muda preço e não passa do limite de crédito sem a senha do administrador."
-      },
-      {
-        "q": "Já tenho produtos cadastrados. Preciso digitar tudo de novo?",
-        "a": "Não necessariamente. O Movix importa o catálogo de uma planilha CSV, que abre no Excel, e mostra uma prévia antes de gravar. A entrada de mercadoria pelo XML da nota fiscal ainda não existe."
       },
       {
         "q": "Como são a instalação e o treinamento?",
@@ -406,8 +413,8 @@
     "cta": "Agendar demonstração no WhatsApp"
   },
   "footer": {
-    "left": "Movix PDV · programa de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec",
-    "right": "Telas reais do Movix com dados de demonstração. Fotos de pessoas: imagens ilustrativas."
+    "left": "Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec",
+    "right": "Telas reais do Movix 2.18 com dados de demonstração. Fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL)."
   },
   "quote": {
     "eyebrow": "Orçamento sem compromisso",
@@ -904,6 +911,77 @@
         "ctaText": "Veja o fechamento e o painel de lucro do Movix com os números da sua loja.",
         "message": "Quero ver o fechamento de caixa do Movix",
         "imageAlt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo"
+      },
+      {
+        "slug": "sistema-para-lanchonete",
+        "nav": "Sistema para lanchonete e açaiteria",
+        "audience": "lanchonete, pastelaria e açaiteria",
+        "title": "Sistema para lanchonete, pastelaria e açaiteria offline | Movix PDV",
+        "description": "Sistema PDV para lanchonete e açaiteria: adicionais com preço, observação por item, combos e ficha técnica, senha do pedido, via da cozinha, balança para açaí e entrega com taxa. Roda sem internet.",
+        "eyebrow": "Lanchonete e açaiteria",
+        "h1": "Sistema para lanchonete e açaiteria: pedidos claros na cozinha, açaí na balança e custo real na ficha técnica",
+        "lead": "O modo lanchonete do Movix organiza balcão, mesa e entrega no mesmo computador, sem mensalidade por pedido e sem travar quando a internet oscila. Adicionais, observações, senha diária, via da cozinha sem preços e ficha técnica que baixa os insumos sozinha.",
+        "image": "img/pessoa-atendimento.webp",
+        "painsTitle": "O que atrapalha o atendimento na hora do pico",
+        "pains": [
+          {
+            "title": "Pedido errado na cozinha",
+            "text": "Comanda rabiscada à mão confunde o chapeiro e atrasa a entrega. No Movix, a via da cozinha sai limpa na impressora com a senha do dia, adicionais e observação (\"sem cebola\"), sem mostrar preços."
+          },
+          {
+            "title": "Sem saber o lucro real de cada lanche",
+            "text": "Vender muito sem saber quanto custou o pão, a carne e o queijo engole a margem. A ficha técnica soma o custo dos insumos e baixa o estoque automaticamente a cada venda."
+          },
+          {
+            "title": "Açaí self-service lento na balança",
+            "text": "Fazer conta do peso do copo na calculadora gera fila. O Movix lê a balança direto, desconta a tara do pote e já lança o valor exato no caixa."
+          }
+        ],
+        "featuresTitle": "Como o Movix organiza lanchonete, pastelaria e açaiteria",
+        "features": [
+          {
+            "title": "Pedidos de balcão, mesa e entrega com via da cozinha",
+            "text": "Controle **pedidos abertos** com senha sequencial do dia, taxa de entrega editável na hora, adicionais com preço e envio direto para a cozinha.",
+            "screen": "pedidos"
+          },
+          {
+            "title": "Produtos feitos na hora, combos e ficha técnica",
+            "text": "Lanches e porções vendem sem travar por saldo; **combos e fichas técnicas** calculam o custo real e baixam cada insumo automaticamente.",
+            "screen": "estoque"
+          },
+          {
+            "title": "Balança para açaí e frente de caixa ágil",
+            "text": "Leitura automática de peso descontando o recipiente, **cadastro rápido** no caixa para bebidas e fechamento rápido no PIX, dinheiro ou cartão.",
+            "screen": "caixa"
+          },
+          {
+            "title": "Lucro real do dia e fechamento de turno",
+            "text": "Veja o **faturamento, custo dos insumos e lucro líquido** no painel DRE e feche o caixa do turno sem surpresa na gaveta.",
+            "screen": "painel"
+          }
+        ],
+        "faq": [
+          {
+            "q": "Preciso comprar uma segunda impressora só para a cozinha?",
+            "a": "Não. A via da cozinha (sem valores, com senha, adicionais e observações) pode sair na mesma impressora térmica de 80 mm ou 58 mm do caixa."
+          },
+          {
+            "q": "Como funciona a ficha técnica de um lanche ou combo?",
+            "a": "Você escolhe os insumos (ex.: pão, carne, queijo, embalagem) e a quantidade de cada um. O Movix calcula o custo total do lanche automaticamente e baixa os insumos do estoque toda vez que o lanche é vendido."
+          },
+          {
+            "q": "Funciona para açaí por quilo?",
+            "a": "Sim. O Movix lê a balança pela porta serial com configuração automática, desconta a tara do copo/pote e calcula o preço na hora."
+          },
+          {
+            "q": "O Movix cobra taxa por pedido ou precisa de internet?",
+            "a": "Não cobra comissão por pedido e roda 100% no computador da loja, mesmo quando a internet cai."
+          }
+        ],
+        "ctaTitle": "Veja o modo lanchonete funcionando no seu cardápio",
+        "ctaText": "Mostramos o Movix com seus lanches, adicionais, entregas e balança antes de você decidir.",
+        "message": "Tenho uma lanchonete ou açaiteria e quero ver o Movix funcionando",
+        "imageAlt": "Atendimento e demonstração do sistema Movix PDV para lanchonete, pastelaria e açaiteria"
       }
     ]
   },

@@ -1,26 +1,19 @@
 import { useState, useEffect, useMemo, useCallback, lazy, Suspense, Component, type ReactNode } from 'react';
-import { Theme } from '@astryxdesign/core/theme';
-import { LayerProvider } from '@astryxdesign/core/Layer';
-import { Lightbox } from '@astryxdesign/core/Lightbox';
-import { InternationalizationProvider } from '@astryxdesign/core/i18n';
-import ptBR from '@astryxdesign/core/locales/pt-BR.generated.js';
-import { themes, defaultThemeSlug } from '../astryx-themes.js';
 import { buildWhatsappUrl, getSiteContent } from './utils/siteData';
+import { ToastProvider } from './components/ui/Toast';
+import { Lightbox, type LightboxMedia } from './components/ui/Lightbox';
 import { HeaderNav } from './components/HeaderNav';
 import { HeroSection } from './components/HeroSection';
 import { InteractivePosSandbox } from './components/InteractivePosSandbox';
 import { InteractiveTour } from './components/InteractiveTour';
 import { AudienceCustomizer } from './components/AudienceCustomizer';
-import { ScreensGallery } from './components/ScreensGallery';
-import { SecurityShowcase } from './components/SecurityShowcase';
+import { SecurityAndVideos } from './components/SecurityAndVideos';
 import { PlansAndFaq } from './components/PlansAndFaq';
 
-// Abaixo da dobra: o formulário (e seus campos) vem num arquivo separado, sem pesar a primeira tela
 const QuoteRequest = lazy(() =>
   import('./components/QuoteRequest').then((m) => ({ default: m.QuoteRequest })),
 );
 
-/** Se o arquivo do formulário não carregar (rede ruim), mostra o caminho direto pelo WhatsApp. */
 class QuoteErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -34,12 +27,19 @@ class QuoteErrorBoundary extends Component<{ fallback: ReactNode; children: Reac
   }
 }
 
-/** Reserva a âncora #orcamento enquanto o formulário carrega, para os links já funcionarem. */
-const QuoteFallback = () => (
-  <section id="orcamento" className="movix-section movix-quote-fallback" aria-busy="true" />
-);
+const QuoteFallback = () => <section id="orcamento" className="mx-section" aria-busy="true" />;
 
-function MovixExperience({
+function readInitialTheme(): 'light' | 'dark' {
+  try {
+    const saved = localStorage.getItem('movix_site_theme');
+    if (saved === 'dark' || saved === 'light') return saved;
+  } catch {
+    /* ignore */
+  }
+  return 'light';
+}
+
+function MovixSite({
   themeMode,
   onToggleTheme,
 }: {
@@ -49,17 +49,22 @@ function MovixExperience({
   const data = useMemo(() => getSiteContent(), []);
   const [scrollProgress, setScrollProgress] = useState(0);
 
-  const lightboxMedia = useMemo(() => {
+  const lightboxMedia = useMemo<LightboxMedia[]>(() => {
     const seen = new Set<string>();
-    const items: Array<{ src: string; alt: string; caption: string }> = [];
-    const pushUnique = (src: string, alt: string, caption: string) => {
+    const items: LightboxMedia[] = [];
+    const push = (src: string, alt: string, caption: string) => {
       if (!src || seen.has(src)) return;
       seen.add(src);
       items.push({ src, alt, caption });
     };
-    pushUnique(data.hero.image, data.hero.imageAlt, data.hero.imageLabel);
-    data.tour.steps.forEach((s) => pushUnique(s.image, s.alt, `${s.label} — ${s.title}`));
-    data.gallery.items.forEach((g) => pushUnique(g.image, g.alt, g.caption));
+    push(data.hero.image, data.hero.imageAlt, data.hero.imageLabel);
+    push(
+      'img/movix-cadastro-rapido.webp',
+      'Cadastro rápido no caixa do Movix 2.18 com nome preenchido automaticamente pela base escondida',
+      'Movix 2.18 · Cadastro rápido no caixa (base de 3.600+ produtos)',
+    );
+    data.tour.steps.forEach((s) => push(s.image, s.alt, `${s.label} — ${s.title}`));
+    data.gallery?.items?.forEach((g) => push(g.image, g.alt, g.caption));
     return items;
   }, [data]);
 
@@ -100,9 +105,8 @@ function MovixExperience({
   }, []);
 
   return (
-    <div className="movix-atmosphere" data-theme-mode={themeMode}>
-      <div className="movix-atmosphere-mesh" aria-hidden="true" />
-      <div className="movix-scroll-lane" aria-hidden="true">
+    <>
+      <div className="mx-scroll-bar" aria-hidden="true">
         <span style={{ transform: `scaleX(${scrollProgress})` }} />
       </div>
 
@@ -117,9 +121,7 @@ function MovixExperience({
 
         <AudienceCustomizer data={data} onOpenLightbox={openLightboxBySrc} />
 
-        <ScreensGallery data={data} onOpenLightbox={openLightboxBySrc} />
-
-        <SecurityShowcase security={data.security} />
+        <SecurityAndVideos security={data.security} lessons={data.lessons} />
 
         <PlansAndFaq
           data={data}
@@ -128,10 +130,10 @@ function MovixExperience({
             data.quote && (
               <QuoteErrorBoundary
                 fallback={
-                  <section id="orcamento" className="movix-section">
-                    <div className="movix-wrap">
+                  <section id="orcamento" className="mx-section">
+                    <div className="mx-wrap">
                       <a
-                        className="movix-cta-amber"
+                        className="mx-btn mx-btn-sign mx-btn-lg"
                         href={buildWhatsappUrl(data.contact.whatsapp, data.quote.messageIntro)}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -158,37 +160,34 @@ function MovixExperience({
 
       <Lightbox
         isOpen={lightboxOpen}
-        onOpenChange={setLightboxOpen}
+        onClose={() => setLightboxOpen(false)}
         media={lightboxMedia}
         index={lightboxIndex}
         onIndexChange={setLightboxIndex}
-        hasZoom
       />
-    </div>
+    </>
   );
 }
 
 export default function App() {
-  // Como no app Movix: tema claro por padrão, com alternador para o escuro no topo
-  const [themeMode, setThemeMode] = useState<'light' | 'dark'>('light');
+  const [themeMode, setThemeMode] = useState<'light' | 'dark'>(readInitialTheme);
 
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', themeMode);
+    try {
+      localStorage.setItem('movix_site_theme', themeMode);
+    } catch {
+      /* ignore */
+    }
   }, [themeMode]);
 
   const toggleTheme = useCallback(() => {
     setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
   }, []);
 
-  const activeTheme = themes[defaultThemeSlug as keyof typeof themes] || themes.neutral;
-
   return (
-    <InternationalizationProvider locale="pt-BR" messages={{ 'pt-BR': ptBR }}>
-      <Theme theme={activeTheme} mode={themeMode}>
-        <LayerProvider>
-          <MovixExperience themeMode={themeMode} onToggleTheme={toggleTheme} />
-        </LayerProvider>
-      </Theme>
-    </InternationalizationProvider>
+    <ToastProvider>
+      <MovixSite themeMode={themeMode} onToggleTheme={toggleTheme} />
+    </ToastProvider>
   );
 }

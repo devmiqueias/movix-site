@@ -1,32 +1,49 @@
-import { Card } from '@astryxdesign/core/Card';
-import { VStack } from '@astryxdesign/core/VStack';
-import { HStack } from '@astryxdesign/core/HStack';
-import { Grid } from '@astryxdesign/core/Grid';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { Button } from '@astryxdesign/core/Button';
-import { Badge } from '@astryxdesign/core/Badge';
-import { Collapsible, CollapsibleGroup } from '@astryxdesign/core/Collapsible';
-import { Divider } from '@astryxdesign/core/Divider';
-import { Link } from '@astryxdesign/core/Link';
-import { useToast } from '@astryxdesign/core/Toast';
 import type { ReactNode } from 'react';
-import { Check, ClipboardList, Copy, MessageCircle, Sparkles, Phone } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ClipboardList,
+  Copy,
+  MessageCircle,
+  Phone,
+  Sparkles,
+} from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl } from '../utils/siteData';
+import { useToast } from './ui/Toast';
+import { MovixMark } from './MovixLogo';
 
 interface PlansAndFaqProps {
   data: SiteContent;
-  /** Leva ao pedido de orçamento já com o plano escolhido. */
   onChoosePlan?: (planName: string) => void;
-  /** Área de orçamento, mostrada entre os planos e as perguntas. */
   quoteSlot?: ReactNode;
 }
 
-const INCLUDED_IN_ALL = [
-  'Instalação e ativação realizadas por nossa equipe especializada',
-  'Roda mesmo sem internet, no computador da loja',
-  'Suporte direto no WhatsApp e backup diário',
+const PLAN_FEATURES: readonly (readonly string[])[] = [
+  [
+    'Instalação, configuração e ativação pela nossa equipe',
+    'Base de 3.600+ produtos e fotos pronta desde o 1º dia',
+    'Atualizações novas incluídas durante toda a assinatura',
+    'Suporte direto no WhatsApp e sem multa de cancelamento',
+  ],
+  [
+    'Economia no valor anual com tudo do plano Mensal',
+    'Instalação remota e treinamento da equipe no caixa',
+    'Atualizações do Movix sem risco para vendas e licença',
+    'Suporte prioritário no WhatsApp durante os 12 meses',
+  ],
+  [
+    'Pagamento único: use sem mensalidade fixa obrigatória',
+    'Roda 100% offline no computador da sua loja',
+    'Backup automático diário com restauração segura',
+    'Instalação completa e ativação assistida pela Brantec',
+  ],
+];
+
+const FALLBACK_FEATURES = [
+  'Instalação e ativação feitas por nossa equipe',
+  'Funciona sem internet no computador da loja',
+  'Suporte direto no WhatsApp e backup automático diário',
 ];
 
 export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps) {
@@ -36,242 +53,241 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
   const handleCopyPhone = async () => {
     try {
       await navigator.clipboard.writeText(data.contact.phoneDisplay);
-      showToast({
-        uniqueID: 'copy-phone',
-        body: `WhatsApp ${data.contact.phoneDisplay} copiado!`,
-      });
+      showToast(`WhatsApp ${data.contact.phoneDisplay} copiado!`, 'copy-phone');
     } catch {
-      showToast({
-        uniqueID: 'copy-phone-fallback',
-        body: `WhatsApp da ${data.site.company}: ${data.contact.phoneDisplay}`,
-      });
+      showToast(`WhatsApp da ${data.site.company}: ${data.contact.phoneDisplay}`, 'copy-phone-fallback');
     }
   };
 
   return (
     <>
-      {/* PLANS */}
-      <section id="planos" className="movix-section" aria-labelledby="t-planos">
-        <div className="movix-wrap">
-          <VStack gap={5}>
-            <VStack gap={2} maxWidth={740}>
-              <Heading level={2} id="t-planos" textWrap="balance">
-                {data.plans.title}
-              </Heading>
-              <Text type="body" color="secondary">
-                {data.plans.intro}
-              </Text>
-            </VStack>
+      {/* PLANOS */}
+      <section id="planos" className="mx-section mx-section-surface" aria-labelledby="t-planos">
+        <div className="mx-wrap">
+          <div className="mx-sec-head">
+            <span className="mx-eyebrow">
+              <span className="mx-eyebrow-tag">{data.plans.eyebrow}</span>
+              <span>Instalação e ativação incluídas</span>
+            </span>
+            <h2 id="t-planos">{data.plans.title}</h2>
+            <p>{data.plans.intro}</p>
+          </div>
 
-            <Grid columns={{ minWidth: 280, max: 3 }} gap={4}>
-              {data.plans.items.map((plan) => {
-                const planWaUrl = buildWhatsappUrl(data.contact.whatsapp, plan.message);
-                return (
-                  <Card
-                    key={plan.name}
-                    padding={5}
-                    elevation={plan.featured ? 'med' : 'low'}
-                    className={plan.featured ? 'movix-plan-featured' : undefined}
-                  >
-                    <VStack gap={4} height="100%" justify="between">
-                      <VStack gap={3}>
-                        <HStack justify="between" align="center">
-                          <Heading level={3} style={{ fontSize: '1.35rem' }}>
-                            {plan.name}
-                          </Heading>
-                          {plan.tag && (
-                            <Badge
-                              variant="warning"
-                              label={plan.tag}
-                              icon={<Sparkles size={12} />}
-                            />
-                          )}
-                        </HStack>
-
-                        {plan.price && (
-                          <HStack align="end" gap={1}>
-                            <Text
-                              type="body"
-                              weight="bold"
-                              hasTabularNumbers
-                              style={{ fontSize: '2rem' }}
-                            >
-                              {plan.price}
-                            </Text>
-                            {plan.period && (
-                              <Text type="supporting" color="secondary">
-                                {plan.period}
-                              </Text>
-                            )}
-                          </HStack>
-                        )}
-
-                        <Text type="body" color="secondary">
-                          {plan.note}
-                        </Text>
-
-                        <Divider />
-
-                        <ul className="movix-ticks">
-                          {INCLUDED_IN_ALL.map((feat) => (
-                            <li key={feat}>
-                              <span className="movix-tick-icon" aria-hidden="true">
-                                <Check size={13} strokeWidth={3} />
-                              </span>
-                              <span>{feat}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </VStack>
-
-                      {onChoosePlan ? (
-                        <Button
-                          label={plan.cta}
-                          variant={plan.featured ? 'primary' : 'secondary'}
-                          size="lg"
-                          width="100%"
-                          icon={<ClipboardList size={17} />}
-                          href="#orcamento"
-                          onClick={() => onChoosePlan(plan.name)}
-                        />
-                      ) : (
-                        <Button
-                          label={plan.cta}
-                          variant={plan.featured ? 'primary' : 'secondary'}
-                          size="lg"
-                          width="100%"
-                          icon={<MessageCircle size={17} />}
-                          href={planWaUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        />
+          <div className="mx-plans-grid">
+            {data.plans.items.map((plan, idx) => {
+              const planWaUrl = buildWhatsappUrl(data.contact.whatsapp, plan.message);
+              const bullets = PLAN_FEATURES[idx] ?? FALLBACK_FEATURES;
+              return (
+                <article
+                  key={plan.name}
+                  className={plan.featured ? 'mx-plan-card is-featured' : 'mx-plan-card'}
+                >
+                  <div className="mx-plan-top">
+                    <div className="mx-plan-head">
+                      <h3>{plan.name}</h3>
+                      {plan.tag && (
+                        <span className="mx-badge mx-badge-sign">
+                          <Sparkles size={12} aria-hidden="true" />
+                          <span>{plan.tag}</span>
+                        </span>
                       )}
-                    </VStack>
-                  </Card>
-                );
-              })}
-            </Grid>
-          </VStack>
+                    </div>
+
+                    {plan.price && (
+                      <div className="mx-plan-price">
+                        <strong className="mx-num">{plan.price}</strong>
+                        {plan.period && <span>{plan.period}</span>}
+                      </div>
+                    )}
+
+                    <p className="mx-plan-note">{plan.note}</p>
+                    <hr className="mx-divider" />
+
+                    <ul className="mx-ticks">
+                      {bullets.map((feat) => (
+                        <li key={feat}>
+                          <span className="mx-tick-dot" aria-hidden="true">
+                            <Check size={12} strokeWidth={3} />
+                          </span>
+                          <span>{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {onChoosePlan ? (
+                    <a
+                      href="#orcamento"
+                      onClick={() => onChoosePlan(plan.name)}
+                      className={
+                        plan.featured
+                          ? 'mx-btn mx-btn-sign mx-btn-lg mx-btn-full'
+                          : 'mx-btn mx-btn-outline mx-btn-lg mx-btn-full'
+                      }
+                    >
+                      <ClipboardList size={17} aria-hidden="true" />
+                      <span>{plan.cta}</span>
+                    </a>
+                  ) : (
+                    <a
+                      href={planWaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        plan.featured
+                          ? 'mx-btn mx-btn-sign mx-btn-lg mx-btn-full'
+                          : 'mx-btn mx-btn-outline mx-btn-lg mx-btn-full'
+                      }
+                    >
+                      <MessageCircle size={17} aria-hidden="true" />
+                      <span>{plan.cta}</span>
+                    </a>
+                  )}
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
       {quoteSlot}
 
-      {/* Perguntas frequentes */}
-      <section id="perguntas" className="movix-section movix-section-surface" aria-labelledby="t-faq">
-        <div className="movix-wrap">
-          <VStack gap={5} maxWidth={860}>
-            <Heading level={2} id="t-faq" textWrap="balance">
-              {data.faq.title}
-            </Heading>
+      {/* PERGUNTAS FREQUENTES (2 COLUNAS) */}
+      <section id="perguntas" className="mx-section mx-section-surface" aria-labelledby="t-faq">
+        <div className="mx-wrap">
+          <div className="mx-sec-head">
+            <span className="mx-eyebrow">
+              <span className="mx-eyebrow-tag">{data.faq.eyebrow}</span>
+              <span>Respostas diretas</span>
+            </span>
+            <h2 id="t-faq">{data.faq.title}</h2>
+          </div>
 
-            <Card padding={3} elevation="low">
-              <CollapsibleGroup type="single" defaultValue="faq-0" hasDividers density="spacious">
-                {data.faq.items.map((item, idx) => (
-                  <Collapsible
-                    key={item.q}
-                    value={`faq-${idx}`}
-                    trigger={
-                      <Text type="body" weight="bold">
-                        {item.q}
-                      </Text>
-                    }
-                  >
-                    <Text type="body" color="secondary">
-                      {item.a}
-                    </Text>
-                  </Collapsible>
-                ))}
-              </CollapsibleGroup>
-            </Card>
-          </VStack>
-        </div>
-      </section>
-
-      {/* FINAL CONVERSION CTA */}
-      <section className="movix-section">
-        <div className="movix-wrap">
-          <div className="movix-plate">
-            <HStack
-              justify="between"
-              align="center"
-              gap={5}
-              wrap="wrap"
-              style={{ position: 'relative', zIndex: 1 }}
-            >
-              <VStack gap={2} maxWidth={620}>
-                <Heading
-                  level={2}
-                  color="inherit"
-                  textWrap="balance"
-                  style={{ fontSize: 'clamp(1.7rem, 3vw, 2.35rem)' }}
-                >
-                  {data.final.title}
-                </Heading>
-                <Text type="body" color="inherit" style={{ opacity: 0.92 }}>
-                  {data.final.text}
-                </Text>
-              </VStack>
-
-              <VStack gap={3} align="start">
-                <a
-                  href={waMainUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="movix-cta-amber"
-                >
-                  <MessageCircle size={19} />
-                  <span>{data.final.cta}</span>
-                </a>
-                {data.quote && (
-                  <a href="#orcamento" className="movix-cta-outline-light">
-                    <ClipboardList size={16} />
-                    <span>Pedir orçamento</span>
-                  </a>
-                )}
-                <button
-                  type="button"
-                  onClick={handleCopyPhone}
-                  className="movix-cta-outline-light"
-                  style={{ minHeight: 40, fontSize: '0.9rem' }}
-                >
-                  <Phone size={15} />
-                  <span className="movix-num">{data.contact.phoneDisplay}</span>
-                  <Copy size={14} opacity={0.8} />
-                </button>
-              </VStack>
-            </HStack>
+          <div className="mx-faq-grid">
+            {data.faq.items.map((item, idx) => (
+              <details key={item.q} className="mx-faq-item" open={idx < 2 ? true : undefined}>
+                <summary>
+                  <span>{item.q}</span>
+                  <ChevronDown size={18} className="mx-faq-chevron" aria-hidden="true" />
+                </summary>
+                <div className="mx-faq-body">{item.a}</div>
+              </details>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer style={{ paddingBlock: '24px 44px', borderTop: '1px solid var(--color-border)' }}>
-        <div className="movix-wrap">
-          <HStack justify="between" align="center" gap={3} wrap="wrap">
-            <Text type="supporting" color="secondary">
-              {data.footer.left}
-            </Text>
-            <Text type="supporting" color="secondary">
-              {data.footer.right}
-            </Text>
-          </HStack>
-          {data.segments && data.segments.items.length > 0 && (
-            <nav aria-label="O Movix para cada comércio" style={{ paddingTop: 'var(--spacing-3)' }}>
-              <HStack gap={4} wrap="wrap">
-                {data.lessons && (
-                  <Link href={`${data.lessons.slug}/`} type="supporting" hasUnderline>
-                    {data.lessons.nav}: videoaulas
-                  </Link>
+      {/* CTA FINAL */}
+      <section className="mx-section">
+        <div className="mx-wrap">
+          <div className="mx-final-plate">
+            <div className="mx-final-copy">
+              <h2>{data.final.title}</h2>
+              <p>{data.final.text}</p>
+            </div>
+
+            <div className="mx-final-actions">
+              <a
+                href={waMainUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mx-btn mx-btn-sign mx-btn-lg"
+              >
+                <MessageCircle size={19} aria-hidden="true" />
+                <span>{data.final.cta}</span>
+              </a>
+              {data.quote && (
+                <a href="#orcamento" className="mx-btn mx-btn-outline-light">
+                  <ClipboardList size={16} aria-hidden="true" />
+                  <span>Pedir orçamento</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={handleCopyPhone}
+                className="mx-btn mx-btn-outline-light mx-btn-sm"
+              >
+                <Phone size={15} aria-hidden="true" />
+                <span className="mx-num">{data.contact.phoneDisplay}</span>
+                <Copy size={14} aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* RODAPÉ 3 COLUNAS */}
+      <footer className="mx-footer">
+        <div className="mx-wrap">
+          <div className="mx-footer-grid">
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <a href="#inicio" className="mx-brand" aria-label="Movix — voltar ao topo">
+                <MovixMark size={30} />
+                <span className="mx-brand-text">
+                  <span className="mx-brand-name">movix</span>
+                  <span className="mx-brand-sub">by {data.site.company.toLowerCase()}</span>
+                </span>
+              </a>
+              <p style={{ fontSize: '0.9rem', color: 'var(--ink-2)', maxWidth: '38ch' }}>
+                {data.footer.left}
+              </p>
+              <a
+                href={waMainUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ fontSize: '0.88rem', fontWeight: 800, textDecoration: 'none' }}
+                className="mx-num"
+              >
+                WhatsApp: {data.contact.phoneDisplay}
+              </a>
+            </div>
+
+            <div>
+              <h3>Navegação</h3>
+              <ul className="mx-footer-links">
+                {data.demo && (
+                  <li>
+                    <a href="#caixa-demo">Testar o caixa</a>
+                  </li>
                 )}
-                {data.segments.items.map((s) => (
-                  <Link key={s.slug} href={`${s.slug}/`} type="supporting" color="secondary" hasUnderline>
-                    {s.nav}
-                  </Link>
-                ))}
-              </HStack>
-            </nav>
-          )}
+                <li>
+                  <a href="#percurso">Telas do sistema</a>
+                </li>
+                <li>
+                  <a href="#para-quem">Para quem é</a>
+                </li>
+                {data.lessons && (
+                  <li>
+                    <a href={`${data.lessons.slug}/`}>{data.lessons.nav} (videoaulas)</a>
+                  </li>
+                )}
+                <li>
+                  <a href="#planos">Como contratar</a>
+                </li>
+                <li>
+                  <a href="#perguntas">Dúvidas frequentes</a>
+                </li>
+              </ul>
+            </div>
+
+            {data.segments && data.segments.items.length > 0 && (
+              <div>
+                <h3>O Movix para cada comércio</h3>
+                <ul className="mx-footer-links mx-footer-links-2col">
+                  {data.segments.items.map((s) => (
+                    <li key={s.slug}>
+                      <a href={`${s.slug}/`}>{s.nav}</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+
+          <div className="mx-footer-bottom">
+            <span>{data.footer.right}</span>
+            <span>Versão atual: Movix 2.18</span>
+          </div>
         </div>
       </footer>
     </>
