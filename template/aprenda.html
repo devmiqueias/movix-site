@@ -22,6 +22,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<script>(function(){try{if(localStorage.getItem('movix_site_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){ } })();</script>
 <link rel="stylesheet" href="{{root}}css/segmento.css">
 <script type="application/ld+json">
 {{{les.jsonld}}}
@@ -32,12 +33,18 @@
 <header class="faixa">
   <div class="largura faixa-linha">
     <a class="marca" href="{{root}}" aria-label="{{site.name}}: página inicial">
-      <img src="{{root}}img/movix-icone.svg" width="34" height="34" alt=""><span>movix</span>
+      <img src="{{root}}img/movix-icone.svg" width="34" height="34" alt="">
+      <span class="marca-texto">
+        <span class="marca-nome">movix</span>
+        <span class="marca-sub">by brantec</span>
+      </span>
     </a>
     <nav class="faixa-nav" aria-label="Principal">
-      <a href="{{root}}#tour">Ver o sistema</a>
-      <a href="{{root}}#faq">Perguntas</a>
+      <a href="{{root}}#caixa-demo">Testar caixa</a>
+      <a href="{{root}}#percurso">Recursos</a>
+      <a href="{{root}}#perguntas">Perguntas</a>
       <a href="{{root}}{{les.slug}}/" aria-current="page">{{les.nav}}</a>
+      <button type="button" class="tema-btn" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">◐</button>
       <a class="botao botao-tinta" href="{{root}}#orcamento">Pedir orçamento</a>
     </nav>
   </div>
@@ -49,7 +56,7 @@
   </nav>
 
   <section class="largura aulas-topo">
-    <p class="rotulo">Videoaulas · Movix 2.14</p>
+    <p class="rotulo">Videoaulas · Movix 2.18</p>
     <h1>{{les.h1}}</h1>
     <p class="lead">{{les.lead}}</p>
     <ul class="fatos">
@@ -82,13 +89,15 @@
     {{/les.items}}
   </section>
 
-  <section class="chamada" aria-labelledby="chamada">
-    <div class="largura">
-      <h2 id="chamada">{{les.ctaTitle}}</h2>
-      <p>{{les.ctaText}}</p>
+  <section class="largura bloco" aria-labelledby="chamada">
+    <div class="chamada">
+      <div class="chamada-texto">
+        <h2 id="chamada">{{les.ctaTitle}}</h2>
+        <p>{{les.ctaText}}</p>
+      </div>
       <div class="acoes">
-        <a class="botao botao-tinta" href="{{les.whatsapp}}" rel="noopener">WhatsApp {{contact.phoneDisplay}}</a>
-        <a class="botao botao-contorno-tinta" href="{{root}}#orcamento">Ainda não tenho o Movix</a>
+        <a class="botao botao-sinal" href="{{les.whatsapp}}" rel="noopener">WhatsApp {{contact.phoneDisplay}}</a>
+        <a class="botao botao-contorno-claro" href="{{root}}#orcamento">Ainda não tenho o Movix</a>
       </div>
     </div>
   </section>
@@ -104,7 +113,7 @@
 
 <footer class="rodape">
   <div class="largura">
-    <p>{{footer.left}}</p>
+    <p class="rodape-intro">{{footer.left}}</p>
     <ul class="links-segmentos links-rodape">
       <li><a href="{{root}}">Página inicial</a></li>
       {{#segmentLinks}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>
@@ -113,5 +122,6 @@
     <p class="nota">{{footer.right}}</p>
   </div>
 </footer>
+<script>(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });})();</script>
 </body>
 </html>
