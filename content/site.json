@@ -17,7 +17,7 @@
     "message": "Quero conhecer o Movix"
   },
   "hero": {
-    "route": "PDV 100% offline para Windows · Movix 2.18",
+    "route": "PDV 100% offline para Windows",
     "titleBefore": "O caixa da sua",
     "titleHighlight": "loja",
     "titleAfter": "não para nem quando a internet cai.",
@@ -30,8 +30,8 @@
       "Crediário com limite"
     ],
     "image": "img/movix-pdv-frente-de-caixa.webp",
-    "imageAlt": "Frente de caixa do Movix 2.18: catálogo de produtos por categoria, atacado automático, carrinho de venda e total em destaque",
-    "imageLabel": "Movix 2.18 · Caixa (F2)",
+    "imageAlt": "Frente de caixa do Movix: catálogo de produtos por categoria, atacado automático, carrinho de venda e total em destaque",
+    "imageLabel": "Movix · Caixa (F2)",
     "person": {
       "image": "img/pessoa-dona-mercadinho.webp",
       "alt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo",
@@ -113,7 +113,7 @@
         ],
         "image": "img/movix-pdv-frente-de-caixa.webp",
         "label": "Caixa (F2)",
-        "alt": "Frente de caixa do Movix 2.18 com catálogo de produtos, preço de atacado, carrinho de venda e total em destaque"
+        "alt": "Frente de caixa do Movix com catálogo de produtos, preço de atacado, carrinho de venda e total em destaque"
       },
       {
         "id": "pagamento",
@@ -170,7 +170,7 @@
         ],
         "image": "img/movix-controle-de-estoque.webp",
         "label": "Estoque (F6)",
-        "alt": "Controle de estoque do Movix 2.18 com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição"
+        "alt": "Controle de estoque do Movix com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição"
       },
       {
         "id": "painel",
@@ -414,7 +414,7 @@
   },
   "footer": {
     "left": "Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec",
-    "right": "Telas reais do Movix 2.18 com dados de demonstração. Ambientes de loja e fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL)."
+    "right": "Telas reais do Movix com dados de demonstração. Ambientes de loja e fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL)."
   },
   "quote": {
     "eyebrow": "Orçamento sem compromisso",

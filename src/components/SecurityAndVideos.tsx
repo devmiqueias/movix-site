@@ -1,3 +1,4 @@
+import type { PointerEvent as ReactPointerEvent } from 'react';
 import {
   Users,
   KeyRound,
@@ -30,6 +31,12 @@ export function SecurityAndVideos({ security, lessons }: SecurityAndVideosProps)
     ? Math.max(1, Math.round(lessons.items.reduce((acc, item) => acc + item.seconds, 0) / 60))
     : 0;
 
+  const handleCardPointer = (e: ReactPointerEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+  };
+
   return (
     <section id="seguranca" className="mx-section" aria-labelledby="t-seg">
       <div className="mx-wrap">
@@ -47,7 +54,11 @@ export function SecurityAndVideos({ security, lessons }: SecurityAndVideosProps)
             {security.items.map((item, idx) => {
               const Icon = SECURITY_ICONS[idx % SECURITY_ICONS.length];
               return (
-                <article key={item.title} className="mx-sec-card">
+                <article
+                  key={item.title}
+                  className="mx-sec-card"
+                  onPointerMove={handleCardPointer}
+                >
                   <span className="mx-sec-card-icon" aria-hidden="true">
                     <Icon size={18} />
                   </span>
@@ -66,7 +77,16 @@ export function SecurityAndVideos({ security, lessons }: SecurityAndVideosProps)
                     <PlayCircle size={14} aria-hidden="true" />
                     <span>{lessons.items.length} videoaulas curtas · HD</span>
                   </span>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.8rem', color: 'var(--obsidian-muted)', fontWeight: 600 }}>
+                  <span
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 5,
+                      fontSize: '0.8rem',
+                      color: 'var(--obsidian-muted)',
+                      fontWeight: 600,
+                    }}
+                  >
                     <Clock size={13} aria-hidden="true" />
                     <span>~{totalMinutes} min no total</span>
                   </span>

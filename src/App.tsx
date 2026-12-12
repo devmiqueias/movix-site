@@ -48,6 +48,11 @@ function MovixSite({
 }) {
   const data = useMemo(() => getSiteContent(), []);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [simLaunchNonce, setSimLaunchNonce] = useState(0);
+
+  const launchSimulator = useCallback(() => {
+    setSimLaunchNonce((n) => n + 1);
+  }, []);
 
   const lightboxMedia = useMemo<LightboxMedia[]>(() => {
     const seen = new Set<string>();
@@ -57,21 +62,21 @@ function MovixSite({
       seen.add(src);
       items.push({ src, alt, caption });
     };
-    push(data.hero.image, data.hero.imageAlt, 'Movix 2.18 · Frente de caixa (F2)');
+    push(data.hero.image, data.hero.imageAlt, 'Movix · Frente de caixa (F2)');
     push(
       'img/movix-cadastro-rapido.webp',
-      'Cadastro rápido no caixa do Movix 2.18 com nome preenchido automaticamente pela base de 3.600+ produtos',
-      'Movix 2.18 · Cadastro rápido no caixa (3.600+ produtos)',
+      'Cadastro rápido no caixa do Movix com nome preenchido automaticamente pela base de 3.600+ produtos',
+      'Movix · Cadastro rápido no caixa (3.600+ produtos)',
     );
     push(
       'img/movix-dashboard-lucro-faturamento.webp',
-      'Painel de lucro líquido DRE e faturamento do Movix 2.18',
-      'Movix 2.18 · Painel DRE e lucro real (F1)',
+      'Painel de lucro líquido DRE e faturamento do Movix',
+      'Movix · Painel DRE e lucro real (F1)',
     );
     push(
       'img/movix-controle-de-estoque.webp',
-      'Controle de estoque do Movix 2.18 com fotos, margem e alertas',
-      'Movix 2.18 · Estoque com fotos e ficha técnica (F6)',
+      'Controle de estoque do Movix com fotos, margem e alertas',
+      'Movix · Estoque com fotos e ficha técnica (F6)',
     );
     data.tour.steps.forEach((s) => push(s.image, s.alt, `${s.label} — ${s.title}`));
     return items;
@@ -119,12 +124,27 @@ function MovixSite({
         <span style={{ transform: `scaleX(${scrollProgress})` }} />
       </div>
 
-      <HeaderNav data={data} themeMode={themeMode} onToggleTheme={onToggleTheme} />
+      <HeaderNav
+        data={data}
+        themeMode={themeMode}
+        onToggleTheme={onToggleTheme}
+        onLaunchSimulator={launchSimulator}
+      />
 
       <main>
-        <HeroSection data={data} onOpenLightbox={openLightboxBySrc} />
+        <HeroSection
+          data={data}
+          onOpenLightbox={openLightboxBySrc}
+          onLaunchSimulator={launchSimulator}
+        />
 
-        {data.demo && <InteractivePosSandbox demo={data.demo} contact={data.contact} />}
+        {data.demo && (
+          <InteractivePosSandbox
+            demo={data.demo}
+            contact={data.contact}
+            launchNonce={simLaunchNonce}
+          />
+        )}
 
         <InteractiveTour tour={data.tour} onOpenLightbox={openLightboxBySrc} />
 

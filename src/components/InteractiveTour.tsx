@@ -11,6 +11,7 @@ interface InteractiveTourProps {
 
 export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [sweepKey, setSweepKey] = useState(0);
   const stepRefs = useRef<Array<HTMLElement | null>>([]);
   const stageRef = useScrollCamera<HTMLDivElement>();
 
@@ -21,7 +22,12 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const idx = Number(entry.target.getAttribute('data-step-idx'));
-            if (!Number.isNaN(idx)) setActiveIndex(idx);
+            if (!Number.isNaN(idx)) {
+              setActiveIndex((prev) => {
+                if (prev !== idx) setSweepKey((k) => k + 1);
+                return idx;
+              });
+            }
           }
         });
       },
@@ -40,7 +46,10 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
 
   const selectStep = (index: number, scrollIntoView = false) => {
     const safeIdx = (index + tour.steps.length) % tour.steps.length;
-    setActiveIndex(safeIdx);
+    if (safeIdx !== activeIndex) {
+      setActiveIndex(safeIdx);
+      setSweepKey((k) => k + 1);
+    }
     if (scrollIntoView) {
       stepRefs.current[safeIdx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
@@ -53,7 +62,7 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
           <div className="mx-sec-head">
             <span className="mx-kicker">
               <span className="mx-kicker-dot" aria-hidden="true" />
-              <span>{tour.eyebrow} · Movix 2.18</span>
+              <span>{tour.eyebrow}</span>
             </span>
             <h2 id="t-tour">{tour.title}</h2>
             <p>{tour.intro}</p>
@@ -172,16 +181,25 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
                   aria-label={`Ampliar tela real: ${activeStep.label}`}
                   onClick={() => onOpenLightbox(activeStep.image)}
                 >
-                  <img
-                    key={activeStep.image}
-                    src={activeStep.image}
-                    srcSet={getWebpSrcSet(activeStep.image)}
-                    sizes="(max-width: 960px) 94vw, 680px"
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    alt={activeStep.alt}
-                  />
+                  {tour.steps.map((step, idx) => {
+                    const isCurrent = idx === activeIndex;
+                    return (
+                      <img
+                        key={step.id}
+                        src={step.image}
+                        srcSet={getWebpSrcSet(step.image)}
+                        sizes="(max-width: 960px) 94vw, 680px"
+                        width={1440}
+                        height={900}
+                        loading={idx < 2 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        alt={isCurrent ? step.alt : ''}
+                        aria-hidden={!isCurrent}
+                        className={`mx-tour-layer ${isCurrent ? 'is-active' : ''}`}
+                      />
+                    );
+                  })}
+                  <span key={sweepKey} className="mx-studio-sheen" aria-hidden="true" />
                 </button>
 
                 <div

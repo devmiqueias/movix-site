@@ -433,46 +433,156 @@
 }
 
 .mx-studio-card {
+  --view-rx: 0deg;
+  --view-ry: 0deg;
+  --view-tx: 0%;
+  --view-scale: 1.015;
   position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
   border: 1px solid var(--border);
   background: #ECE9E2;
   box-shadow: var(--shadow-lg);
+  transform-style: preserve-3d;
   transform:
-    rotateX(calc(5.5deg - (var(--cam-p) - 0.25) * 8deg - var(--cam-y) * 1.4deg))
-    rotateY(calc(var(--cam-x) * 2deg))
+    rotateX(calc(5deg - (var(--cam-p) - 0.25) * 7.5deg - var(--cam-y) * 1.8deg + var(--view-rx)))
+    rotateY(calc(var(--cam-x) * 2.6deg + var(--view-ry)))
     scale(calc(0.97 + var(--cam-p) * 0.035));
-  transition: transform 140ms linear;
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 360ms var(--ease);
   will-change: transform;
 }
 
 .mx-studio-viewport {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
   border: 0;
-  background: transparent;
+  background: #ECE9E2;
   cursor: zoom-in;
   aspect-ratio: 16 / 9;
   overflow: hidden;
 }
 
-.mx-studio-viewport img {
+.mx-studio-camera-rig {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform: translate3d(var(--view-tx), 0, 0) scale(var(--view-scale));
+  transition: transform 780ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.mx-studio-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: mx-fade-in 260ms var(--ease);
+  opacity: 0;
+  transform: scale(1.032) translate3d(0, 4px, 0);
+  filter: blur(4px) brightness(0.96);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 680ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 540ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  will-change: opacity, transform, filter;
 }
 
-@keyframes mx-fade-in {
+.mx-studio-layer.is-exiting {
+  opacity: 0;
+  transform: scale(0.988) translate3d(0, -3px, 0);
+  filter: blur(3px) brightness(0.98);
+}
+
+.mx-studio-layer.is-active {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  filter: blur(0px) brightness(1);
+  z-index: 2;
+}
+
+.mx-studio-sheen {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(
+    112deg,
+    transparent 24%,
+    rgba(255, 255, 255, 0.24) 47%,
+    rgba(255, 210, 0, 0.08) 53%,
+    transparent 74%
+  );
+  transform: translateX(-115%);
+  animation: mx-sheen-sweep 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mx-sheen-sweep {
   from {
-    opacity: 0.6;
-    transform: scale(1.008);
+    transform: translateX(-115%);
+    opacity: 0.9;
+  }
+  to {
+    transform: translateX(115%);
+    opacity: 0;
+  }
+}
+
+.mx-studio-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  background: radial-gradient(
+    520px circle at calc(50% + var(--cam-x, 0) * 32%) calc(42% + var(--cam-y, 0) * 26%),
+    rgba(255, 255, 255, 0.14),
+    transparent 62%
+  );
+}
+
+.mx-studio-status {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: var(--r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(16, 16, 18, 0.72);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 700;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  pointer-events: none;
+}
+
+.mx-studio-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--sign);
+  box-shadow: 0 0 0 3px rgba(255, 210, 0, 0.24);
+  flex-shrink: 0;
+}
+
+.mx-studio-status-text {
+  animation: mx-status-enter 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mx-status-enter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
@@ -480,22 +590,38 @@
   position: absolute;
   left: 50%;
   bottom: 18px;
+  z-index: 5;
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 5px;
   border-radius: var(--r-pill);
-  background: rgba(16, 16, 18, 0.82);
+  background: rgba(16, 16, 18, 0.84);
   border: 1px solid rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
   max-width: calc(100% - 24px);
   overflow-x: auto;
 }
 
+.mx-studio-dock-pill {
+  position: absolute;
+  top: 5px;
+  bottom: 5px;
+  left: 5px;
+  border-radius: var(--r-pill);
+  background: #FFFFFF;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), width 360ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .mx-studio-tab {
+  position: relative;
+  z-index: 1;
   padding: 8px 16px;
   border-radius: var(--r-pill);
   border: 0;
@@ -505,7 +631,7 @@
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 160ms var(--ease), color 160ms var(--ease);
+  transition: color 220ms var(--ease);
 }
 
 .mx-studio-tab:hover {
@@ -513,7 +639,6 @@
 }
 
 .mx-studio-tab[aria-selected='true'] {
-  background: #FFFFFF;
   color: #111110;
 }
 
@@ -521,6 +646,7 @@
   position: absolute;
   top: 16px;
   right: 16px;
+  z-index: 5;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -534,11 +660,12 @@
   cursor: pointer;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  transition: background-color 160ms var(--ease);
+  transition: background-color 160ms var(--ease), transform 160ms var(--ease);
 }
 
 .mx-studio-zoom:hover {
   background: rgba(16, 16, 18, 0.92);
+  transform: translateY(-1px);
 }
 
 /* Architectural 4-column metric bar below Hero */
@@ -589,13 +716,149 @@
   }
 }
 
-/* ---------------------------------------------------------------- Real Movix 2.18 Workstation Simulator */
+/* ---------------------------------------------------------------- Immersive 3D Movix Workstation Simulator */
+.mx-sim-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 64;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255, 210, 0, 0.1), rgba(9, 9, 11, 0.9) 62%),
+    rgba(9, 9, 11, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: mx-backdrop-in 320ms var(--ease);
+}
+
+@keyframes mx-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.mx-sim-stage {
+  --cam-p: 0.5;
+  --sim-rx: 0deg;
+  --sim-ry: 0deg;
+  --spot-x: 50%;
+  --spot-y: 35%;
+  perspective: 2000px;
+  position: relative;
+}
+
+.mx-sim-stage.is-immersive {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 2.6vw, 32px);
+  overflow-y: auto;
+  animation: mx-sim-dive-in 480ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mx-sim-dive-in {
+  from {
+    opacity: 0;
+    transform: perspective(1800px) rotateX(11deg) scale(0.91) translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(1800px) rotateX(0deg) scale(1) translateY(0);
+  }
+}
+
+.mx-sim-hud {
+  width: min(1160px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.mx-sim-hud-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #F4F4F5;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mx-sim-chassis {
+  position: relative;
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  border-radius: calc(var(--r-lg) + 5px);
+  padding: 6px;
+  background: linear-gradient(145deg, #2C2C31 0%, #141417 50%, #26262B 100%);
+  box-shadow:
+    0 34px 90px -24px rgba(0, 0, 0, 0.34),
+    0 12px 32px -12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: perspective(2000px) rotateX(calc(max(0, 0.45 - var(--cam-p)) * 10deg));
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms var(--ease);
+}
+
+.mx-sim-stage.is-immersive .mx-sim-chassis {
+  transform: none;
+  box-shadow:
+    0 52px 130px -20px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(255, 255, 255, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.mx-sim-ambient-light {
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    520px circle at var(--spot-x) var(--spot-y),
+    rgba(255, 210, 0, 0.12),
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+}
+
+.mx-sim-desk-stand {
+  width: min(340px, 46%);
+  height: 14px;
+  margin: 0 auto;
+  border-radius: 0 0 14px 14px;
+  background: linear-gradient(180deg, #1E1E22 0%, #0D0D10 100%);
+  box-shadow: 0 16px 26px -6px rgba(0, 0, 0, 0.38);
+  position: relative;
+}
+
+.mx-sim-desk-stand::after {
+  content: '';
+  position: absolute;
+  left: -34%;
+  right: -34%;
+  bottom: -6px;
+  height: 7px;
+  border-radius: 99px;
+  background: radial-gradient(ellipse at center, rgba(13, 13, 15, 0.32), transparent 72%);
+}
+
 .mx-app-window {
+  position: relative;
   border-radius: var(--r-lg);
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 1px solid rgba(255, 255, 255, 0.08);
   background: var(--card);
-  box-shadow: var(--shadow-lg);
 }
 
 .mx-app-chrome {
@@ -603,12 +866,44 @@
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 11px 16px;
+  padding: 10px 14px;
   background: #141416;
   color: #E4E4E7;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   font-size: 0.8rem;
   font-weight: 700;
+}
+
+.mx-app-chrome-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mx-app-chrome-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mx-chrome-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.05);
+  color: #E4E4E7;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.mx-chrome-btn:hover {
+  background: var(--sign);
+  border-color: var(--sign);
+  color: var(--sign-ink);
 }
 
 .mx-app-dots {
@@ -646,6 +941,7 @@
   height: 7px;
   border-radius: 50%;
   background: #4ADE80;
+  box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.22);
 }
 
 .mx-app-body {
@@ -724,6 +1020,7 @@
 
 /* Área principal do PDV Movix */
 .mx-app-main {
+  position: relative;
   padding: clamp(16px, 2vw, 24px);
   display: flex;
   flex-direction: column;
@@ -743,11 +1040,42 @@
   background: var(--card);
   position: relative;
   overflow: hidden;
+  transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+}
+
+.mx-scan-laser {
+  position: absolute;
+  inset: 0 auto 0 -22%;
+  width: 24%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 210, 0, 0.35),
+    rgba(239, 68, 68, 0.45),
+    transparent
+  );
+  opacity: 0;
+  pointer-events: none;
 }
 
 .mx-scan-bar.is-pulsing {
   border-color: var(--sign);
   box-shadow: 0 0 0 3px var(--sign-soft);
+}
+
+.mx-scan-bar.is-pulsing .mx-scan-laser {
+  animation: mx-laser-sweep 500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mx-laser-sweep {
+  0% {
+    left: -24%;
+    opacity: 0.95;
+  }
+  100% {
+    left: 106%;
+    opacity: 0;
+  }
 }
 
 .mx-scan-bar-left {
@@ -757,6 +1085,178 @@
   font-size: 0.88rem;
   color: var(--ink-2);
   font-weight: 600;
+}
+
+.mx-pos-total-val.is-pop {
+  animation: mx-num-pop 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mx-num-pop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.07);
+    color: var(--sign);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Modal 3D flutuante de Cadastro Rápido sobre o caixa */
+.mx-quick-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(12, 12, 14, 0.56);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  animation: mx-backdrop-in 200ms var(--ease);
+}
+
+.mx-quick-card {
+  width: min(440px, 100%);
+  border-radius: var(--r-md);
+  border: 1px solid var(--border-strong);
+  background: var(--card);
+  padding: 22px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: mx-quick-pop 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes mx-quick-pop {
+  from {
+    opacity: 0;
+    transform: perspective(900px) translateY(16px) rotateX(8deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(900px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+
+.mx-quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mx-quick-head .mx-chip-mini {
+  gap: 5px;
+}
+
+.mx-quick-card h3 {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.mx-quick-card p {
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+.mx-quick-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 10px;
+}
+
+.mx-quick-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.mx-quick-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+
+.mx-quick-field input {
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.mx-quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* Impressora térmica 3D com cupom deslizando para fora */
+.mx-printer-bay {
+  display: flex;
+  flex-direction: column;
+}
+
+.mx-printer-slot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border-radius: 9px 9px 4px 4px;
+  background: #141417;
+  color: #A1A1AA;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border-bottom: 3px solid #09090B;
+  position: relative;
+  z-index: 2;
+}
+
+.mx-thermal-paper {
+  position: relative;
+  margin: -2px 8px 0;
+  padding: 16px 15px 20px;
+  background: #FFFDF7;
+  color: #111110;
+  border-left: 1px solid rgba(17, 17, 16, 0.12);
+  border-right: 1px solid rgba(17, 17, 16, 0.12);
+  box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform-origin: top center;
+  animation: mx-receipt-print 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mx-thermal-paper::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 7px;
+  background:
+    linear-gradient(135deg, #FFFDF7 33.33%, transparent 33.33%) -5px 0 / 10px 7px,
+    linear-gradient(225deg, #FFFDF7 33.33%, transparent 33.33%) -5px 0 / 10px 7px;
+}
+
+@keyframes mx-receipt-print {
+  0% {
+    opacity: 0;
+    transform: translateY(-22px) rotateX(-16deg) scaleY(0.84);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0deg) scaleY(1);
+  }
 }
 
 .mx-pos-grid {
@@ -1242,6 +1742,7 @@
 }
 
 .mx-tour-screen {
+  position: relative;
   display: block;
   width: 100%;
   padding: 0;
@@ -1252,16 +1753,32 @@
   cursor: zoom-in;
   aspect-ratio: 16 / 10;
   box-shadow: var(--shadow-md);
-  transform: perspective(1400px) rotateY(calc(-1.5deg + var(--cam-x) * 2deg)) rotateX(calc(var(--cam-y) * -1.4deg));
-  transition: transform 160ms linear;
+  transform: perspective(1400px) rotateY(calc(-1.6deg + var(--cam-x) * 2.4deg)) rotateX(calc(var(--cam-y) * -1.6deg));
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.mx-tour-screen img {
+.mx-tour-layer {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: top left;
-  animation: mx-fade-in 220ms var(--ease);
+  opacity: 0;
+  transform: scale(1.028) translate3d(0, 6px, 0);
+  filter: blur(3px);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 560ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.mx-tour-layer.is-active {
+  opacity: 1;
+  transform: scale(1) translate3d(0, 0, 0);
+  filter: blur(0px);
+  z-index: 2;
 }
 
 .mx-tour-progress {
@@ -1451,6 +1968,8 @@
 }
 
 .mx-sec-card {
+  position: relative;
+  overflow: hidden;
   border: 1px solid var(--obsidian-border);
   border-radius: var(--r-md);
   background: rgba(255, 255, 255, 0.03);
@@ -1458,12 +1977,31 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  transition: background-color 180ms var(--ease), border-color 180ms var(--ease);
+  transition: background-color 220ms var(--ease), border-color 220ms var(--ease), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mx-sec-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 210, 0, 0.13),
+    transparent 68%
+  );
+  transition: opacity 260ms var(--ease);
 }
 
 .mx-sec-card:hover {
   background: rgba(255, 255, 255, 0.055);
-  border-color: rgba(255, 255, 255, 0.18);
+  border-color: rgba(255, 255, 255, 0.22);
+  transform: translateY(-3px);
+}
+
+.mx-sec-card:hover::before {
+  opacity: 1;
 }
 
 .mx-sec-card-icon {
@@ -2199,12 +2737,44 @@
   box-shadow: var(--shadow-md);
 }
 
+@media (max-width: 900px) {
+  .mx-sim-chassis {
+    transform: none;
+  }
+  .mx-sim-desk-stand {
+    display: none;
+  }
+  .mx-studio-status {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .mx-quick-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mx-app-status {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mx-studio-card,
+  .mx-studio-camera-rig,
+  .mx-studio-layer,
+  .mx-studio-sheen,
+  .mx-sim-chassis,
+  .mx-sim-stage.is-immersive,
+  .mx-thermal-paper,
+  .mx-quick-card,
   .mx-tour-screen,
+  .mx-tour-layer,
   .mx-bento-card,
-  .mx-bento-card img {
+  .mx-bento-card img,
+  .mx-sec-card {
     transform: none;
     transition: none;
+    animation: none;
+    filter: none;
   }
 }

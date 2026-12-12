@@ -287,7 +287,7 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
 
           <div className="mx-footer-bottom">
             <span>{data.footer.right}</span>
-            <span>Versão atual: Movix 2.18</span>
+            <span>Desenvolvido pela {data.site.company}</span>
           </div>
         </div>
       </footer>

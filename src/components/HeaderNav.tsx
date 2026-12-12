@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { ArrowRight, Menu, MessageCircle, Moon, Sun } from 'lucide-react';
 import { MovixMark } from './MovixLogo';
 import { Drawer } from './ui/Drawer';
@@ -9,6 +9,7 @@ interface HeaderNavProps {
   data: SiteContent;
   themeMode: 'light' | 'dark';
   onToggleTheme: () => void;
+  onLaunchSimulator?: () => void;
 }
 
 const NAV_ITEMS = [
@@ -19,9 +20,19 @@ const NAV_ITEMS = [
   { href: 'aprenda-a-usar/', label: 'Videoaulas' },
 ];
 
-export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
+export function HeaderNav({ data, themeMode, onToggleTheme, onLaunchSimulator }: HeaderNavProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const waUrl = buildWhatsappUrl(data.contact.whatsapp, data.contact.message);
+
+  const handleNavClick = (href: string, e: MouseEvent<HTMLAnchorElement>) => {
+    if (href === '#caixa-demo' && onLaunchSimulator) {
+      e.preventDefault();
+      setMobileOpen(false);
+      onLaunchSimulator();
+      return;
+    }
+    setMobileOpen(false);
+  };
 
   return (
     <>
@@ -37,7 +48,7 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
 
           <nav className="mx-nav" aria-label="Navegação principal">
             {NAV_ITEMS.map((item) => (
-              <a key={item.href} href={item.href}>
+              <a key={item.href} href={item.href} onClick={(e) => handleNavClick(item.href, e)}>
                 {item.label}
               </a>
             ))}
@@ -93,7 +104,7 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
       >
         <nav className="mx-drawer-nav" aria-label="Menu mobile">
           {NAV_ITEMS.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMobileOpen(false)}>
+            <a key={item.href} href={item.href} onClick={(e) => handleNavClick(item.href, e)}>
               {item.label}
             </a>
           ))}

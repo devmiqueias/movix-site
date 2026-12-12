@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ArrowRight, Check, Expand, MessageCircle } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl, getWebpSrcSet } from '../utils/siteData';
+import { useScrollCamera } from '../hooks/useScrollCamera';
 
 interface AudienceCustomizerProps {
   data: SiteContent;
@@ -16,7 +17,7 @@ const AUDIENCE_PROFILES = [
     image: 'img/studio-pdv-rapido.webp',
     screenImage: 'img/movix-cadastro-rapido.webp',
     highlights: [
-      'Cadastro rápido no caixa: bipe um produto novo e o nome já vem pronto da base escondida',
+      'Cadastro rápido no caixa: bipe um produto novo e o nome já vem pronto da base offline',
       'Leitura direta de etiquetas de balança para frios, padaria e hortifruti',
       'Crediário da vizinhança com limite por cliente, no lugar da caderneta de papel',
     ],
@@ -80,6 +81,9 @@ function profileFor(page: string | undefined, idx: number) {
 
 export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerProps) {
   const [selectedIdx, setSelectedIdx] = useState(0);
+  const [sweepKey, setSweepKey] = useState(0);
+  const previewStageRef = useScrollCamera<HTMLDivElement>();
+
   const selectedItem = data.audiences.items[selectedIdx] || data.audiences.items[0];
   const profile = profileFor(selectedItem?.page, selectedIdx);
 
@@ -87,6 +91,12 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
     data.contact.whatsapp,
     `Olá! Tenho um(a) ${selectedItem?.title || 'comércio'} e quero ver o Movix funcionando.`,
   );
+
+  const handleSelectAudience = (idx: number) => {
+    if (idx === selectedIdx) return;
+    setSelectedIdx(idx);
+    setSweepKey((k) => k + 1);
+  };
 
   return (
     <section id="para-quem" className="mx-section mx-section-stone" aria-labelledby="t-quem">
@@ -98,7 +108,7 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
           </span>
           <h2 id="t-quem">{data.audiences.title}</h2>
           <p>
-            Cada comércio tem o seu ritmo. Selecione o seu segmento e veja como o Movix 2.18 se adapta ao balcão.
+            Cada comércio tem o seu ritmo. Selecione o seu segmento e veja como o Movix se adapta ao balcão.
           </p>
         </div>
 
@@ -112,7 +122,7 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
                 type="button"
                 className="mx-bento-card"
                 aria-pressed={isSelected}
-                onClick={() => setSelectedIdx(idx)}
+                onClick={() => handleSelectAudience(idx)}
               >
                 {item.image && (
                   <img
@@ -185,9 +195,9 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
               </div>
             </div>
 
-            <div className="mx-tour-stage">
+            <div ref={previewStageRef} className="mx-tour-stage">
               <div className="mx-tour-stage-bar">
-                <span>Movix 2.18 · {selectedItem.title}</span>
+                <span>Movix · {selectedItem.title}</span>
                 <button
                   type="button"
                   className="mx-btn mx-btn-sm mx-btn-outline"
@@ -203,16 +213,26 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
                 aria-label={`Ampliar tela recomendada para ${selectedItem.title}`}
                 onClick={() => onOpenLightbox(profile.screenImage)}
               >
-                <img
-                  key={profile.image}
-                  src={profile.image}
-                  srcSet={getWebpSrcSet(profile.image)}
-                  sizes="(max-width: 900px) 94vw, 560px"
-                  width={1600}
-                  height={900}
-                  loading="lazy"
-                  alt={`Tela do Movix 2.18 para ${selectedItem.title}`}
-                />
+                {data.audiences.items.map((item, idx) => {
+                  const p = profileFor(item.page, idx);
+                  const isCurrent = idx === selectedIdx;
+                  return (
+                    <img
+                      key={item.title}
+                      src={p.image}
+                      srcSet={getWebpSrcSet(p.image)}
+                      sizes="(max-width: 900px) 94vw, 560px"
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                      decoding="async"
+                      alt={isCurrent ? `Tela do Movix para ${item.title}` : ''}
+                      aria-hidden={!isCurrent}
+                      className={`mx-tour-layer ${isCurrent ? 'is-active' : ''}`}
+                    />
+                  );
+                })}
+                <span key={sweepKey} className="mx-studio-sheen" aria-hidden="true" />
               </button>
             </div>
           </div>
