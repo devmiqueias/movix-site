@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import {
   Compass,
   Expand,
@@ -16,12 +16,15 @@ import {
   type SpatialHotspot,
 } from '../../utils/sphere360';
 import { getWebpSrcSet } from '../../utils/siteData';
+import { acquireBodyScrollLock } from '../../utils/scrollLock';
 import { CinemaPanorama360 } from './CinemaPanorama360';
 
 interface CinemaViewerBodyProps {
   roomId: CinemaRoomId;
   onSelectRoom: (id: CinemaRoomId) => void;
   fullscreen: boolean;
+  hasChildModal?: boolean;
+  closeBtnRef?: RefObject<HTMLButtonElement | null>;
   onRequestFullscreen?: () => void;
   onCloseFullscreen?: () => void;
   onOpenLightbox: (src: string) => void;
@@ -32,6 +35,8 @@ function CinemaViewerBody({
   roomId,
   onSelectRoom,
   fullscreen,
+  hasChildModal = false,
+  closeBtnRef,
   onRequestFullscreen,
   onCloseFullscreen,
   onOpenLightbox,
@@ -42,10 +47,34 @@ function CinemaViewerBody({
   const [yaw, setYaw] = useState(room.initialYaw);
   const [hintHidden, setHintHidden] = useState(false);
   const [selectedHotspot, setSelectedHotspot] = useState<SpatialHotspot | null>(null);
+  const cardCloseRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     setSelectedHotspot(null);
   }, [roomId]);
+
+  useEffect(() => {
+    if (selectedHotspot) {
+      requestAnimationFrame(() => cardCloseRef.current?.focus({ preventScroll: true }));
+    }
+  }, [selectedHotspot]);
+
+  // Escape hierárquico: se Lightbox estiver aberto (hasChildModal), não faz nada;
+  // senão fecha o cartão do hotspot primeiro, e só depois o modal tela cheia.
+  useEffect(() => {
+    if (!fullscreen && !selectedHotspot) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || hasChildModal) return;
+      if (selectedHotspot) {
+        e.stopPropagation();
+        setSelectedHotspot(null);
+      } else if (fullscreen && onCloseFullscreen) {
+        onCloseFullscreen();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [fullscreen, hasChildModal, selectedHotspot, onCloseFullscreen]);
 
   const adjustFov = (delta: number) => {
     setFov((prev) => clampFov(prev + delta));
@@ -102,6 +131,7 @@ function CinemaViewerBody({
           </button>
           {fullscreen ? (
             <button
+              ref={closeBtnRef}
               type="button"
               className="mx-btn mx-btn-sm mx-btn-sign"
               onClick={onCloseFullscreen}
@@ -135,13 +165,14 @@ function CinemaViewerBody({
 
       {/* Cartão flutuante estilo cinema ao clicar em um hotspot 3D */}
       {selectedHotspot && (
-        <div className="mx-cinema-card" role="dialog" aria-label={selectedHotspot.title}>
+        <div className="mx-cinema-card" role="region" aria-label={selectedHotspot.title}>
           <div className="mx-cinema-card-head">
             <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
               <kbd className="mx-kbd">{selectedHotspot.kbd}</kbd>
               <strong>{selectedHotspot.title}</strong>
             </span>
             <button
+              ref={cardCloseRef}
               type="button"
               className="mx-cinema-card-close"
               onClick={() => setSelectedHotspot(null)}
@@ -272,6 +303,7 @@ export function CinemaShowroomSection({
 
 interface CinemaFullscreenModal360Props {
   isOpen: boolean;
+  hasChildModal?: boolean;
   roomId: CinemaRoomId;
   onSelectRoom: (id: CinemaRoomId) => void;
   onClose: () => void;
@@ -281,30 +313,54 @@ interface CinemaFullscreenModal360Props {
 
 export function CinemaFullscreenModal360({
   isOpen,
+  hasChildModal = false,
   roomId,
   onSelectRoom,
   onClose,
   onOpenLightbox,
   onGoToPos,
 }: CinemaFullscreenModal360Props) {
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const prevFocus = document.activeElement as HTMLElement | null;
+    const releaseScroll = acquireBodyScrollLock();
+    requestAnimationFrame(() => closeBtnRef.current?.focus({ preventScroll: true }));
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key !== 'Tab' || hasChildModal) return;
+      const root = modalRef.current;
+      if (!root) return;
+      const focusables = [...root.querySelectorAll<HTMLElement>('button, a, [tabindex="0"]')].filter(
+        (el) => el.tabIndex >= 0 && getComputedStyle(el).visibility !== 'hidden',
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     };
+
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', onKeyDown);
+      prevFocus?.focus?.({ preventScroll: true });
     };
-  }, [isOpen, onClose]);
+  }, [isOpen, hasChildModal]);
 
   if (!isOpen) return null;
 
   return (
     <div
+      ref={modalRef}
       className="mx-cinema-modal"
       role="dialog"
       aria-modal="true"
@@ -314,6 +370,8 @@ export function CinemaFullscreenModal360({
         roomId={roomId}
         onSelectRoom={onSelectRoom}
         fullscreen
+        hasChildModal={hasChildModal}
+        closeBtnRef={closeBtnRef}
         onCloseFullscreen={onClose}
         onOpenLightbox={onOpenLightbox}
         onGoToPos={onGoToPos}

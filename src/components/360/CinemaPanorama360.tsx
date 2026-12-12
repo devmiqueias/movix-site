@@ -33,7 +33,11 @@ void main() {
 `;
 
 const FRAG_SRC = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
 precision highp float;
+#else
+precision mediump float;
+#endif
 varying vec2 vUv;
 uniform sampler2D uTexA;
 uniform sampler2D uTexB;
@@ -118,7 +122,7 @@ function configureTexture(gl: WebGLRenderingContext, tex: WebGLTexture, img: HTM
 /**
  * Motor Esférico 360° em WebGL puro (~4 KB): projeção equiretangular exata por pixel,
  * voo cinematográfico com crossfade duplo entre ambientes, inércia física ao arrastar,
- * deriva sutil de câmera, projeção de hotspots 3D e fallback automático caso WebGL falhe.
+ * deriva sutil de câmera, projeção de hotspots 3D acessível e fallback panorâmico 2D.
  */
 export function CinemaPanorama360({
   room,
@@ -134,6 +138,7 @@ export function CinemaPanorama360({
 }: CinemaPanorama360Props) {
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const fallbackImgRef = useRef<HTMLImageElement | null>(null);
   const hotspotRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const [webglReady, setWebglReady] = useState(true);
   const [dragging, setDragging] = useState(false);
@@ -161,6 +166,30 @@ export function CinemaPanorama360({
   onFovChangeRef.current = onFovChange;
   onFirstInteractRef.current = onFirstInteract;
 
+  const syncHotspotsDom = (wrap: HTMLDivElement, projCam: Camera360State) => {
+    const w = wrap.clientWidth;
+    const h = wrap.clientHeight;
+    for (const hs of roomRef.current.hotspots) {
+      const btn = hotspotRefs.current[hs.id];
+      if (!btn) continue;
+      const pt = projectSphericalToScreen(hs.yaw, hs.pitch, projCam, w, h);
+      if (pt.visible) {
+        btn.style.visibility = 'visible';
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+        btn.tabIndex = 0;
+        btn.setAttribute('aria-hidden', 'false');
+        btn.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      } else {
+        btn.style.visibility = 'hidden';
+        btn.style.opacity = '0';
+        btn.style.pointerEvents = 'none';
+        btn.tabIndex = -1;
+        btn.setAttribute('aria-hidden', 'true');
+      }
+    }
+  };
+
   // Atualiza FOV externo (botões + / -)
   useEffect(() => {
     if (typeof fovOverride === 'number') {
@@ -168,12 +197,27 @@ export function CinemaPanorama360({
     }
   }, [fovOverride]);
 
+  // Listener nativo de wheel não-passivo somente quando zoom por roda está ativo (tela cheia)
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    if (!wrap || !enableWheelZoom || mode !== 'interactive') return;
+    const onWheel = (e: WheelEvent) => {
+      e.preventDefault();
+      const next = clampFov(targetFovRef.current + e.deltaY * 0.04);
+      targetFovRef.current = next;
+      onFovChangeRef.current?.(Math.round(next));
+    };
+    wrap.addEventListener('wheel', onWheel, { passive: false });
+    return () => wrap.removeEventListener('wheel', onWheel);
+  }, [enableWheelZoom, mode]);
+
   // Gerenciador de texturas + ciclo WebGL
   const glStateRef = useRef<{
     gl: WebGLRenderingContext;
     texA: WebGLTexture;
     texB: WebGLTexture;
     loadedSrc: string;
+    loadToken: number;
     cache: Map<string, HTMLImageElement>;
     swapTo: (src: string, animate: boolean) => void;
   } | null>(null);
@@ -220,7 +264,6 @@ export function CinemaPanorama360({
 
     const texA = gl.createTexture()!;
     const texB = gl.createTexture()!;
-    // Pixel escuro inicial enquanto carrega o primeiro panorama
     const initBlank = (tex: WebGLTexture) => {
       gl.bindTexture(gl.TEXTURE_2D, tex);
       gl.texImage2D(
@@ -239,8 +282,7 @@ export function CinemaPanorama360({
     initBlank(texB);
 
     const cache = new Map<string, HTMLImageElement>();
-    const isSmallScreen = window.innerWidth < 768;
-    const pickSrc = (r: CinemaRoom) => (isSmallScreen ? r.panoMobile : r.pano);
+    const pickSrc = (r: CinemaRoom) => (window.innerWidth < 768 ? r.panoMobile : r.pano);
 
     const loadImage = (src: string, onDone: (img: HTMLImageElement) => void) => {
       const hit = cache.get(src);
@@ -260,36 +302,39 @@ export function CinemaPanorama360({
     let currentImg: HTMLImageElement | null = null;
     let disposed = false;
 
-    const swapTo = (src: string, animate: boolean) => {
-      loadImage(src, (nextImg) => {
-        if (disposed) return;
-        if (!currentImg || !animate) {
-          configureTexture(gl, texA, nextImg);
-          configureTexture(gl, texB, nextImg);
-          currentImg = nextImg;
-          transitionRef.current.active = false;
-        } else {
-          configureTexture(gl, texA, currentImg);
-          configureTexture(gl, texB, nextImg);
-          currentImg = nextImg;
-          transitionRef.current = { active: true, start: performance.now(), duration: 680 };
-        }
-      });
-    };
-
-    glStateRef.current = {
+    const stateObj = {
       gl,
       texA,
       texB,
       loadedSrc: pickSrc(roomRef.current),
+      loadToken: 0,
       cache,
-      swapTo,
+      swapTo(src: string, animate: boolean) {
+        stateObj.loadToken += 1;
+        const token = stateObj.loadToken;
+        loadImage(src, (nextImg) => {
+          // Descarta imagem atrasada se o usuário já trocou para outro ambiente
+          if (disposed || token !== stateObj.loadToken || src !== stateObj.loadedSrc) return;
+          if (!currentImg || !animate) {
+            configureTexture(gl, texA, nextImg);
+            configureTexture(gl, texB, nextImg);
+            currentImg = nextImg;
+            transitionRef.current.active = false;
+          } else {
+            configureTexture(gl, texA, currentImg);
+            configureTexture(gl, texB, nextImg);
+            currentImg = nextImg;
+            transitionRef.current = { active: true, start: performance.now(), duration: 680 };
+          }
+        });
+      },
     };
+    glStateRef.current = stateObj;
 
-    swapTo(pickSrc(roomRef.current), false);
-    // Pré-carrega os demais ambientes em baixa prioridade no modo interativo
+    stateObj.swapTo(stateObj.loadedSrc, false);
+    let preloadTimer = 0;
     if (mode === 'interactive') {
-      window.setTimeout(() => {
+      preloadTimer = window.setTimeout(() => {
         if (disposed) return;
         CINEMA_ROOMS.forEach((r) => {
           const s = pickSrc(r);
@@ -318,6 +363,12 @@ export function CinemaPanorama360({
       );
       io.observe(wrap);
     }
+
+    const onContextLost = (e: Event) => {
+      e.preventDefault();
+      setWebglReady(false);
+    };
+    canvas.addEventListener('webglcontextlost', onContextLost);
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, mode === 'ambient' ? 1.5 : 2);
@@ -356,9 +407,7 @@ export function CinemaPanorama360({
 
       if (tr.active && !prefersReduced) {
         const raw = Math.min(1, (now - tr.start) / tr.duration);
-        // Curva suave cúbica
         mix = raw < 0.5 ? 4 * raw * raw * raw : 1 - Math.pow(-2 * raw + 2, 3) / 2;
-        // Pulso sutil de avanço de câmera ("fly-through") no meio da troca
         flyFovOffset = -Math.sin(raw * Math.PI) * 11;
         if (raw >= 1) tr.active = false;
       }
@@ -371,7 +420,6 @@ export function CinemaPanorama360({
         }
       } else {
         if (!dragRef.current.active) {
-          // Inércia física após soltar o arraste
           cam.yaw = normalizeYaw(cam.yaw + vel.yaw);
           cam.pitch = clampPitch(cam.pitch + vel.pitch);
           vel.yaw *= Math.pow(0.08, dt);
@@ -379,7 +427,6 @@ export function CinemaPanorama360({
           if (Math.abs(vel.yaw) < 0.002) vel.yaw = 0;
           if (Math.abs(vel.pitch) < 0.002) vel.pitch = 0;
 
-          // Deriva cinematográfica suave quando ninguém está arrastando nem lendo hotspot
           if (!prefersReduced && !activeHotspotRef.current && Math.abs(vel.yaw) < 0.02) {
             cam.yaw = normalizeYaw(cam.yaw + dt * 2.4);
           }
@@ -406,25 +453,8 @@ export function CinemaPanorama360({
       gl.uniform1f(uAspect, aspect);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-      // Atualiza hotspots projetados em 3D diretamente no DOM (60fps, zero re-render React)
       if (mode === 'interactive') {
-        const w = wrap.clientWidth;
-        const h = wrap.clientHeight;
-        const projCam: Camera360State = { yaw: cam.yaw, pitch: cam.pitch, fov: effectiveFov };
-        for (const hs of roomRef.current.hotspots) {
-          const btn = hotspotRefs.current[hs.id];
-          if (!btn) continue;
-          const pt = projectSphericalToScreen(hs.yaw, hs.pitch, projCam, w, h);
-          if (pt.visible) {
-            btn.style.opacity = '1';
-            btn.style.pointerEvents = 'auto';
-            btn.style.transform = `translate3d(${pt.x.toFixed(1)}px, ${pt.y.toFixed(1)}px, 0) translate(-50%, -50%)`;
-          } else {
-            btn.style.opacity = '0';
-            btn.style.pointerEvents = 'none';
-          }
-        }
-
+        syncHotspotsDom(wrap, { yaw: cam.yaw, pitch: cam.pitch, fov: effectiveFov });
         const roundedYaw = Math.round(cam.yaw);
         if (Math.abs(roundedYaw - lastYawEmit) >= 2) {
           lastYawEmit = roundedYaw;
@@ -436,7 +466,7 @@ export function CinemaPanorama360({
     raf = requestAnimationFrame(frame);
 
     const onAmbientMove = (e: PointerEvent) => {
-      if (mode !== 'ambient' || e.pointerType === 'touch') return;
+      if (mode !== 'ambient' || !visible || e.pointerType === 'touch') return;
       const rect = wrap.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       ambientPointerRef.current = {
@@ -452,8 +482,10 @@ export function CinemaPanorama360({
     return () => {
       disposed = true;
       cancelAnimationFrame(raf);
+      if (preloadTimer) clearTimeout(preloadTimer);
       io?.disconnect();
       ro?.disconnect();
+      canvas.removeEventListener('webglcontextlost', onContextLost);
       if (mode === 'ambient') window.removeEventListener('pointermove', onAmbientMove);
       gl.deleteTexture(texA);
       gl.deleteTexture(texB);
@@ -463,24 +495,42 @@ export function CinemaPanorama360({
     };
   }, [mode]);
 
+  // Fallback panorâmico 2D (quando WebGL está indisponível): mantém hotspots clicáveis e pan horizontal
+  useEffect(() => {
+    if (webglReady || mode !== 'interactive') return;
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    let raf = 0;
+    const tick = () => {
+      raf = requestAnimationFrame(tick);
+      const cam = camRef.current;
+      syncHotspotsDom(wrap, cam);
+      if (fallbackImgRef.current) {
+        const pctX = Math.max(0, Math.min(100, 50 + (cam.yaw / 180) * 50));
+        fallbackImgRef.current.style.objectPosition = `${pctX.toFixed(1)}% 50%`;
+      }
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [webglReady, mode, room]);
+
   // Troca de ambiente com voo cinematográfico (fly-through)
   useEffect(() => {
     const state = glStateRef.current;
+    camRef.current.yaw = room.initialYaw;
+    camRef.current.pitch = room.initialPitch;
+    velRef.current = { yaw: 0, pitch: 0 };
     if (!state) return;
     const isSmall = typeof window !== 'undefined' && window.innerWidth < 768;
     const nextSrc = isSmall ? room.panoMobile : room.pano;
     if (nextSrc !== state.loadedSrc) {
       state.loadedSrc = nextSrc;
       state.swapTo(nextSrc, true);
-      camRef.current.yaw = room.initialYaw;
-      camRef.current.pitch = room.initialPitch;
-      velRef.current = { yaw: 0, pitch: 0 };
     }
   }, [room]);
 
-  // Eventos de arraste 360° e zoom no modo interativo
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (mode !== 'interactive') return;
+    if (mode !== 'interactive' || (e.pointerType === 'mouse' && e.button !== 0)) return;
     if ((e.target as HTMLElement).closest('button, a')) return;
     dragRef.current = {
       active: true,
@@ -526,31 +576,51 @@ export function CinemaPanorama360({
     }
   };
 
-  const handleWheel = (e: React.WheelEvent<HTMLDivElement>) => {
-    if (!enableWheelZoom || mode !== 'interactive') return;
-    e.preventDefault();
-    const next = clampFov(targetFovRef.current + e.deltaY * 0.04);
-    targetFovRef.current = next;
-    onFovChangeRef.current?.(Math.round(next));
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (mode !== 'interactive') return;
+    const stepYaw = 14;
+    const stepPitch = 8;
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      camRef.current.yaw = normalizeYaw(camRef.current.yaw - stepYaw);
+    } else if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      camRef.current.yaw = normalizeYaw(camRef.current.yaw + stepYaw);
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      camRef.current.pitch = clampPitch(camRef.current.pitch + stepPitch);
+    } else if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      camRef.current.pitch = clampPitch(camRef.current.pitch - stepPitch);
+    }
   };
+
+  const fallbackSrc =
+    typeof window !== 'undefined' && window.innerWidth < 768 ? room.panoMobile : room.pano;
 
   return (
     <div
       ref={wrapRef}
+      tabIndex={mode === 'interactive' ? 0 : undefined}
       className={`mx-pano360-wrap mx-pano360-${mode} ${dragging ? 'is-dragging' : ''} ${className}`.trim()}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      onWheel={handleWheel}
+      onKeyDown={handleKeyDown}
       role={mode === 'interactive' ? 'region' : undefined}
-      aria-label={mode === 'interactive' ? `Ambiente 360°: ${room.name}. Arraste para girar a câmera.` : undefined}
+      aria-label={
+        mode === 'interactive'
+          ? `Ambiente 360°: ${room.name}. Arraste ou use as setas do teclado para girar a câmera.`
+          : undefined
+      }
     >
       {webglReady ? (
         <canvas ref={canvasRef} className="mx-pano360-canvas" aria-hidden="true" />
       ) : (
         <img
-          src={room.pano}
+          ref={fallbackImgRef}
+          src={fallbackSrc}
           width={2048}
           height={1024}
           alt=""
@@ -569,6 +639,8 @@ export function CinemaPanorama360({
                   hotspotRefs.current[hs.id] = el;
                 }}
                 type="button"
+                tabIndex={-1}
+                aria-hidden="true"
                 className={`mx-hotspot-pin ${isSelected ? 'is-active' : ''}`}
                 onClick={(e) => {
                   e.stopPropagation();

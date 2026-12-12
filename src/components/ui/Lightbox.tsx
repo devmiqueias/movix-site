@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ChevronLeft, ChevronRight, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { acquireBodyScrollLock } from '../../utils/scrollLock';
 
 export interface LightboxMedia {
   src: string;
@@ -24,8 +25,7 @@ export function Lightbox({ isOpen, onClose, media, index, onIndexChange }: Light
 
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = acquireBodyScrollLock();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
       else if (e.key === 'ArrowRight' && media.length > 1) onIndexChange((index + 1) % media.length);
@@ -33,7 +33,7 @@ export function Lightbox({ isOpen, onClose, media, index, onIndexChange }: Light
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', onKey);
     };
   }, [isOpen, index, media.length, onClose, onIndexChange]);

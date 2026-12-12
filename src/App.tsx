@@ -186,6 +186,7 @@ function MovixSite({
 
       <CinemaFullscreenModal360
         isOpen={cinemaOpen}
+        hasChildModal={lightboxOpen}
         roomId={cinemaRoom}
         onSelectRoom={setCinemaRoom}
         onClose={() => setCinemaOpen(false)}

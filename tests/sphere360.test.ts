@@ -68,3 +68,39 @@ test('shader WebGL 360° é compatível com texturas NPOT no mobile (CLAMP_TO_ED
   assert.match(src, /TEXTURE_WRAP_S,\s*gl\.CLAMP_TO_EDGE/);
   assert.match(src, /fract\(lon\s*\/\s*TWO_PI/);
 });
+
+test('CinemaPanorama360 usa wheel não-passivo, guarda contra corrida de carregamento e acessibilidade de hotspots', () => {
+  const src = readFileSync('src/components/360/CinemaPanorama360.tsx', 'utf8');
+  assert.doesNotMatch(src, /onWheel=\{/, 'React onWheel é passivo e gera erro no Chrome ao chamar preventDefault');
+  assert.match(src, /addEventListener\('wheel',\s*onWheel,\s*\{\s*passive:\s*false\s*\}\)/);
+  assert.match(src, /loadToken|loadedSrc/, 'deve descartar imagem antiga se o usuário trocar de ambiente rápido');
+  assert.match(src, /btn\.tabIndex\s*=/, 'hotspots fora da tela não devem entrar na ordem do Tab');
+  assert.match(src, /ArrowLeft/);
+});
+
+test('modais empilhados (Cinema 360° + Lightbox) compartilham trava de scroll e coordenam Escape', async () => {
+  const showroom = readFileSync('src/components/360/CinemaShowroom360.tsx', 'utf8');
+  const lightbox = readFileSync('src/components/ui/Lightbox.tsx', 'utf8');
+  const css = readFileSync('src/styles/immersive3d.css', 'utf8');
+  assert.match(showroom, /acquireBodyScrollLock/);
+  assert.match(lightbox, /acquireBodyScrollLock/);
+  assert.match(showroom, /hasChildModal/);
+  assert.match(css, /\.mx-cinema-room-badge\s*>\s*div\s*>\s*span/);
+  assert.match(css, /max-height:\s*calc\(100%\s*-\s*86px\)/);
+
+  const { createBodyScrollLockManager } = await import('../src/utils/scrollLock.ts');
+  const fakeBody = { style: { overflow: '' } };
+  const mgr = createBodyScrollLockManager(fakeBody);
+  const rel1 = mgr.acquire();
+  assert.equal(fakeBody.style.overflow, 'hidden');
+  const rel2 = mgr.acquire();
+  assert.equal(fakeBody.style.overflow, 'hidden');
+  // Mesmo se o primeiro modal desmontar antes do segundo, o scroll só volta ao normal quando ambos fecham!
+  rel1();
+  assert.equal(fakeBody.style.overflow, 'hidden');
+  rel2();
+  assert.equal(fakeBody.style.overflow, '');
+  // Chamadas extras são idempotentes
+  rel2();
+  assert.equal(fakeBody.style.overflow, '');
+});
