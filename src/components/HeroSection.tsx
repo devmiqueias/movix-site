@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   Barcode,
   Check,
+  Compass,
   HardDriveDownload,
   Keyboard,
   MessageCircle,
@@ -9,18 +10,21 @@ import {
   WifiOff,
 } from 'lucide-react';
 import type { SiteContent } from '../types/site';
-import { buildWhatsappUrl, getWebpSrcSet } from '../utils/siteData';
+import { buildWhatsappUrl } from '../utils/siteData';
 import { useScrollCamera } from '../hooks/useScrollCamera';
 import { PdvTerminal3D } from './3d/PdvTerminal3D';
+import { CINEMA_ROOMS } from '../utils/sphere360';
+import { CinemaPanorama360 } from './360/CinemaPanorama360';
 
 interface HeroSectionProps {
   data: SiteContent;
   onOpenLightbox: (imageSrc: string) => void;
+  onOpenCinema360?: () => void;
 }
 
 const STRIP_ICONS = [WifiOff, Barcode, Keyboard, HardDriveDownload];
 
-export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
+export function HeroSection({ data, onOpenLightbox, onOpenCinema360 }: HeroSectionProps) {
   const [stageIdx, setStageIdx] = useState(0);
   const cameraRef = useScrollCamera<HTMLElement>();
 
@@ -59,16 +63,8 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
 
   return (
     <section ref={cameraRef} id="inicio" className="mx-scene-section mx-hero-3d">
-      <div className="mx-scene-bg" aria-hidden="true">
-        <img
-          src="img/cena-hero-balcao.webp"
-          srcSet={getWebpSrcSet('img/cena-hero-balcao.webp')}
-          sizes="100vw"
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          alt=""
-        />
+      <div className="mx-scene-bg mx-scene-bg-360" aria-hidden="true">
+        <CinemaPanorama360 room={CINEMA_ROOMS[0]} mode="ambient" />
       </div>
       <div className="mx-scene-vignette" aria-hidden="true" />
 
@@ -102,6 +98,16 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
                 <Play size={16} aria-hidden="true" />
                 <span>Entrar no caixa 3D</span>
               </a>
+              {onOpenCinema360 && (
+                <button
+                  type="button"
+                  className="mx-btn mx-btn-lg mx-btn-outline"
+                  onClick={onOpenCinema360}
+                >
+                  <Compass size={17} aria-hidden="true" />
+                  <span>Explorar loja em 360°</span>
+                </button>
+              )}
             </div>
 
             <ul className="mx-hero-facts">

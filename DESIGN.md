@@ -15,6 +15,7 @@
 
 ## Experiência 3D Imersiva (Scrollytelling de Balcão Real)
 
+- **Motor Cinema `360°` em WebGL Puro (`src/utils/sphere360.ts` + `src/components/360/CinemaPanorama360.tsx` + `CinemaShowroom360.tsx`):** shader raycast equiretangular (~4 KB, sem `Three.js`), 4 panoramas `360°` gerados no Nano Banana (`img/pano-*-360.webp` `2048×1024` + `-1280.webp` com costura cossenoidal `0°/360°`), deriva cinematográfica, arraste livre `360°` com inércia física, voo `fly-through` com crossfade duplo entre ambientes, hotspots 3D projetados e Modo Tela Cheia `360°` (sem setas no chão).
 - **Motor leve sem WebGL (`src/hooks/useScrollCamera.ts` + `src/utils/camera3d.ts`):** escreve `--cam-p`, `--cam-x` e `--cam-y` via `IntersectionObserver` + `requestAnimationFrame` apenas quando a seção está visível, respeitando `prefers-reduced-motion: reduce` e `pointer: coarse`.
 - **Hardware físico realista (`src/components/3d/PdvTerminal3D.tsx` + `src/styles/immersive3d.css`):** monitor PDV em perspectiva 3D com LED `100% OFFLINE · MOVIX 2.18`, reflexo especular reativo, pedestal de alumínio com sombra de contato, feixe luminoso do leitor de código de barras e impressora térmica lateral com cupom não fiscal animado.
 - **6 imagens fotorrealistas geradas com Nano Banana (`img/cena-*.webp` 16:9 + `img/pessoa-lanchonete.webp` 4:5):** cenários de balcão de mercadinho, conveniência, estoque/distribuidora, escritório do dono e lanchonete/açaiteria, sem texto aleatório e com variantes `-720.webp`.

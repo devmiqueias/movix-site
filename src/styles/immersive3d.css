@@ -483,24 +483,44 @@ main {
 }
 
 .mx-receipt-paper {
+  position: relative;
   width: 100%;
   background: #FFFDF7;
   color: #161614;
   border: 1px solid #DDD8C8;
+  border-top: 0;
   border-bottom: 0;
-  border-radius: 3px 3px 0 0;
-  padding: 14px 14px 16px;
+  padding: 18px 14px 16px;
   box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
-  animation: mx-receipt-print 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  animation: mx-receipt-print 560ms cubic-bezier(0.22, 1, 0.36, 1);
   transform-origin: bottom center;
 }
 
+.mx-receipt-paper::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -7px;
+  height: 8px;
+  background:
+    linear-gradient(135deg, transparent 50%, #FFFDF7 50%) 0 0 / 10px 8px repeat-x,
+    linear-gradient(225deg, transparent 50%, #FFFDF7 50%) 0 0 / 10px 8px repeat-x;
+}
+
 @keyframes mx-receipt-print {
-  from {
+  0% {
     opacity: 0;
-    transform: translateY(24px) scaleY(0.75);
+    transform: translateY(36px) scaleY(0.55);
   }
-  to {
+  45% {
+    opacity: 1;
+    transform: translateY(14px) scaleY(0.84);
+  }
+  72% {
+    transform: translateY(5px) scaleY(0.95);
+  }
+  100% {
     opacity: 1;
     transform: translateY(0) scaleY(1);
   }
@@ -577,7 +597,7 @@ main {
   background: #FFFFFF;
 }
 
-.mx-receipt-actions .mx-btn-outline:hover {
+.mx-receipt-actions .mx-btn-outline:hover:not(:disabled) {
   border-color: #111111;
   background: #F4F2EA;
   color: #111111;
@@ -628,7 +648,7 @@ main {
   --cam-x: 0;
   --cam-y: 0;
   position: relative;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-sm);
   overflow: hidden;
   padding: clamp(16px, 2.2vw, 24px);
   background: #0E0E0D;
@@ -738,6 +758,432 @@ main {
   transform: perspective(1100px) rotateY(0deg);
 }
 
+/* ---------------------------------------------------------------- Cinema 360° WebGL */
+.mx-scene-bg-360 {
+  inset: 0;
+  transform: none;
+  pointer-events: none;
+}
+
+.mx-cinema-section {
+  background: #0B0B0A;
+  color: #F6F6F2;
+  border-bottom: 2px solid #232320;
+}
+
+.mx-cinema-section .mx-eyebrow {
+  color: #D4D4CD;
+}
+
+.mx-cinema-section h2 {
+  color: #FFFFFF;
+}
+
+.mx-cinema-section .mx-sec-head p {
+  color: #C9C9C1;
+}
+
+.mx-cinema-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 660px);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid #353531;
+  background: #0D0D0C;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mx-cinema-viewport.is-fullscreen {
+  height: 100%;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.mx-cinema-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: #0A0A09;
+}
+
+.mx-pano360-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mx-pano360-interactive {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.mx-cinema-viewport.is-fullscreen .mx-pano360-interactive {
+  touch-action: none;
+}
+
+.mx-pano360-interactive.is-dragging {
+  cursor: grabbing;
+}
+
+.mx-pano360-canvas,
+.mx-pano360-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mx-pano360-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mx-hotspot-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 210, 0, 0.85);
+  background: rgba(14, 14, 13, 0.84);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 160ms var(--ease), background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.mx-hotspot-pin:hover,
+.mx-hotspot-pin.is-active {
+  background: #FFD200;
+  color: #111111;
+  border-color: #111111;
+}
+
+.mx-hotspot-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFD200;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.mx-hotspot-pin:hover .mx-hotspot-dot,
+.mx-hotspot-pin.is-active .mx-hotspot-dot {
+  background: #111111;
+}
+
+.mx-hotspot-pulse {
+  position: absolute;
+  left: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 210, 0, 0.7);
+  animation: mx-hs-pulse 2.2s ease-out infinite;
+}
+
+@keyframes mx-hs-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.mx-hotspot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mx-hotspot-label kbd {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 210, 0, 0.22);
+  color: #FFD200;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.mx-hotspot-pin:hover .mx-hotspot-label kbd,
+.mx-hotspot-pin.is-active .mx-hotspot-label kbd {
+  background: #111111;
+  color: #FFD200;
+}
+
+/* HUD Superior & Dock Inferior do Cinema 360° */
+.mx-cinema-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.mx-cinema-room-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 14, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: 440px;
+}
+
+.mx-cinema-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #FFD200;
+  box-shadow: 0 0 10px rgba(255, 210, 0, 0.85);
+  flex-shrink: 0;
+}
+
+.mx-cinema-room-badge strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.mx-cinema-room-badge span {
+  display: block;
+  font-size: 0.76rem;
+  color: #C9C9C1;
+  margin-top: 2px;
+}
+
+.mx-cinema-controls {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mx-cinema-compass {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 14, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #D6D6CE;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mx-cinema-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(14, 14, 13, 0.82);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.mx-cinema-icon-btn:hover {
+  border-color: #FFD200;
+  color: #FFD200;
+}
+
+.mx-cinema-drag-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 14, 13, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F0F0EA;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mx-cinema-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(14, 14, 13, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+
+.mx-cinema-room-pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #D4D4CC;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.mx-cinema-room-pill:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mx-cinema-room-pill[aria-pressed='true'] {
+  background: #FFD200;
+  color: #111111;
+}
+
+/* Cartão Cinema flutuante do hotspot clicado */
+.mx-cinema-card {
+  position: absolute;
+  right: 16px;
+  bottom: 74px;
+  z-index: 6;
+  width: min(360px, calc(100% - 32px));
+  background: rgba(17, 17, 16, 0.94);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 210, 0, 0.65);
+  border-top: 4px solid #FFD200;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: mx-screen-fade 200ms var(--ease);
+}
+
+.mx-cinema-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.mx-cinema-card-close {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #D4D4CC;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mx-cinema-card-close:hover {
+  border-color: #FFD200;
+  color: #FFD200;
+}
+
+.mx-cinema-card-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #33332F;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: #0B0B0A;
+  cursor: zoom-in;
+  aspect-ratio: 16 / 10;
+}
+
+.mx-cinema-card-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.mx-cinema-card-desc {
+  font-size: 0.84rem;
+  color: #D4D4CC;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .mx-cinema-room-badge span,
+  .mx-cinema-compass,
+  .mx-cinema-drag-hint {
+    display: none;
+  }
+  .mx-cinema-viewport {
+    height: 440px;
+  }
+  .mx-cinema-room-pill {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+  .mx-hotspot-pin {
+    font-size: 0.72rem;
+    padding: 4px 9px 4px 6px;
+  }
+  .mx-cinema-card {
+    left: 12px;
+    right: 12px;
+    bottom: 68px;
+    width: auto;
+  }
+}
+
 /* ---------------------------------------------------------------- Responsivo & Reduced Motion */
 @media (max-width: 1060px) {
   .mx-pdv3d-rig.has-receipt {
@@ -790,7 +1236,9 @@ main {
     display: none;
   }
   .mx-receipt-paper,
-  .mx-pdv3d-screen-btn img {
+  .mx-pdv3d-screen-btn img,
+  .mx-hotspot-pulse,
+  .mx-cinema-card {
     animation: none;
   }
 }

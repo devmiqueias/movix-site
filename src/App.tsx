@@ -9,6 +9,11 @@ import { InteractiveTour } from './components/InteractiveTour';
 import { AudienceCustomizer } from './components/AudienceCustomizer';
 import { SecurityAndVideos } from './components/SecurityAndVideos';
 import { PlansAndFaq } from './components/PlansAndFaq';
+import {
+  CinemaFullscreenModal360,
+  CinemaShowroomSection,
+} from './components/360/CinemaShowroom360';
+import type { CinemaRoomId } from './utils/sphere360';
 
 const QuoteRequest = lazy(() =>
   import('./components/QuoteRequest').then((m) => ({ default: m.QuoteRequest })),
@@ -75,6 +80,8 @@ function MovixSite({
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [cinemaRoom, setCinemaRoom] = useState<CinemaRoomId>('balcao');
+  const [cinemaOpen, setCinemaOpen] = useState(false);
 
   const openLightboxBySrc = useCallback(
     (src: string) => {
@@ -84,6 +91,13 @@ function MovixSite({
     },
     [lightboxMedia],
   );
+
+  const goToPos = useCallback(() => {
+    setCinemaOpen(false);
+    window.setTimeout(() => {
+      document.getElementById('caixa-demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -113,9 +127,21 @@ function MovixSite({
       <HeaderNav data={data} themeMode={themeMode} onToggleTheme={onToggleTheme} />
 
       <main>
-        <HeroSection data={data} onOpenLightbox={openLightboxBySrc} />
+        <HeroSection
+          data={data}
+          onOpenLightbox={openLightboxBySrc}
+          onOpenCinema360={() => setCinemaOpen(true)}
+        />
 
         {data.demo && <InteractivePosSandbox demo={data.demo} contact={data.contact} />}
+
+        <CinemaShowroomSection
+          roomId={cinemaRoom}
+          onSelectRoom={setCinemaRoom}
+          onOpenFullscreen={() => setCinemaOpen(true)}
+          onOpenLightbox={openLightboxBySrc}
+          onGoToPos={goToPos}
+        />
 
         <InteractiveTour tour={data.tour} onOpenLightbox={openLightboxBySrc} />
 
@@ -157,6 +183,15 @@ function MovixSite({
           }
         />
       </main>
+
+      <CinemaFullscreenModal360
+        isOpen={cinemaOpen}
+        roomId={cinemaRoom}
+        onSelectRoom={setCinemaRoom}
+        onClose={() => setCinemaOpen(false)}
+        onOpenLightbox={openLightboxBySrc}
+        onGoToPos={goToPos}
+      />
 
       <Lightbox
         isOpen={lightboxOpen}

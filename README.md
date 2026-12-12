@@ -12,7 +12,7 @@ Publicado via GitHub Pages em [https://devmiqueias.github.io/movix-site/](https:
 
 O site combina uma Home interativa ultraleve em **React 19 + TypeScript + Vite** (CSS semântico puro, sem frameworks pesados de UI) com um gerador estático compatível com o painel **`/admin`** e com o **GitHub Pages**:
 
-- **Experiência 3D Imersiva sem WebGL:** palco fotorrealista em camadas gerado com Nano Banana (`img/cena-*.webp` e `img/pessoa-lanchonete.webp`) + câmera de scroll em GPU (`src/hooks/useScrollCamera.ts`) + terminal PDV físico 3D (`src/components/3d/PdvTerminal3D.tsx`) com feixe do leitor de código de barras, reflexo de vidro e impressora térmica com cupom animado.
+- **Experiência Cinema `360°` + 3D Imersiva (sem `Three.js`):** motor esférico `360°` em WebGL puro (~4 KB) com 4 panoramas equiretangulares `360°` gerados no Nano Banana (`img/pano-*-360.webp`), voo `fly-through` entre ambientes, Modo Tela Cheia `360°`, hotspots espaciais clicáveis + terminal PDV físico 3D (`src/components/3d/PdvTerminal3D.tsx`) com feixe do leitor e impressora térmica com cupom serrilhado animado.
 - **Identidade visual ("Sinalização Editorial"):** tokens próprios claro/escuro (`src/styles/tokens.css`, `src/styles/site.css`, `src/styles/immersive3d.css` e `css/segmento.css`), fonte `Overpass` hospedada localmente em `fonts/`, amarelo-sinal `#FFD200`, tinta `#111111` e ícones `lucide-react`.
 - **Home enxuta em 7 seções:**
   1. Hero aberto com vitrine de 3 telas reais do Movix 2.18 (`Caixa`, `Cadastro rápido`, `Lucro DRE`) e faixa de provas.
