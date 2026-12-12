@@ -7,11 +7,11 @@ import {
   Clock,
   MessageCircle,
   Check,
-  Expand,
   ArrowRight,
 } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl, getWebpSrcSet } from '../utils/siteData';
+import { PdvTerminal3D } from './3d/PdvTerminal3D';
 
 interface AudienceCustomizerProps {
   data: SiteContent;
@@ -25,6 +25,7 @@ const AUDIENCE_PROFILES = [
     badge: 'Fila rápida, balança e 3.600+ produtos',
     keys: ['F2', 'F10', 'F6'],
     image: 'img/movix-cadastro-rapido.webp',
+    sceneImage: 'img/cena-hero-balcao.webp',
     highlights: [
       'Cadastro rápido no caixa: bipe um produto novo e o nome já vem pronto da base escondida',
       'Leitura direta de etiquetas de balança para frios, padaria e hortifruti',
@@ -37,6 +38,7 @@ const AUDIENCE_PROFILES = [
     badge: 'Atacado automático e entregas',
     keys: ['F3', 'F2', 'F10'],
     image: 'img/movix-pedidos-comandas-entrega.webp',
+    sceneImage: 'img/cena-estoque-gondola.webp',
     highlights: [
       'Preço de atacado dispara sozinho na quantidade de fardo ou caixa fechada',
       'Pedidos de entrega e comandas em aberto com baixa rápida no caixa',
@@ -49,6 +51,7 @@ const AUDIENCE_PROFILES = [
     badge: 'Fotos, margem real e estoque',
     keys: ['F6', 'F1', 'F4'],
     image: 'img/movix-controle-de-estoque.webp',
+    sceneImage: 'img/cena-estoque-gondola.webp',
     highlights: [
       'Foto dos rótulos no Estoque e no Caixa — subindo arquivo ou tirando pela câmera',
       'Custo, preço de venda e margem real lado a lado em cada produto',
@@ -61,6 +64,7 @@ const AUDIENCE_PROFILES = [
     badge: 'Troca de turno e caixa blindado',
     keys: ['F9', 'F2', 'F4'],
     image: 'img/movix-fechamento-de-caixa.webp',
+    sceneImage: 'img/cena-balcao-caixa.webp',
     highlights: [
       'Fechamento de turno por operador com sangria, suprimento e conferência de troco',
       'Operador não altera preço nem custo; liberações críticas pedem senha do dono',
@@ -73,6 +77,7 @@ const AUDIENCE_PROFILES = [
     badge: 'Combos, ficha técnica e cozinha',
     keys: ['F2', 'F3', 'F6'],
     image: 'img/movix-pedidos-comandas-entrega.webp',
+    sceneImage: 'img/cena-lanchonete.webp',
     highlights: [
       'Modo lanchonete com senha diária, mesas/comandas e via para a cozinha sem preços',
       'Combos e ficha técnica que descontam pão, carne, queijo e embalagem automaticamente',
@@ -104,11 +109,11 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
         <div className="mx-sec-head">
           <span className="mx-eyebrow">
             <span className="mx-eyebrow-tag">{data.audiences.eyebrow}</span>
-            <span>5 perfis de comércio</span>
+            <span>Entre na sua loja</span>
           </span>
           <h2 id="t-quem">{data.audiences.title}</h2>
           <p>
-            Escolha o seu tipo de loja e veja as telas e recursos do Movix 2.18 que fazem mais diferença no balcão.
+            Escolha o seu tipo de comércio e veja o Movix 2.18 ambientado no balcão que combina com a sua rotina.
           </p>
         </div>
 
@@ -120,7 +125,7 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
               <button
                 key={item.title}
                 type="button"
-                className="mx-aud-card"
+                className="mx-aud-card mx-tilt-card"
                 aria-pressed={isSelected}
                 onClick={() => setSelectedIdx(idx)}
               >
@@ -195,36 +200,30 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
               </div>
             </div>
 
-            <div className="mx-stage">
-              <div className="mx-stage-bar">
-                <span className="mx-stage-bar-left">
-                  <span>Movix 2.18 · {selectedItem.title}</span>
-                </span>
-                <button
-                  type="button"
-                  className="mx-stage-zoom-btn"
-                  onClick={() => onOpenLightbox(profile.image)}
-                >
-                  <Expand size={13} aria-hidden="true" />
-                  <span>Ampliar</span>
-                </button>
-              </div>
-              <button
-                type="button"
-                className="mx-stage-viewport"
-                aria-label={`Ampliar tela recomendada para ${selectedItem.title}`}
-                onClick={() => onOpenLightbox(profile.image)}
-              >
+            <div className="mx-aud-stage-wrap">
+              <div className="mx-aud-stage-bg" aria-hidden="true">
                 <img
-                  src={profile.image}
-                  srcSet={getWebpSrcSet(profile.image)}
-                  sizes="(max-width: 900px) 94vw, 560px"
-                  width={1440}
+                  key={profile.sceneImage}
+                  src={profile.sceneImage}
+                  srcSet={getWebpSrcSet(profile.sceneImage)}
+                  sizes="(max-width: 900px) 94vw, 580px"
+                  width={1600}
                   height={900}
                   loading="lazy"
-                  alt={`Tela do Movix 2.18 para ${selectedItem.title}`}
+                  alt=""
                 />
-              </button>
+              </div>
+              <div className="mx-aud-stage-scrim" aria-hidden="true" />
+
+              <PdvTerminal3D
+                mode="screen"
+                title={selectedItem.title}
+                kbd={profile.keys[0]}
+                image={profile.image}
+                imageAlt={`Tela do Movix 2.18 para ${selectedItem.title}`}
+                imageSizes="(max-width: 900px) 92vw, 540px"
+                onExpand={() => onOpenLightbox(profile.image)}
+              />
             </div>
           </div>
         )}

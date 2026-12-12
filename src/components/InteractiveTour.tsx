@@ -1,7 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
-import { Check, ChevronLeft, ChevronRight, Expand } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { getWebpSrcSet, parseRichBold } from '../utils/siteData';
+import { TOUR_SCENES, resolveTourScene } from '../utils/camera3d';
+import { useScrollCamera } from '../hooks/useScrollCamera';
+import { PdvTerminal3D } from './3d/PdvTerminal3D';
 
 interface InteractiveTourProps {
   tour: SiteContent['tour'];
@@ -11,6 +14,7 @@ interface InteractiveTourProps {
 export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const stepRefs = useRef<Array<HTMLElement | null>>([]);
+  const stageCameraRef = useScrollCamera<HTMLDivElement>();
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -34,6 +38,7 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
   }, [tour.steps.length]);
 
   const activeStep = tour.steps[activeIndex] || tour.steps[0];
+  const activeScene = resolveTourScene(activeStep?.id || 'caixa');
   const progress = Math.round(((activeIndex + 1) / Math.max(1, tour.steps.length)) * 100);
 
   const selectStep = (index: number, scrollIntoView = false) => {
@@ -51,7 +56,7 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
           <div className="mx-sec-head">
             <span className="mx-eyebrow">
               <span className="mx-eyebrow-tag">{tour.eyebrow}</span>
-              <span>Telas reais da versão 2.18</span>
+              <span>Câmera por dentro da loja</span>
             </span>
             <h2 id="t-tour">{tour.title}</h2>
             <p>{tour.intro}</p>
@@ -148,57 +153,59 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
 
           {activeStep && (
             <div className="mx-tour-sticky">
-              <div className="mx-stage">
-                <div className="mx-stage-bar">
-                  <span className="mx-stage-bar-left">
-                    <kbd className="mx-kbd">{activeStep.key}</kbd>
-                    <span>{activeStep.label}</span>
-                  </span>
-                  <button
-                    type="button"
-                    className="mx-stage-zoom-btn"
-                    onClick={() => onOpenLightbox(activeStep.image)}
-                  >
-                    <Expand size={13} aria-hidden="true" />
-                    <span>Ampliar</span>
-                  </button>
-                </div>
-
-                <button
-                  type="button"
-                  className="mx-stage-viewport"
-                  aria-label={`Ampliar tela: ${activeStep.label}`}
-                  onClick={() => onOpenLightbox(activeStep.image)}
-                >
-                  <img
-                    key={activeStep.image}
-                    src={activeStep.image}
-                    srcSet={getWebpSrcSet(activeStep.image)}
-                    sizes="(max-width: 960px) 94vw, 660px"
-                    width={1440}
-                    height={900}
-                    loading="lazy"
-                    alt={activeStep.alt}
-                  />
-                </button>
-
-                <div
-                  role="progressbar"
-                  aria-label="Progresso no percurso de telas"
-                  aria-valuenow={progress}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  style={{ height: 4, background: 'var(--border)' }}
-                >
+              <div ref={stageCameraRef} className="mx-tour-stage-3d">
+                {TOUR_SCENES.map((scene) => (
                   <div
-                    style={{
-                      width: `${progress}%`,
-                      height: '100%',
-                      background: 'var(--sign)',
-                      transition: 'width 180ms var(--ease)',
-                    }}
-                  />
-                </div>
+                    key={scene.id}
+                    className={`mx-tour-bg-layer ${scene.id === activeScene.id ? 'is-visible' : ''}`}
+                    aria-hidden="true"
+                  >
+                    <img
+                      src={scene.src}
+                      srcSet={getWebpSrcSet(scene.src)}
+                      sizes="(max-width: 960px) 94vw, 680px"
+                      width={1600}
+                      height={900}
+                      loading="lazy"
+                      alt=""
+                    />
+                  </div>
+                ))}
+                <div className="mx-tour-stage-scrim" aria-hidden="true" />
+
+                <span className="mx-tour-env-pill">
+                  <MapPin size={13} aria-hidden="true" />
+                  <span>{activeScene.label}</span>
+                </span>
+
+                <PdvTerminal3D
+                  mode="screen"
+                  kbd={activeStep.key}
+                  title={activeStep.label}
+                  image={activeStep.image}
+                  imageAlt={activeStep.alt}
+                  imageSizes="(max-width: 960px) 92vw, 620px"
+                  onExpand={() => onOpenLightbox(activeStep.image)}
+                  footerSlot={
+                    <div
+                      role="progressbar"
+                      aria-label="Progresso no percurso de telas"
+                      aria-valuenow={progress}
+                      aria-valuemin={0}
+                      aria-valuemax={100}
+                      style={{ height: 4, background: '#2A2A27' }}
+                    >
+                      <div
+                        style={{
+                          width: `${progress}%`,
+                          height: '100%',
+                          background: 'var(--sign)',
+                          transition: 'width 180ms var(--ease)',
+                        }}
+                      />
+                    </div>
+                  }
+                />
               </div>
             </div>
           )}

@@ -60,7 +60,7 @@ export function SecurityAndVideos({ security, lessons }: SecurityAndVideosProps)
         </div>
 
         {lessons && firstLesson && (
-          <div className="mx-video-band" aria-labelledby="t-aulas-home">
+          <div className="mx-video-band mx-cinema-3d" aria-labelledby="t-aulas-home">
             <div className="mx-video-copy">
               <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
                 <span className="mx-eyebrow-tag">
