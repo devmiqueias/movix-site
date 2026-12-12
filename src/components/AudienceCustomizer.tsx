@@ -1,17 +1,8 @@
 import { useState } from 'react';
-import { Card } from '@astryxdesign/core/Card';
-import { SelectableCard } from '@astryxdesign/core/SelectableCard';
-import { VStack } from '@astryxdesign/core/VStack';
-import { HStack } from '@astryxdesign/core/HStack';
-import { Grid } from '@astryxdesign/core/Grid';
-import { Heading } from '@astryxdesign/core/Heading';
-import { Text } from '@astryxdesign/core/Text';
-import { Badge } from '@astryxdesign/core/Badge';
-import { Button } from '@astryxdesign/core/Button';
-import { Kbd } from '@astryxdesign/core/Kbd';
 import {
   Store,
   Beer,
+  UtensilsCrossed,
   Wine,
   Clock,
   MessageCircle,
@@ -30,46 +21,57 @@ interface AudienceCustomizerProps {
 const AUDIENCE_PROFILES = [
   {
     icon: Store,
-    badge: 'Foco: fila rápida e balança',
+    badge: 'Fila rápida, balança e 3.600+ produtos',
     keys: ['F2', 'F10', 'F6'],
-    image: 'img/movix-pdv-frente-de-caixa.webp',
+    image: 'img/movix-cadastro-rapido.webp',
     highlights: [
-      'Leitura direta de etiquetas da balança (frios, pão, hortifruti)',
-      'Crediário da vizinhança com limite por cliente, no lugar da caderneta',
-      'Reposição inteligente antes de faltar produto na gôndola',
+      'Cadastro rápido no caixa: bipe um produto novo e o nome já vem pronto da base escondida',
+      'Leitura direta de etiquetas de balança para frios, padaria e hortifruti',
+      'Crediário da vizinhança com limite por cliente, no lugar da caderneta de papel',
     ],
   },
   {
     icon: Beer,
-    badge: 'Foco: entregas e volume',
+    badge: 'Atacado automático e entregas',
     keys: ['F3', 'F2', 'F10'],
     image: 'img/movix-pedidos-comandas-entrega.webp',
     highlights: [
-      'Pedidos de entrega e comandas em aberto com cobrança em 1 clique',
-      'Gelo, carvão e combos rápidos no balcão em dia de movimento',
-      'Crediário com extrato organizado para bares e restaurantes',
+      'Preço de atacado dispara sozinho na quantidade de fardo ou caixa fechada',
+      'Pedidos de entrega e comandas em aberto com baixa rápida no caixa',
+      'Crediário com extrato organizado para bares, lanchonetes e clientes fixos',
+    ],
+  },
+  {
+    icon: UtensilsCrossed,
+    badge: 'Combos, ficha técnica e cozinha',
+    keys: ['F2', 'F3', 'F6'],
+    image: 'img/movix-pedidos-comandas-entrega.webp',
+    highlights: [
+      'Modo lanchonete com número de pedido, mesas/comandas e via para a cozinha',
+      'Combos e ficha técnica que descontam pão, carne, queijo e embalagem automaticamente',
+      'Funciona com balança de açaí por quilo, adicional no balcão e entrega rápida',
     ],
   },
   {
     icon: Wine,
-    badge: 'Foco: margem e estoque',
+    badge: 'Fotos, margem real e estoque',
     keys: ['F6', 'F1', 'F4'],
     image: 'img/movix-controle-de-estoque.webp',
     highlights: [
-      'Localização separada por freezer, gôndola e depósito',
-      'Custo, preço de venda e margem real lado a lado em cada rótulo',
-      'Ranking dos produtos mais lucrativos no painel DRE',
+      'Foto dos rótulos no Estoque e no Caixa — subindo arquivo ou tirando pela câmera',
+      'Custo, preço de venda e margem real lado a lado em cada produto',
+      'Ranking do que mais dá lucro líquido no painel DRE, sem planilha paralela',
     ],
   },
   {
     icon: Clock,
-    badge: 'Foco: turnos e agilidade',
+    badge: 'Troca de turno e caixa blindado',
     keys: ['F9', 'F2', 'F4'],
     image: 'img/movix-fechamento-de-caixa.webp',
     highlights: [
-      'Fechamento de turno por operador com sangria, suprimento e troco',
-      'Atendimento ultrarrápido com PIX, débito e crédito',
-      'Tela bloqueia sozinha quando o atendente sai do balcão',
+      'Fechamento de turno por operador com sangria, suprimento e conferência de troco',
+      'Operador não altera preço nem custo; liberações críticas pedem senha do dono',
+      'Tela bloqueia sozinha quando o atendente sai do balcão em movimento 24h',
     ],
   },
 ];
@@ -85,153 +87,135 @@ export function AudienceCustomizer({ data, onOpenLightbox }: AudienceCustomizerP
   );
 
   return (
-    <section id="para-quem" className="movix-section movix-section-surface" aria-labelledby="t-quem">
-      <div className="movix-wrap">
-        <VStack gap={5}>
-          <VStack gap={2} maxWidth={700}>
-            <Heading level={2} id="t-quem" textWrap="balance">
-              {data.audiences.title}
-            </Heading>
-            <Text type="body" color="secondary">
-              Gente que vende no balcão todo dia. Escolha o seu tipo de loja e veja as telas que você mais vai usar.
-            </Text>
-          </VStack>
+    <section id="para-quem" className="mx-section mx-section-surface" aria-labelledby="t-quem">
+      <div className="mx-wrap">
+        <div className="mx-sec-head">
+          <span className="mx-eyebrow">
+            <span className="mx-eyebrow-tag">{data.audiences.eyebrow}</span>
+            <span>5 perfis de comércio</span>
+          </span>
+          <h2 id="t-quem">{data.audiences.title}</h2>
+          <p>
+            Escolha o seu tipo de loja e veja as telas e recursos do Movix 2.18 que fazem mais diferença no balcão.
+          </p>
+        </div>
 
-          <Grid columns={{ minWidth: 220, max: 4 }} gap={3}>
-            {data.audiences.items.map((item, idx) => {
-              const IconComp = AUDIENCE_PROFILES[idx % AUDIENCE_PROFILES.length].icon;
-              const isSelected = idx === selectedIdx;
-              return (
-                <SelectableCard
-                  key={item.title}
-                  label={item.title}
-                  isSelected={isSelected}
-                  onChange={() => setSelectedIdx(idx)}
-                  padding={3}
-                  elevation={isSelected ? 'med' : 'none'}
-                >
-                  <VStack gap={3}>
-                    {item.image && (
-                      <figure className="movix-photo movix-audience-photo">
-                        <img
-                          src={item.image}
-                          srcSet={getWebpSrcSet(item.image)}
-                          sizes="(max-width: 640px) 92vw, 290px"
-                          width={896}
-                          height={672}
-                          loading="lazy"
-                          alt=""
-                        />
-                      </figure>
-                    )}
-                    <HStack align="center" gap={2}>
-                        <span
-                          className="movix-audience-icon"
-                          data-selected={isSelected ? 'true' : 'false'}
-                          aria-hidden="true"
-                        >
-                          <IconComp size={16} />
-                        </span>
-                      <Heading level={3} style={{ fontSize: '1.08rem' }}>
-                        {item.title}
-                      </Heading>
-                    </HStack>
-                    <Text type="supporting" color="secondary">
-                      {item.text}
-                    </Text>
-                  </VStack>
-                </SelectableCard>
-              );
-            })}
-          </Grid>
-
-          {/* Tailored Detail Panel */}
-          {selectedItem && (
-            <Card padding={4} elevation="med">
-              <Grid columns={{ minWidth: 300, max: 2 }} gap={5} align="center">
-                <VStack gap={3}>
-                  <HStack gap={2} align="center" wrap="wrap">
-                    <Badge variant="warning" label={profile.badge} />
-                    <HStack gap={1}>
-                      {profile.keys.map((k) => (
-                        <Kbd key={k} keys={k} />
-                      ))}
-                    </HStack>
-                  </HStack>
-
-                  <Heading level={3} style={{ fontSize: '1.5rem' }}>
-                    Movix no dia a dia de {selectedItem.title}
-                  </Heading>
-
-                  <ul className="movix-ticks">
-                    {profile.highlights.map((h) => (
-                      <li key={h}>
-                        <span className="movix-tick-icon" aria-hidden="true">
-                          <Check size={13} strokeWidth={3} />
-                        </span>
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <HStack gap={3} wrap="wrap" style={{ paddingTop: 4 }}>
-                    <Button
-                      label={`Ver demo para ${selectedItem.title}`}
-                      variant="primary"
-                      size="lg"
-                      icon={<MessageCircle size={17} />}
-                      href={customWaUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    />
-                    {selectedItem.page && (
-                      <Button
-                        label={`Movix para ${selectedItem.title}`}
-                        variant="secondary"
-                        size="lg"
-                        icon={<ArrowRight size={17} />}
-                        href={`${selectedItem.page}/`}
-                      />
-                    )}
-                  </HStack>
-                </VStack>
-
-                <div
-                  className="movix-stage-card"
-                  style={{ boxShadow: 'none' }}
-                >
-                  <div
-                    className="movix-shot-viewport"
-                    role="button"
-                    tabIndex={0}
-                    aria-label={`Ampliar tela recomendada para ${selectedItem.title}`}
-                    onClick={() => onOpenLightbox(profile.image)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        e.preventDefault();
-                        onOpenLightbox(profile.image);
-                      }
-                    }}
-                  >
+        <div className="mx-aud-tabs" role="group" aria-label="Tipos de comércio atendidos pelo Movix">
+          {data.audiences.items.map((item, idx) => {
+            const IconComp = AUDIENCE_PROFILES[idx % AUDIENCE_PROFILES.length].icon;
+            const isSelected = idx === selectedIdx;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                className="mx-aud-card"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedIdx(idx)}
+              >
+                {item.image && (
+                  <figure className="mx-aud-photo">
                     <img
-                      src={profile.image}
-                      srcSet={getWebpSrcSet(profile.image)}
-                      sizes="(max-width: 960px) 92vw, 560px"
-                      width={1440}
-                      height={900}
+                      src={item.image}
+                      srcSet={getWebpSrcSet(item.image)}
+                      sizes="(max-width: 600px) 210px, 240px"
+                      width={896}
+                      height={672}
                       loading="lazy"
-                      alt={`Tela do Movix para ${selectedItem.title}`}
+                      alt=""
                     />
-                    <span className="movix-shot-zoom-pill">
-                      <Expand size={12} />
-                      Ampliar tela
+                  </figure>
+                )}
+                <span className="mx-aud-card-title">
+                  <span className="mx-aud-icon" aria-hidden="true">
+                    <IconComp size={15} />
+                  </span>
+                  <span>{item.title}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedItem && (
+          <div className="mx-aud-detail">
+            <div className="mx-aud-detail-copy">
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <span className="mx-badge mx-badge-sign">{profile.badge}</span>
+                <span style={{ display: 'inline-flex', gap: 4 }}>
+                  {profile.keys.map((k) => (
+                    <kbd key={k} className="mx-kbd">
+                      {k}
+                    </kbd>
+                  ))}
+                </span>
+              </div>
+
+              <h3>Movix no dia a dia de {selectedItem.title}</h3>
+              <p style={{ color: 'var(--ink-2)', fontSize: '0.96rem' }}>{selectedItem.text}</p>
+
+              <ul className="mx-ticks">
+                {profile.highlights.map((h) => (
+                  <li key={h}>
+                    <span className="mx-tick-dot" aria-hidden="true">
+                      <Check size={12} strokeWidth={3} />
                     </span>
-                  </div>
-                </div>
-              </Grid>
-            </Card>
-          )}
-        </VStack>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mx-aud-actions">
+                <a
+                  href={customWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mx-btn mx-btn-sign"
+                >
+                  <MessageCircle size={17} aria-hidden="true" />
+                  <span>Ver demo para {selectedItem.title}</span>
+                </a>
+                {selectedItem.page && (
+                  <a href={`${selectedItem.page}/`} className="mx-btn mx-btn-outline">
+                    <span>Página de {selectedItem.title}</span>
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div className="mx-stage">
+              <div className="mx-stage-bar">
+                <span className="mx-stage-bar-left">
+                  <span>Movix 2.18 · {selectedItem.title}</span>
+                </span>
+                <button
+                  type="button"
+                  className="mx-stage-zoom-btn"
+                  onClick={() => onOpenLightbox(profile.image)}
+                >
+                  <Expand size={13} aria-hidden="true" />
+                  <span>Ampliar</span>
+                </button>
+              </div>
+              <button
+                type="button"
+                className="mx-stage-viewport"
+                aria-label={`Ampliar tela recomendada para ${selectedItem.title}`}
+                onClick={() => onOpenLightbox(profile.image)}
+              >
+                <img
+                  src={profile.image}
+                  srcSet={getWebpSrcSet(profile.image)}
+                  sizes="(max-width: 900px) 94vw, 560px"
+                  width={1440}
+                  height={900}
+                  loading="lazy"
+                  alt={`Tela do Movix 2.18 para ${selectedItem.title}`}
+                />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
