@@ -1,10 +1,8 @@
 import { useState, useEffect, useRef } from 'react';
-import { Check, ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
+import { Check, ChevronLeft, ChevronRight, Expand } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { getWebpSrcSet, parseRichBold } from '../utils/siteData';
-import { TOUR_SCENES, resolveTourScene } from '../utils/camera3d';
 import { useScrollCamera } from '../hooks/useScrollCamera';
-import { PdvTerminal3D } from './3d/PdvTerminal3D';
 
 interface InteractiveTourProps {
   tour: SiteContent['tour'];
@@ -14,7 +12,7 @@ interface InteractiveTourProps {
 export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const stepRefs = useRef<Array<HTMLElement | null>>([]);
-  const stageCameraRef = useScrollCamera<HTMLDivElement>();
+  const stageRef = useScrollCamera<HTMLDivElement>();
 
   useEffect(() => {
     if (typeof IntersectionObserver === 'undefined') return;
@@ -38,7 +36,6 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
   }, [tour.steps.length]);
 
   const activeStep = tour.steps[activeIndex] || tour.steps[0];
-  const activeScene = resolveTourScene(activeStep?.id || 'caixa');
   const progress = Math.round(((activeIndex + 1) / Math.max(1, tour.steps.length)) * 100);
 
   const selectStep = (index: number, scrollIntoView = false) => {
@@ -54,9 +51,9 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
       <div className="mx-wrap">
         <div className="mx-sec-row">
           <div className="mx-sec-head">
-            <span className="mx-eyebrow">
-              <span className="mx-eyebrow-tag">{tour.eyebrow}</span>
-              <span>Câmera por dentro da loja</span>
+            <span className="mx-kicker">
+              <span className="mx-kicker-dot" aria-hidden="true" />
+              <span>{tour.eyebrow} · Movix 2.18</span>
             </span>
             <h2 id="t-tour">{tour.title}</h2>
             <p>{tour.intro}</p>
@@ -69,10 +66,10 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
               onClick={() => selectStep(activeIndex - 1, true)}
               aria-label="Tela anterior"
             >
-              <ChevronLeft size={16} aria-hidden="true" />
+              <ChevronLeft size={15} aria-hidden="true" />
               <span>Anterior</span>
             </button>
-            <span className="mx-badge mx-num" aria-live="polite">
+            <span className="mx-pill-tag mx-num" aria-live="polite" style={{ padding: '6px 12px' }}>
               {activeIndex + 1} / {tour.steps.length}
             </span>
             <button
@@ -82,7 +79,7 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
               aria-label="Próxima tela"
             >
               <span>Próxima</span>
-              <ChevronRight size={16} aria-hidden="true" />
+              <ChevronRight size={15} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -99,7 +96,7 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
                   ref={(el) => {
                     stepRefs.current[idx] = el;
                   }}
-                  style={{ scrollMarginTop: 88 }}
+                  style={{ scrollMarginTop: 94 }}
                 >
                   <button
                     type="button"
@@ -111,11 +108,11 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
                     <div className="mx-tour-item-head">
                       <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
                         <kbd className="mx-kbd">{step.key}</kbd>
-                        <span className={isActive ? 'mx-badge mx-badge-sign' : 'mx-badge'}>
+                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-3)' }}>
                           {step.exit}
                         </span>
                       </span>
-                      <span className="mx-num" style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--ink-3)' }}>
+                      <span className="mx-num" style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--ink-3)' }}>
                         0{idx + 1}
                       </span>
                     </div>
@@ -129,7 +126,7 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
                           {step.ticks.map((tick, tIdx) => (
                             <li key={tIdx}>
                               <span className="mx-tick-dot" aria-hidden="true">
-                                <Check size={12} strokeWidth={3} />
+                                <Check size={11} strokeWidth={3} />
                               </span>
                               <span>
                                 {parseRichBold(tick).map((part, pIdx) =>
@@ -153,59 +150,50 @@ export function InteractiveTour({ tour, onOpenLightbox }: InteractiveTourProps) 
 
           {activeStep && (
             <div className="mx-tour-sticky">
-              <div ref={stageCameraRef} className="mx-tour-stage-3d">
-                {TOUR_SCENES.map((scene) => (
-                  <div
-                    key={scene.id}
-                    className={`mx-tour-bg-layer ${scene.id === activeScene.id ? 'is-visible' : ''}`}
-                    aria-hidden="true"
+              <div ref={stageRef} className="mx-tour-stage">
+                <div className="mx-tour-stage-bar">
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
+                    <kbd className="mx-kbd">{activeStep.key}</kbd>
+                    <span>{activeStep.label}</span>
+                  </span>
+                  <button
+                    type="button"
+                    className="mx-btn mx-btn-sm mx-btn-outline"
+                    onClick={() => onOpenLightbox(activeStep.image)}
                   >
-                    <img
-                      src={scene.src}
-                      srcSet={getWebpSrcSet(scene.src)}
-                      sizes="(max-width: 960px) 94vw, 680px"
-                      width={1600}
-                      height={900}
-                      loading="lazy"
-                      alt=""
-                    />
-                  </div>
-                ))}
-                <div className="mx-tour-stage-scrim" aria-hidden="true" />
+                    <Expand size={13} aria-hidden="true" />
+                    <span>Ampliar</span>
+                  </button>
+                </div>
 
-                <span className="mx-tour-env-pill">
-                  <MapPin size={13} aria-hidden="true" />
-                  <span>{activeScene.label}</span>
-                </span>
+                <button
+                  type="button"
+                  className="mx-tour-screen"
+                  aria-label={`Ampliar tela real: ${activeStep.label}`}
+                  onClick={() => onOpenLightbox(activeStep.image)}
+                >
+                  <img
+                    key={activeStep.image}
+                    src={activeStep.image}
+                    srcSet={getWebpSrcSet(activeStep.image)}
+                    sizes="(max-width: 960px) 94vw, 680px"
+                    width={1440}
+                    height={900}
+                    loading="lazy"
+                    alt={activeStep.alt}
+                  />
+                </button>
 
-                <PdvTerminal3D
-                  mode="screen"
-                  kbd={activeStep.key}
-                  title={activeStep.label}
-                  image={activeStep.image}
-                  imageAlt={activeStep.alt}
-                  imageSizes="(max-width: 960px) 92vw, 620px"
-                  onExpand={() => onOpenLightbox(activeStep.image)}
-                  footerSlot={
-                    <div
-                      role="progressbar"
-                      aria-label="Progresso no percurso de telas"
-                      aria-valuenow={progress}
-                      aria-valuemin={0}
-                      aria-valuemax={100}
-                      style={{ height: 4, background: '#2A2A27' }}
-                    >
-                      <div
-                        style={{
-                          width: `${progress}%`,
-                          height: '100%',
-                          background: 'var(--sign)',
-                          transition: 'width 180ms var(--ease)',
-                        }}
-                      />
-                    </div>
-                  }
-                />
+                <div
+                  className="mx-tour-progress"
+                  role="progressbar"
+                  aria-label="Progresso no percurso de telas"
+                  aria-valuenow={progress}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                >
+                  <div style={{ width: `${progress}%` }} />
+                </div>
               </div>
             </div>
           )}

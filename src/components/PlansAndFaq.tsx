@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import {
+  ArrowRight,
   Check,
   ChevronDown,
   ClipboardList,
@@ -62,12 +63,12 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
   return (
     <>
       {/* PLANOS */}
-      <section id="planos" className="mx-section mx-section-surface" aria-labelledby="t-planos">
+      <section id="planos" className="mx-section mx-section-stone" aria-labelledby="t-planos">
         <div className="mx-wrap">
-          <div className="mx-sec-head">
-            <span className="mx-eyebrow">
-              <span className="mx-eyebrow-tag">{data.plans.eyebrow}</span>
-              <span>Instalação e ativação incluídas</span>
+          <div className="mx-sec-head mx-sec-head-center">
+            <span className="mx-kicker">
+              <span className="mx-kicker-dot" aria-hidden="true" />
+              <span>{data.plans.eyebrow} · Instalação incluída</span>
             </span>
             <h2 id="t-planos">{data.plans.title}</h2>
             <p>{data.plans.intro}</p>
@@ -86,7 +87,7 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
                     <div className="mx-plan-head">
                       <h3>{plan.name}</h3>
                       {plan.tag && (
-                        <span className="mx-badge mx-badge-sign">
+                        <span className="mx-plan-tag">
                           <Sparkles size={12} aria-hidden="true" />
                           <span>{plan.tag}</span>
                         </span>
@@ -107,7 +108,7 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
                       {bullets.map((feat) => (
                         <li key={feat}>
                           <span className="mx-tick-dot" aria-hidden="true">
-                            <Check size={12} strokeWidth={3} />
+                            <Check size={11} strokeWidth={3} />
                           </span>
                           <span>{feat}</span>
                         </li>
@@ -125,8 +126,8 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
                           : 'mx-btn mx-btn-outline mx-btn-lg mx-btn-full'
                       }
                     >
-                      <ClipboardList size={17} aria-hidden="true" />
                       <span>{plan.cta}</span>
+                      <ArrowRight size={15} aria-hidden="true" />
                     </a>
                   ) : (
                     <a
@@ -139,7 +140,7 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
                           : 'mx-btn mx-btn-outline mx-btn-lg mx-btn-full'
                       }
                     >
-                      <MessageCircle size={17} aria-hidden="true" />
+                      <MessageCircle size={16} aria-hidden="true" />
                       <span>{plan.cta}</span>
                     </a>
                   )}
@@ -152,13 +153,13 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
 
       {quoteSlot}
 
-      {/* PERGUNTAS FREQUENTES (2 COLUNAS) */}
-      <section id="perguntas" className="mx-section mx-section-surface" aria-labelledby="t-faq">
+      {/* PERGUNTAS FREQUENTES */}
+      <section id="perguntas" className="mx-section mx-section-stone" aria-labelledby="t-faq">
         <div className="mx-wrap">
           <div className="mx-sec-head">
-            <span className="mx-eyebrow">
-              <span className="mx-eyebrow-tag">{data.faq.eyebrow}</span>
-              <span>Respostas diretas</span>
+            <span className="mx-kicker">
+              <span className="mx-kicker-dot" aria-hidden="true" />
+              <span>{data.faq.eyebrow}</span>
             </span>
             <h2 id="t-faq">{data.faq.title}</h2>
           </div>
@@ -180,25 +181,25 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
       {/* CTA FINAL */}
       <section className="mx-section">
         <div className="mx-wrap">
-          <div className="mx-final-plate">
-            <div className="mx-final-copy">
+          <div className="mx-closing">
+            <div className="mx-closing-copy">
               <h2>{data.final.title}</h2>
               <p>{data.final.text}</p>
             </div>
 
-            <div className="mx-final-actions">
+            <div className="mx-closing-actions">
               <a
                 href={waMainUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="mx-btn mx-btn-sign mx-btn-lg"
               >
-                <MessageCircle size={19} aria-hidden="true" />
+                <MessageCircle size={18} aria-hidden="true" />
                 <span>{data.final.cta}</span>
               </a>
               {data.quote && (
                 <a href="#orcamento" className="mx-btn mx-btn-outline-light">
-                  <ClipboardList size={16} aria-hidden="true" />
+                  <ClipboardList size={15} aria-hidden="true" />
                   <span>Pedir orçamento</span>
                 </a>
               )}
@@ -207,16 +208,16 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
                 onClick={handleCopyPhone}
                 className="mx-btn mx-btn-outline-light mx-btn-sm"
               >
-                <Phone size={15} aria-hidden="true" />
+                <Phone size={14} aria-hidden="true" />
                 <span className="mx-num">{data.contact.phoneDisplay}</span>
-                <Copy size={14} aria-hidden="true" />
+                <Copy size={13} aria-hidden="true" />
               </button>
             </div>
           </div>
         </div>
       </section>
 
-      {/* RODAPÉ 3 COLUNAS */}
+      {/* RODAPÉ */}
       <footer className="mx-footer">
         <div className="mx-wrap">
           <div className="mx-footer-grid">
@@ -235,7 +236,7 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
                 href={waMainUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ fontSize: '0.88rem', fontWeight: 800, textDecoration: 'none' }}
+                style={{ fontSize: '0.88rem', fontWeight: 700, textDecoration: 'none' }}
                 className="mx-num"
               >
                 WhatsApp: {data.contact.phoneDisplay}
@@ -247,7 +248,7 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
               <ul className="mx-footer-links">
                 {data.demo && (
                   <li>
-                    <a href="#caixa-demo">Testar o caixa</a>
+                    <a href="#caixa-demo">Testar o sistema</a>
                   </li>
                 )}
                 <li>

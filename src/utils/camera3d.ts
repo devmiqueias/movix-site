@@ -1,15 +1,3 @@
-export interface TourScene {
-  id: 'balcao' | 'estoque' | 'escritorio';
-  src: string;
-  label: string;
-}
-
-export const TOUR_SCENES: readonly TourScene[] = [
-  { id: 'balcao', src: 'img/cena-hero-balcao.webp', label: 'No balcão do caixa' },
-  { id: 'estoque', src: 'img/cena-estoque-gondola.webp', label: 'No estoque e nos pedidos' },
-  { id: 'escritorio', src: 'img/cena-escritorio-dono.webp', label: 'Na mesa do dono' },
-] as const;
-
 export function clampUnit(value: number, fallback = 0.5): number {
   if (!Number.isFinite(value)) return fallback;
   if (value <= 0) return 0;
@@ -57,24 +45,4 @@ export function computePointerTilt(
     x: Math.max(-1, Math.min(1, nx)),
     y: Math.max(-1, Math.min(1, ny)),
   };
-}
-
-/**
- * Mapeia os 8 IDs de etapas do percurso para seu ambiente fotorrealista correspondente.
- */
-export function resolveTourScene(stepId: string): TourScene {
-  switch (stepId) {
-    case 'estoque':
-    case 'pedidos':
-      return TOUR_SCENES[1];
-    case 'fiado':
-    case 'extrato':
-    case 'painel':
-    case 'fechamento':
-      return TOUR_SCENES[2];
-    case 'caixa':
-    case 'pagamento':
-    default:
-      return TOUR_SCENES[0];
-  }
 }

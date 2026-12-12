@@ -33,89 +33,89 @@ export function SecurityAndVideos({ security, lessons }: SecurityAndVideosProps)
   return (
     <section id="seguranca" className="mx-section" aria-labelledby="t-seg">
       <div className="mx-wrap">
-        <div className="mx-sec-head">
-          <span className="mx-eyebrow">
-            <span className="mx-eyebrow-tag">{security.eyebrow}</span>
-            <span>Banco protegido e sem surpresa</span>
-          </span>
-          <h2 id="t-seg">{security.title}</h2>
-          <p>{security.intro}</p>
-        </div>
+        <div className="mx-obsidian-shell">
+          <div className="mx-sec-head">
+            <span className="mx-kicker">
+              <span className="mx-kicker-dot" aria-hidden="true" />
+              <span>{security.eyebrow} · Controle absoluto</span>
+            </span>
+            <h2 id="t-seg">{security.title}</h2>
+            <p>{security.intro}</p>
+          </div>
 
-        <div className="mx-sec-grid">
-          {security.items.map((item, idx) => {
-            const Icon = SECURITY_ICONS[idx % SECURITY_ICONS.length];
-            return (
-              <article key={item.title} className="mx-sec-card">
-                <div className="mx-sec-card-head">
+          <div className="mx-sec-grid">
+            {security.items.map((item, idx) => {
+              const Icon = SECURITY_ICONS[idx % SECURITY_ICONS.length];
+              return (
+                <article key={item.title} className="mx-sec-card">
                   <span className="mx-sec-card-icon" aria-hidden="true">
-                    <Icon size={17} />
+                    <Icon size={18} />
                   </span>
                   <h3>{item.title}</h3>
-                </div>
-                <p>{item.text}</p>
-              </article>
-            );
-          })}
-        </div>
-
-        {lessons && firstLesson && (
-          <div className="mx-video-band mx-cinema-3d" aria-labelledby="t-aulas-home">
-            <div className="mx-video-copy">
-              <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-                <span className="mx-eyebrow-tag">
-                  <PlayCircle size={13} aria-hidden="true" />
-                  <span>{lessons.items.length} videoaulas curtas · HD</span>
-                </span>
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.82rem', color: 'var(--board-muted)', fontWeight: 700 }}>
-                  <Clock size={13} aria-hidden="true" />
-                  <span>~{totalMinutes} min no total</span>
-                </span>
-              </div>
-
-              <h3 id="t-aulas-home">Aprenda o Movix em poucos minutos, sem manual gigante</h3>
-              <p>{lessons.lead}</p>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, paddingTop: 4 }}>
-                <a href={`${lessons.slug}/`} className="mx-btn mx-btn-sign">
-                  <span>Ver todas as {lessons.items.length} aulas</span>
-                  <ArrowRight size={16} aria-hidden="true" />
-                </a>
-                <a href="#orcamento" className="mx-btn mx-btn-outline-light">
-                  <span>Pedir demonstração guiada</span>
-                </a>
-              </div>
-            </div>
-
-            <div className="mx-video-player">
-              <video
-                controls
-                preload="none"
-                playsInline
-                poster={firstLesson.poster}
-                src={firstLesson.video}
-                aria-label={`Aula ${firstLesson.number}: ${firstLesson.title} (${formatDuration(firstLesson.seconds)})`}
-              />
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'space-between',
-                  gap: 10,
-                  padding: '9px 12px',
-                  fontSize: '0.82rem',
-                  color: 'var(--board-muted)',
-                  borderTop: '1px solid var(--board-border)',
-                }}
-              >
-                <strong style={{ color: 'var(--board-text)' }}>
-                  Aula 0{firstLesson.number} · {firstLesson.title}
-                </strong>
-                <span className="mx-num">{formatDuration(firstLesson.seconds)}</span>
-              </div>
-            </div>
+                  <p>{item.text}</p>
+                </article>
+              );
+            })}
           </div>
-        )}
+
+          {lessons && firstLesson && (
+            <div className="mx-video-band" aria-labelledby="t-aulas-home">
+              <div className="mx-video-copy">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
+                  <span className="mx-kicker" style={{ color: '#FFD200' }}>
+                    <PlayCircle size={14} aria-hidden="true" />
+                    <span>{lessons.items.length} videoaulas curtas · HD</span>
+                  </span>
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.8rem', color: 'var(--obsidian-muted)', fontWeight: 600 }}>
+                    <Clock size={13} aria-hidden="true" />
+                    <span>~{totalMinutes} min no total</span>
+                  </span>
+                </div>
+
+                <h3 id="t-aulas-home">Aprenda o Movix em poucos minutos, sem manual gigante</h3>
+                <p>{lessons.lead}</p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, paddingTop: 6 }}>
+                  <a href={`${lessons.slug}/`} className="mx-btn mx-btn-sign">
+                    <span>Ver todas as {lessons.items.length} aulas</span>
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                  <a href="#orcamento" className="mx-btn mx-btn-outline-light">
+                    <span>Pedir demonstração guiada</span>
+                  </a>
+                </div>
+              </div>
+
+              <div className="mx-video-player">
+                <video
+                  controls
+                  preload="none"
+                  playsInline
+                  poster={firstLesson.poster}
+                  src={firstLesson.video}
+                  aria-label={`Aula ${firstLesson.number}: ${firstLesson.title} (${formatDuration(firstLesson.seconds)})`}
+                />
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: 10,
+                    padding: '10px 14px',
+                    fontSize: '0.82rem',
+                    color: 'var(--obsidian-muted)',
+                    borderTop: '1px solid rgba(255,255,255,0.08)',
+                  }}
+                >
+                  <strong style={{ color: '#FFFFFF' }}>
+                    Aula 0{firstLesson.number} · {firstLesson.title}
+                  </strong>
+                  <span className="mx-num">{formatDuration(firstLesson.seconds)}</span>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

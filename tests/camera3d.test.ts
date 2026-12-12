@@ -1,4 +1,4 @@
-// Testes do motor de câmera 3D e mapeamento de cenários do percurso. Rodar: npm test
+// Testes do motor de câmera de scroll, trava de modais e acessibilidade. Rodar: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,8 +6,8 @@ import {
   clampUnit,
   computeScrollProgress,
   computePointerTilt,
-  resolveTourScene,
 } from '../src/utils/camera3d.ts';
+import { createBodyScrollLockManager } from '../src/utils/scrollLock.ts';
 
 test('clampUnit mantém valores finitos dentro de [0, 1] e neutraliza NaN/Infinity', () => {
   assert.equal(clampUnit(-0.5), 0);
@@ -36,29 +36,23 @@ test('computePointerTilt normaliza cursor em [-1, 1] e trata caixa vazia', () =>
   assert.deepEqual(computePointerTilt(10, 10, { left: 0, top: 0, width: 0, height: 0 }), { x: 0, y: 0 });
 });
 
-test('resolveTourScene mapeia todas as 8 etapas do percurso para seus cenários', () => {
-  assert.equal(resolveTourScene('caixa').src, 'img/cena-hero-balcao.webp');
-  assert.equal(resolveTourScene('pagamento').src, 'img/cena-hero-balcao.webp');
-  assert.equal(resolveTourScene('estoque').src, 'img/cena-estoque-gondola.webp');
-  assert.equal(resolveTourScene('pedidos').src, 'img/cena-estoque-gondola.webp');
-  assert.equal(resolveTourScene('fiado').src, 'img/cena-escritorio-dono.webp');
-  assert.equal(resolveTourScene('extrato').src, 'img/cena-escritorio-dono.webp');
-  assert.equal(resolveTourScene('painel').src, 'img/cena-escritorio-dono.webp');
-  assert.equal(resolveTourScene('fechamento').src, 'img/cena-escritorio-dono.webp');
-  assert.equal(resolveTourScene('desconhecido').src, 'img/cena-hero-balcao.webp');
+test('trava de scroll do body suporta modais empilhados sem travar a página', () => {
+  const fakeBody = { style: { overflow: '' } };
+  const mgr = createBodyScrollLockManager(fakeBody);
+  const rel1 = mgr.acquire();
+  const rel2 = mgr.acquire();
+  assert.equal(fakeBody.style.overflow, 'hidden');
+  rel1();
+  assert.equal(fakeBody.style.overflow, 'hidden');
+  rel2();
+  assert.equal(fakeBody.style.overflow, '');
+  rel2();
+  assert.equal(fakeBody.style.overflow, '');
 });
 
-test('CSS 3D protege reduced-motion, foco visível interno e abas de pagamento no mobile 390px', () => {
-  const css = readFileSync('src/styles/immersive3d.css', 'utf8');
-  assert.match(css, /\.mx-pdv3d-screen-btn:focus-visible/);
-  assert.match(css, /\.mx-pdv3d-interactive-body\s+\.mx-pay-tabs/);
-  const reducedBlock = css.slice(css.indexOf('prefers-reduced-motion: reduce'));
-  assert.match(reducedBlock, /\.mx-hero-3d\s+\.mx-pdv3d-unit/);
-  assert.match(reducedBlock, /\.mx-pdv3d-scan-beam\s*\{\s*display:\s*none;/);
-});
-
-test('resetSale no caixa interativo devolve foco ao teclado após fechar cupom', () => {
+test('site.css respeita prefers-reduced-motion e resetSale devolve foco ao teclado', () => {
+  const css = readFileSync('src/styles/site.css', 'utf8');
+  assert.match(css, /prefers-reduced-motion:\s*reduce/);
   const tsx = readFileSync('src/components/InteractivePosSandbox.tsx', 'utf8');
   assert.match(tsx, /firstProdRef\.current\?\.focus/);
 });
-

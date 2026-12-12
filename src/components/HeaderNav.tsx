@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ClipboardList, Menu, MessageCircle, Moon, Sun } from 'lucide-react';
+import { ArrowRight, Menu, MessageCircle, Moon, Sun } from 'lucide-react';
 import { MovixMark } from './MovixLogo';
 import { Drawer } from './ui/Drawer';
 import type { SiteContent } from '../types/site';
@@ -12,8 +12,7 @@ interface HeaderNavProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#caixa-demo', label: 'Caixa 3D' },
-  { href: '#experiencia-360', label: 'Tour 360°' },
+  { href: '#caixa-demo', label: 'Testar o sistema' },
   { href: '#percurso', label: 'Recursos' },
   { href: '#para-quem', label: 'Para sua loja' },
   { href: '#planos', label: 'Planos' },
@@ -29,7 +28,7 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
       <header className="mx-header">
         <div className="mx-wrap mx-header-inner">
           <a href="#inicio" className="mx-brand" aria-label={`${data.site.name}, início`}>
-            <MovixMark size={34} />
+            <MovixMark size={32} />
             <span className="mx-brand-text">
               <span className="mx-brand-name">movix</span>
               <span className="mx-brand-sub">by {data.site.company.toLowerCase()}</span>
@@ -52,14 +51,14 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
               title={themeMode === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
               aria-label={themeMode === 'dark' ? 'Ativar modo claro' : 'Ativar modo escuro'}
             >
-              {themeMode === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+              {themeMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
             </button>
 
             <div className="mx-desktop-only">
               {data.quote ? (
                 <a href="#orcamento" className="mx-btn mx-btn-sm mx-btn-ink">
-                  <ClipboardList size={15} />
                   <span>Pedir orçamento</span>
+                  <ArrowRight size={14} aria-hidden="true" />
                 </a>
               ) : (
                 <a
@@ -68,7 +67,7 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
                   rel="noopener noreferrer"
                   className="mx-btn mx-btn-sm mx-btn-ink"
                 >
-                  <MessageCircle size={15} />
+                  <MessageCircle size={14} aria-hidden="true" />
                   <span>Falar no WhatsApp</span>
                 </a>
               )}
@@ -108,11 +107,11 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
         {data.quote && (
           <a
             href="#orcamento"
-            className="mx-btn mx-btn-sign mx-btn-full"
+            className="mx-btn mx-btn-ink mx-btn-full"
             onClick={() => setMobileOpen(false)}
           >
-            <ClipboardList size={16} />
             <span>Pedir orçamento</span>
+            <ArrowRight size={15} aria-hidden="true" />
           </a>
         )}
         <a
@@ -121,7 +120,7 @@ export function HeaderNav({ data, themeMode, onToggleTheme }: HeaderNavProps) {
           rel="noopener noreferrer"
           className="mx-btn mx-btn-outline mx-btn-full"
         >
-          <MessageCircle size={16} />
+          <MessageCircle size={15} aria-hidden="true" />
           <span>Falar no WhatsApp</span>
         </a>
       </Drawer>

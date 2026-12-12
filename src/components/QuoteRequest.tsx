@@ -84,9 +84,9 @@ export function QuoteRequest({ quote, contact, planNames, planRequest }: QuoteRe
         <div className="mx-quote-grid">
           <div className="mx-quote-aside">
             <div className="mx-sec-head" style={{ marginBottom: 0 }}>
-              <span className="mx-eyebrow">
-                <span className="mx-eyebrow-tag">{quote.eyebrow}</span>
-                <span>Resposta rápida no WhatsApp</span>
+              <span className="mx-kicker">
+                <span className="mx-kicker-dot" aria-hidden="true" />
+                <span>{quote.eyebrow} · Resposta no WhatsApp</span>
               </span>
               <h2 id="t-orcamento">{quote.title}</h2>
               <p>{quote.intro}</p>
@@ -298,8 +298,8 @@ export function QuoteRequest({ quote, contact, planNames, planRequest }: QuoteRe
                   <Copy size={16} aria-hidden="true" />
                   <span>Copiar mensagem</span>
                 </button>
-                <button type="submit" className="mx-btn mx-btn-sign">
-                  <Send size={16} aria-hidden="true" />
+                <button type="submit" className="mx-btn mx-btn-ink">
+                  <Send size={15} aria-hidden="true" />
                   <span>{quote.submit}</span>
                 </button>
               </div>

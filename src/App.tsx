@@ -9,11 +9,6 @@ import { InteractiveTour } from './components/InteractiveTour';
 import { AudienceCustomizer } from './components/AudienceCustomizer';
 import { SecurityAndVideos } from './components/SecurityAndVideos';
 import { PlansAndFaq } from './components/PlansAndFaq';
-import {
-  CinemaFullscreenModal360,
-  CinemaShowroomSection,
-} from './components/360/CinemaShowroom360';
-import type { CinemaRoomId } from './utils/sphere360';
 
 const QuoteRequest = lazy(() =>
   import('./components/QuoteRequest').then((m) => ({ default: m.QuoteRequest })),
@@ -62,14 +57,23 @@ function MovixSite({
       seen.add(src);
       items.push({ src, alt, caption });
     };
-    push(data.hero.image, data.hero.imageAlt, data.hero.imageLabel);
+    push(data.hero.image, data.hero.imageAlt, 'Movix 2.18 · Frente de caixa (F2)');
     push(
       'img/movix-cadastro-rapido.webp',
-      'Cadastro rápido no caixa do Movix 2.18 com nome preenchido automaticamente pela base escondida',
-      'Movix 2.18 · Cadastro rápido no caixa (base de 3.600+ produtos)',
+      'Cadastro rápido no caixa do Movix 2.18 com nome preenchido automaticamente pela base de 3.600+ produtos',
+      'Movix 2.18 · Cadastro rápido no caixa (3.600+ produtos)',
+    );
+    push(
+      'img/movix-dashboard-lucro-faturamento.webp',
+      'Painel de lucro líquido DRE e faturamento do Movix 2.18',
+      'Movix 2.18 · Painel DRE e lucro real (F1)',
+    );
+    push(
+      'img/movix-controle-de-estoque.webp',
+      'Controle de estoque do Movix 2.18 com fotos, margem e alertas',
+      'Movix 2.18 · Estoque com fotos e ficha técnica (F6)',
     );
     data.tour.steps.forEach((s) => push(s.image, s.alt, `${s.label} — ${s.title}`));
-    data.gallery?.items?.forEach((g) => push(g.image, g.alt, g.caption));
     return items;
   }, [data]);
 
@@ -80,8 +84,6 @@ function MovixSite({
 
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
-  const [cinemaRoom, setCinemaRoom] = useState<CinemaRoomId>('balcao');
-  const [cinemaOpen, setCinemaOpen] = useState(false);
 
   const openLightboxBySrc = useCallback(
     (src: string) => {
@@ -91,13 +93,6 @@ function MovixSite({
     },
     [lightboxMedia],
   );
-
-  const goToPos = useCallback(() => {
-    setCinemaOpen(false);
-    window.setTimeout(() => {
-      document.getElementById('caixa-demo')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 60);
-  }, []);
 
   useEffect(() => {
     let raf = 0;
@@ -127,21 +122,9 @@ function MovixSite({
       <HeaderNav data={data} themeMode={themeMode} onToggleTheme={onToggleTheme} />
 
       <main>
-        <HeroSection
-          data={data}
-          onOpenLightbox={openLightboxBySrc}
-          onOpenCinema360={() => setCinemaOpen(true)}
-        />
+        <HeroSection data={data} onOpenLightbox={openLightboxBySrc} />
 
         {data.demo && <InteractivePosSandbox demo={data.demo} contact={data.contact} />}
-
-        <CinemaShowroomSection
-          roomId={cinemaRoom}
-          onSelectRoom={setCinemaRoom}
-          onOpenFullscreen={() => setCinemaOpen(true)}
-          onOpenLightbox={openLightboxBySrc}
-          onGoToPos={goToPos}
-        />
 
         <InteractiveTour tour={data.tour} onOpenLightbox={openLightboxBySrc} />
 
@@ -159,7 +142,7 @@ function MovixSite({
                   <section id="orcamento" className="mx-section">
                     <div className="mx-wrap">
                       <a
-                        className="mx-btn mx-btn-sign mx-btn-lg"
+                        className="mx-btn mx-btn-ink mx-btn-lg"
                         href={buildWhatsappUrl(data.contact.whatsapp, data.quote.messageIntro)}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -183,16 +166,6 @@ function MovixSite({
           }
         />
       </main>
-
-      <CinemaFullscreenModal360
-        isOpen={cinemaOpen}
-        hasChildModal={lightboxOpen}
-        roomId={cinemaRoom}
-        onSelectRoom={setCinemaRoom}
-        onClose={() => setCinemaOpen(false)}
-        onOpenLightbox={openLightboxBySrc}
-        onGoToPos={goToPos}
-      />
 
       <Lightbox
         isOpen={lightboxOpen}

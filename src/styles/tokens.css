@@ -1,117 +1,164 @@
-/* Identidade "Sinalização Editorial" — tokens oficiais do Movix 2.18 (claro e escuro). */
+/* Movix 2.18 — Flagship Editorial Design System (Square / Stripe Craft) */
 
 :root {
-  --sign: #FFD200;
-  --sign-hover: #FFDC33;
-  --sign-ink: #111111;
-
-  --bg: #FFFFFF;
-  --surface: #F5F5F2;
-  --surface-hover: #ECECE7;
-  --card: #FFFFFF;
-  --ink: #111111;
-  --ink-2: #4A4A46;
-  --ink-3: #666660;
-  --border: #DCDCD6;
-  --border-strong: #8A8A84;
-  --rule: #111111;
-
-  --board: #111111;
-  --board-surface: #1B1B1B;
-  --board-text: #FFFFFF;
-  --board-muted: #C9C9C4;
-  --board-border: #2F2F2D;
-
-  --success: #0E7A46;
-  --success-bg: #E4F3EA;
-  --danger: #C4261D;
-  --danger-bg: #FCEAE8;
-  --warn-bg: #FFF4BF;
-  --warn-ink: #5A4400;
-
-  --radius-xs: 3px;
-  --radius-sm: 4px;
-  --wrap: 1200px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   color-scheme: light;
+
+  /* Superfícies claras arquitetônicas */
+  --bg: #FAFAF8;
+  --surface: #F2F1ED;
+  --surface-hover: #EAE8E2;
+  --card: #FFFFFF;
+  --ink: #111110;
+  --ink-2: #55544E;
+  --ink-3: #828078;
+  --border: rgba(17, 17, 16, 0.09);
+  --border-strong: rgba(17, 17, 16, 0.18);
+  --rule: #111110;
+
+  /* Amarelo-sinal cirúrgico */
+  --sign: #FFD200;
+  --sign-hover: #EFC400;
+  --sign-ink: #111110;
+  --sign-soft: rgba(255, 210, 0, 0.16);
+
+  /* Palco Obsidiana (usado no app Movix e no bloco de cinema) */
+  --obsidian: #0C0C0E;
+  --obsidian-surface: #16161A;
+  --obsidian-border: rgba(255, 255, 255, 0.1);
+  --obsidian-text: #F7F7F5;
+  --obsidian-muted: #A1A1AA;
+
+  /* Estados */
+  --success: #0F8A4B;
+  --success-bg: #EBF9F1;
+  --danger: #D13438;
+  --warn-bg: #FFF9DB;
+  --warn-ink: #574400;
+
+  /* Elevações sutis de estúdio */
+  --shadow-xs: 0 1px 2px rgba(17, 17, 16, 0.04);
+  --shadow-sm: 0 2px 8px rgba(17, 17, 16, 0.05), 0 1px 2px rgba(17, 17, 16, 0.03);
+  --shadow-md: 0 14px 36px rgba(17, 17, 16, 0.08), 0 2px 6px rgba(17, 17, 16, 0.04);
+  --shadow-lg: 0 28px 70px rgba(17, 17, 16, 0.14), 0 4px 14px rgba(17, 17, 16, 0.06);
+
+  /* Geometria refinada */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+  --r-pill: 999px;
+
+  --wrap: 1220px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --font: 'Overpass', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
 html[data-theme='dark'] {
-  --bg: #111111;
-  --surface: #181818;
-  --surface-hover: #222222;
-  --card: #161616;
-  --ink: #F3F3EF;
-  --ink-2: #BDBDB7;
-  --ink-3: #96968F;
-  --border: #2E2E2B;
-  --border-strong: #6A6A64;
-  --rule: #F3F3EF;
-
-  --board: #000000;
-  --board-surface: #141414;
-  --board-text: #F3F3EF;
-  --board-muted: #BDBDB7;
-  --board-border: #2C2C2A;
-
-  --success: #5CCB94;
-  --success-bg: rgba(92, 203, 148, 0.14);
-  --danger: #FF8A7E;
-  --danger-bg: rgba(255, 138, 126, 0.14);
-  --warn-bg: rgba(255, 210, 0, 0.15);
-  --warn-ink: #FFD200;
   color-scheme: dark;
+
+  --bg: #0B0B0D;
+  --surface: #141417;
+  --surface-hover: #1D1D22;
+  --card: #121215;
+  --ink: #F5F5F2;
+  --ink-2: #B0B0A8;
+  --ink-3: #7A7A73;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --rule: #F5F5F2;
+
+  --sign: #FFD200;
+  --sign-hover: #FFDC33;
+  --sign-ink: #111110;
+  --sign-soft: rgba(255, 210, 0, 0.14);
+
+  --obsidian: #070709;
+  --obsidian-surface: #121216;
+  --obsidian-border: rgba(255, 255, 255, 0.1);
+  --obsidian-text: #F7F7F5;
+  --obsidian-muted: #A1A1AA;
+
+  --success: #4ADE80;
+  --success-bg: rgba(74, 222, 128, 0.14);
+  --danger: #F87171;
+  --warn-bg: rgba(255, 210, 0, 0.14);
+  --warn-ink: #FFE46B;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.6);
 }
 
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  font-family: "Overpass", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
-  scrollbar-color: var(--border-strong) transparent;
-  scrollbar-width: thin;
+  background: var(--bg);
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: "Overpass", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  font-family: var(--font);
   font-size: 16px;
   line-height: 1.55;
-  overflow-x: clip;
+  color: var(--ink);
+  background: var(--bg);
   -webkit-font-smoothing: antialiased;
-  font-variant-numeric: tabular-nums;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-img, video {
+main {
+  overflow-x: clip;
+}
+
+img {
   max-width: 100%;
   height: auto;
   display: block;
-}
-
-button, input, select, textarea {
-  font: inherit;
-  color: inherit;
 }
 
 a {
   color: inherit;
 }
 
-h1, h2, h3, h4 {
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
   margin: 0;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.06;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 
 p {
-  margin: 0;
   text-wrap: pretty;
+}
+
+.mx-num {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
@@ -121,29 +168,19 @@ p {
 
 :focus-visible {
   outline: 2px solid var(--ink);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--sign);
-  border-radius: var(--radius-xs);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
+  outline-offset: 3px;
+  border-radius: var(--r-xs);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
   }
 }
