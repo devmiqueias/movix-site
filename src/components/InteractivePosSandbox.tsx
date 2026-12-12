@@ -11,7 +11,9 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { SiteContact, SiteDemo } from '../types/site';
-import { buildWhatsappUrl, formatBrl, parseBrNumber } from '../utils/siteData';
+import { buildWhatsappUrl, formatBrl, getWebpSrcSet, parseBrNumber } from '../utils/siteData';
+import { useScrollCamera } from '../hooks/useScrollCamera';
+import { PdvTerminal3D, type PdvReceiptData } from './3d/PdvTerminal3D';
 
 interface InteractivePosSandboxProps {
   demo: SiteDemo;
@@ -35,6 +37,7 @@ function suggestedCashNote(total: number): number {
 }
 
 export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxProps) {
+  const cameraRef = useScrollCamera<HTMLElement>();
   const customerDebt = useMemo(() => parseBrNumber(demo.customerDebt), [demo.customerDebt]);
   const customerLimit = useMemo(() => parseBrNumber(demo.customerLimit), [demo.customerLimit]);
 
@@ -43,7 +46,6 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
       demo.products.map((p, index) => {
         const isKg = /^kg$/i.test(p.unit || '');
         const price = parseBrNumber(p.price);
-        // Primeiro item (cerveja) demonstra preço de atacado automático a partir de 6 un
         const hasWholesale = index === 0 && !isKg;
         return {
           id: `prod-${index}`,
@@ -65,6 +67,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
   const [flashedProduct, setFlashedProduct] = useState<string | null>(null);
   const [saleState, setSaleState] = useState<'idle' | 'auth' | 'done'>('idle');
   const [quickDemoAdded, setQuickDemoAdded] = useState(false);
+  const [scanNonce, setScanNonce] = useState(0);
 
   const effectiveUnitPrice = (line: CartLine) =>
     line.wholesalePrice && line.wholesaleMin && line.qty >= line.wholesaleMin
@@ -110,6 +113,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
         },
       ];
     });
+    setScanNonce((n) => n + 1);
     setFlashedProduct(prod.name);
     window.setTimeout(() => setFlashedProduct(null), 240);
   };
@@ -124,6 +128,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
       }
       return [...prev, { name, price: 5.5, qty: 1, isKg: false }];
     });
+    setScanNonce((n) => n + 1);
     setQuickDemoAdded(true);
   };
 
@@ -170,34 +175,92 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
     FIADO: `no crediário de ${demo.customer}`,
   };
 
+  const methodShort: Record<PaymentMethod, string> = {
+    PIX: 'PIX',
+    DINHEIRO: 'Dinheiro',
+    CARTAO: 'Cartão',
+    FIADO: 'Crediário',
+  };
+
   const waDemoUrl = buildWhatsappUrl(
     contact.whatsapp,
-    'Testei a demonstração do caixa no site e quero ver o Movix com os produtos da minha loja.',
+    'Testei a demonstração do caixa 3D no site e quero ver o Movix com os produtos da minha loja.',
   );
 
+  const receiptData: PdvReceiptData | null =
+    saleState === 'done'
+      ? {
+          storeName: 'MINHA LOJA · MOVIX 2.18',
+          items: cart.map((line) => {
+            const unitPrice = effectiveUnitPrice(line);
+            return {
+              name: line.name,
+              qtyLabel: line.isKg
+                ? `${line.qty.toLocaleString('pt-BR', { minimumFractionDigits: 3 })}kg`
+                : `${line.qty}×`,
+              subtotal: formatBrl(unitPrice * line.qty),
+            };
+          }),
+          total: formatBrl(cartTotal),
+          methodLabel: methodShort[method],
+          note:
+            method === 'DINHEIRO'
+              ? `Troco ${formatBrl(cashChange)}`
+              : method === 'FIADO'
+                ? demo.customer
+                : undefined,
+          waUrl: waDemoUrl,
+        }
+      : null;
+
   return (
-    <section id="caixa-demo" className="mx-section mx-section-surface" aria-labelledby="t-demo">
+    <section
+      ref={cameraRef}
+      id="caixa-demo"
+      className="mx-section mx-scene-section mx-pos-3d"
+      aria-labelledby="t-demo"
+    >
+      <div className="mx-scene-bg" aria-hidden="true">
+        <img
+          src="img/cena-balcao-caixa.webp"
+          srcSet={getWebpSrcSet('img/cena-balcao-caixa.webp')}
+          sizes="100vw"
+          width={1600}
+          height={900}
+          loading="lazy"
+          alt=""
+        />
+      </div>
+      <div className="mx-scene-vignette mx-scene-vignette-center" aria-hidden="true" />
+
       <div className="mx-wrap">
         <div className="mx-sec-row">
           <div className="mx-sec-head">
             <div className="mx-eyebrow">
               <span className="mx-kbd">F2</span>
-              <span>{demo.eyebrow || 'Teste agora'}</span>
+              <span>{demo.eyebrow || 'Opere o PDV no balcão'}</span>
             </div>
             <h2 id="t-demo">{demo.title}</h2>
             <p>{demo.intro}</p>
           </div>
           <button
             type="button"
-            className="mx-btn mx-btn-sm mx-btn-outline"
+            className="mx-btn mx-btn-sm mx-btn-sign"
             onClick={simulateQuickScan}
           >
-            <Barcode size={16} />
+            <Barcode size={16} aria-hidden="true" />
             <span>Simular bip de código novo (2.18)</span>
           </button>
         </div>
 
-        <div className="mx-pos-shell">
+        <PdvTerminal3D
+          mode="interactive"
+          kbd="F2"
+          title="Caixa 1 aberto · Simulação ao vivo"
+          scanNonce={scanNonce}
+          receipt={receiptData}
+          onResetReceipt={resetSale}
+        >
           <div className="mx-pos-grid">
             <div>
               {quickDemoAdded && (
@@ -253,7 +316,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
                 <>
                   <div className="mx-pos-cart-head">
                     <h3>
-                      <ShoppingCart size={17} />
+                      <ShoppingCart size={17} aria-hidden="true" />
                       <span>Venda atual</span>
                     </h3>
                     {cart.length > 0 && (
@@ -262,7 +325,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
                         className="mx-btn mx-btn-sm mx-btn-ghost"
                         onClick={resetSale}
                       >
-                        <Trash2 size={14} />
+                        <Trash2 size={14} aria-hidden="true" />
                         <span>Limpar</span>
                       </button>
                     )}
@@ -379,7 +442,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
                       disabled={cart.length === 0}
                       onClick={finishSale}
                     >
-                      <CheckCircle2 size={18} />
+                      <CheckCircle2 size={18} aria-hidden="true" />
                       <span>Finalizar venda</span>
                       <span className="mx-kbd">F9</span>
                     </button>
@@ -418,10 +481,10 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
               {saleState === 'done' && (
                 <div className="mx-pos-result">
                   <CheckCircle2 size={42} color="var(--success)" />
-                  <h3>Venda concluída em segundos</h3>
+                  <h3>Venda concluída e cupom emitido</h3>
                   <p>
-                    <strong>{formatBrl(cartTotal)}</strong> recebidos {methodSummary[method]}. No
-                    Movix real, o estoque baixa na hora e o valor entra no fechamento do turno.
+                    <strong>{formatBrl(cartTotal)}</strong> recebidos {methodSummary[method]}. Veja o
+                    cupom saindo na impressora ao lado — no Movix real, o estoque baixa na hora.
                   </p>
                   <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', justifyContent: 'center' }}>
                     <a
@@ -430,11 +493,11 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
                       rel="noopener noreferrer"
                       className="mx-btn mx-btn-sign"
                     >
-                      <MessageCircle size={16} />
+                      <MessageCircle size={16} aria-hidden="true" />
                       <span>Agendar demonstração</span>
                     </a>
                     <button type="button" className="mx-btn mx-btn-outline" onClick={resetSale}>
-                      <RotateCcw size={15} />
+                      <RotateCcw size={15} aria-hidden="true" />
                       <span>Nova venda</span>
                     </button>
                   </div>
@@ -442,7 +505,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
               )}
             </div>
           </div>
-        </div>
+        </PdvTerminal3D>
       </div>
     </section>
   );

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import {
   Barcode,
   Check,
-  Expand,
   HardDriveDownload,
   Keyboard,
   MessageCircle,
@@ -11,6 +10,8 @@ import {
 } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { buildWhatsappUrl, getWebpSrcSet } from '../utils/siteData';
+import { useScrollCamera } from '../hooks/useScrollCamera';
+import { PdvTerminal3D } from './3d/PdvTerminal3D';
 
 interface HeroSectionProps {
   data: SiteContent;
@@ -21,10 +22,12 @@ const STRIP_ICONS = [WifiOff, Barcode, Keyboard, HardDriveDownload];
 
 export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
   const [stageIdx, setStageIdx] = useState(0);
+  const cameraRef = useScrollCamera<HTMLElement>();
 
   const stageTabs = [
     {
       id: 'caixa',
+      kbd: 'F2',
       tab: 'Caixa (F2)',
       label: data.hero.imageLabel || 'Movix 2.18 · Caixa (F2)',
       image: data.hero.image,
@@ -32,15 +35,17 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
     },
     {
       id: 'rapido',
+      kbd: '2.18',
       tab: 'Cadastro rápido',
-      label: 'Movix 2.18 · Base com 3.600+ produtos',
+      label: 'Cadastro rápido · Base 3.600+',
       image: 'img/movix-cadastro-rapido.webp',
       alt: 'Cadastro rápido no caixa do Movix 2.18 com nome preenchido automaticamente pelo código de barras',
     },
     {
       id: 'dre',
+      kbd: 'F1',
       tab: 'Lucro DRE',
-      label: 'Movix 2.18 · Painel e lucro (F1)',
+      label: 'Painel e lucro DRE',
       image: 'img/movix-dashboard-lucro-faturamento.webp',
       alt: 'Painel DRE do Movix 2.18 com faturamento bruto, custo das mercadorias e lucro líquido',
     },
@@ -53,7 +58,20 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
   );
 
   return (
-    <section id="inicio" className="mx-hero">
+    <section ref={cameraRef} id="inicio" className="mx-scene-section mx-hero-3d">
+      <div className="mx-scene-bg" aria-hidden="true">
+        <img
+          src="img/cena-hero-balcao.webp"
+          srcSet={getWebpSrcSet('img/cena-hero-balcao.webp')}
+          sizes="100vw"
+          width={1600}
+          height={900}
+          fetchPriority="high"
+          alt=""
+        />
+      </div>
+      <div className="mx-scene-vignette" aria-hidden="true" />
+
       <div className="mx-wrap">
         <div className="mx-hero-grid">
           <div className="mx-hero-copy">
@@ -77,74 +95,54 @@ export function HeroSection({ data, onOpenLightbox }: HeroSectionProps) {
                 rel="noopener noreferrer"
                 className="mx-btn mx-btn-lg mx-btn-sign"
               >
-                <MessageCircle size={18} />
+                <MessageCircle size={18} aria-hidden="true" />
                 <span>{data.hero.cta}</span>
               </a>
               <a href="#caixa-demo" className="mx-btn mx-btn-lg mx-btn-outline">
-                <Play size={16} />
-                <span>Testar o caixa</span>
+                <Play size={16} aria-hidden="true" />
+                <span>Entrar no caixa 3D</span>
               </a>
             </div>
 
             <ul className="mx-hero-facts">
               {data.hero.facts.map((fact) => (
                 <li key={fact}>
-                  <Check size={16} strokeWidth={3} />
+                  <Check size={16} strokeWidth={3} aria-hidden="true" />
                   <span>{fact}</span>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div className="mx-stage">
-            <div className="mx-stage-bar">
-              <span className="mx-stage-bar-left">{activeStage.label}</span>
-              <button
-                type="button"
-                className="mx-stage-zoom-btn"
-                onClick={() => onOpenLightbox(activeStage.image)}
-              >
-                <Expand size={13} aria-hidden="true" />
-                <span>Ampliar</span>
-              </button>
-            </div>
-
-            <button
-              type="button"
-              className="mx-stage-viewport"
-              aria-label={`Ampliar tela real: ${activeStage.label}`}
-              onClick={() => onOpenLightbox(activeStage.image)}
-            >
-              <img
-                key={activeStage.image}
-                src={activeStage.image}
-                srcSet={getWebpSrcSet(activeStage.image)}
-                sizes="(max-width: 980px) 94vw, 680px"
-                width={1440}
-                height={900}
-                fetchPriority="high"
-                alt={activeStage.alt}
-              />
-            </button>
-
-            <div className="mx-stage-tabs" role="tablist" aria-label="Telas em destaque do Movix 2.18">
-              {stageTabs.map((t, idx) => (
-                <button
-                  key={t.id}
-                  type="button"
-                  role="tab"
-                  className="mx-stage-tab"
-                  aria-selected={stageIdx === idx}
-                  onClick={() => setStageIdx(idx)}
-                >
-                  {t.tab}
-                </button>
-              ))}
-            </div>
-          </div>
+          <PdvTerminal3D
+            mode="screen"
+            title={activeStage.label}
+            kbd={activeStage.kbd}
+            image={activeStage.image}
+            imageAlt={activeStage.alt}
+            imageSizes="(max-width: 980px) 94vw, 680px"
+            eagerImage
+            onExpand={() => onOpenLightbox(activeStage.image)}
+            footerSlot={
+              <div className="mx-stage-tabs" role="tablist" aria-label="Telas em destaque do Movix 2.18">
+                {stageTabs.map((t, idx) => (
+                  <button
+                    key={t.id}
+                    type="button"
+                    role="tab"
+                    className="mx-stage-tab"
+                    aria-selected={stageIdx === idx}
+                    onClick={() => setStageIdx(idx)}
+                  >
+                    {t.tab}
+                  </button>
+                ))}
+              </div>
+            }
+          />
         </div>
 
-        <div className="mx-proof-strip" aria-label="Destaques do Movix">
+        <div className="mx-proof-strip mx-proof-strip-3d" aria-label="Destaques do Movix">
           {data.strip.map((item, idx) => {
             const IconComp = STRIP_ICONS[idx % STRIP_ICONS.length];
             return (

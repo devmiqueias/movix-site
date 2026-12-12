@@ -312,6 +312,22 @@ main {
   padding: clamp(12px, 1.8vw, 18px);
 }
 
+.mx-pdv3d-interactive-body h3 {
+  color: var(--ink);
+}
+
+.mx-pdv3d-interactive-body .mx-btn-outline {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: transparent;
+}
+
+.mx-pdv3d-interactive-body .mx-btn-outline:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
 /* Reflexo diagonal do vidro (não intercepta cliques) */
 .mx-pdv3d-glass-sheen {
   position: absolute;
