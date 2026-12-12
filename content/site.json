@@ -304,8 +304,8 @@
       {
         "title": "Lanchonete e açaiteria",
         "text": "Adicionais com preço, observação por item, combos e ficha técnica, via da cozinha sem valores, senha do pedido e entrega com taxa.",
-        "image": "img/pessoa-atendimento.webp",
-        "alt": "Atendimento de balcão e gestão de pedidos para lanchonete, pastelaria e açaiteria no Movix",
+        "image": "img/pessoa-lanchonete.webp",
+        "alt": "Comerciante brasileiro sorrindo atrás do balcão de uma lanchonete e açaiteria com copo de açaí e embalagem de entrega",
         "page": "sistema-para-lanchonete"
       }
     ]
@@ -414,7 +414,7 @@
   },
   "footer": {
     "left": "Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec",
-    "right": "Telas reais do Movix 2.18 com dados de demonstração. Fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL)."
+    "right": "Telas reais do Movix 2.18 com dados de demonstração. Ambientes de loja e fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL)."
   },
   "quote": {
     "eyebrow": "Orçamento sem compromisso",
@@ -921,7 +921,7 @@
         "eyebrow": "Lanchonete e açaiteria",
         "h1": "Sistema para lanchonete e açaiteria: pedidos claros na cozinha, açaí na balança e custo real na ficha técnica",
         "lead": "O modo lanchonete do Movix organiza balcão, mesa e entrega no mesmo computador, sem mensalidade por pedido e sem travar quando a internet oscila. Adicionais, observações, senha diária, via da cozinha sem preços e ficha técnica que baixa os insumos sozinha.",
-        "image": "img/pessoa-atendimento.webp",
+        "image": "img/pessoa-lanchonete.webp",
         "painsTitle": "O que atrapalha o atendimento na hora do pico",
         "pains": [
           {
@@ -981,7 +981,7 @@
         "ctaTitle": "Veja o modo lanchonete funcionando no seu cardápio",
         "ctaText": "Mostramos o Movix com seus lanches, adicionais, entregas e balança antes de você decidir.",
         "message": "Tenho uma lanchonete ou açaiteria e quero ver o Movix funcionando",
-        "imageAlt": "Atendimento e demonstração do sistema Movix PDV para lanchonete, pastelaria e açaiteria"
+        "imageAlt": "Comerciante brasileiro sorrindo atrás do balcão de uma lanchonete e açaiteria com copo de açaí e embalagem de entrega"
       }
     ]
   },

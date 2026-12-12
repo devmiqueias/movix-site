@@ -1,0 +1,1257 @@
+/* ==========================================================================
+   Movix 2.18 — Camada 3D Imersiva (Scrollytelling de Balcão Real)
+   Usa exclusivamente propriedades de GPU (transform / opacity) e CSS vars
+   (--cam-p, --cam-x, --cam-y) para 60fps sem WebGL/Three.js.
+   ========================================================================== */
+
+main {
+  overflow-x: clip;
+}
+
+/* Cabeçalho sutilmente translúcido para conversar com os palcos escuros */
+.mx-header {
+  background: color-mix(in srgb, var(--bg) 97%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* ---------------------------------------------------------------- Palcos 3D */
+.mx-scene-section {
+  --cam-p: 0.5;
+  --cam-x: 0;
+  --cam-y: 0;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0D0D0C;
+  color: #F6F6F2;
+  border-bottom: 2px solid #232320;
+}
+
+.mx-scene-bg {
+  position: absolute;
+  inset: -6%;
+  z-index: -2;
+  pointer-events: none;
+  transform:
+    scale(calc(1.03 + var(--cam-p) * 0.08))
+    translate3d(
+      calc(var(--cam-x) * -14px),
+      calc((var(--cam-p) - 0.5) * -36px + var(--cam-y) * -10px),
+      0
+    );
+  will-change: transform;
+}
+
+.mx-scene-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: saturate(1.04) contrast(1.04);
+}
+
+.mx-scene-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      95deg,
+      rgba(10, 10, 9, 0.90) 0%,
+      rgba(10, 10, 9, 0.72) 45%,
+      rgba(10, 10, 9, 0.42) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 10, 9, 0.58) 0%,
+      rgba(10, 10, 9, 0.14) 38%,
+      rgba(10, 10, 9, 0.84) 100%
+    );
+}
+
+.mx-scene-vignette-center {
+  background:
+    radial-gradient(
+      ellipse 78% 68% at 50% 48%,
+      rgba(12, 12, 11, 0.36) 0%,
+      rgba(10, 10, 9, 0.84) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(10, 10, 9, 0.82) 0%,
+      rgba(10, 10, 9, 0.44) 45%,
+      rgba(10, 10, 9, 0.88) 100%
+    );
+}
+
+/* Textos claros sobre palco cinematográfico escuro */
+.mx-scene-section .mx-eyebrow {
+  color: #D4D4CD;
+}
+
+.mx-scene-section h1,
+.mx-scene-section h2,
+.mx-scene-section h3 {
+  color: #FFFFFF;
+}
+
+.mx-scene-section .mx-hero-lead,
+.mx-scene-section .mx-sec-head p {
+  color: #D4D4CD;
+}
+
+.mx-scene-section .mx-hero-facts {
+  color: #E4E4DE;
+}
+
+.mx-scene-section .mx-hero-facts svg {
+  color: #FFD200;
+}
+
+.mx-scene-section .mx-btn-outline {
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.36);
+  background: rgba(17, 17, 16, 0.48);
+}
+
+.mx-scene-section .mx-btn-outline:hover:not(:disabled) {
+  border-color: #FFD200;
+  background: rgba(17, 17, 16, 0.78);
+  color: #FFFFFF;
+}
+
+/* ---------------------------------------------------------------- Ato 1: Hero 3D */
+.mx-hero-3d {
+  padding-block: clamp(32px, 4.2vw, 56px) clamp(28px, 3.6vw, 44px);
+}
+
+.mx-hero-3d .mx-hero-grid {
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.18fr);
+  gap: clamp(24px, 3.5vw, 48px);
+}
+
+.mx-hero-3d .mx-pdv3d-unit {
+  transform:
+    perspective(1280px)
+    rotateY(calc(-7deg + (var(--cam-p) - 0.35) * 9deg + var(--cam-x) * 4.5deg))
+    rotateX(calc(3.5deg - (var(--cam-p) - 0.35) * 4deg - var(--cam-y) * 3deg))
+    translate3d(0, calc((var(--cam-p) - 0.35) * -10px), 0);
+}
+
+.mx-proof-strip-3d {
+  background: rgba(16, 16, 15, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid var(--sign);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.mx-proof-strip-3d .mx-proof-item {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.mx-proof-strip-3d .mx-proof-item strong {
+  color: #FFFFFF;
+}
+
+.mx-proof-strip-3d .mx-proof-item > div > span {
+  color: #C9C9C1;
+}
+
+/* ---------------------------------------------------------------- Hardware PDV 3D */
+.mx-pdv3d-rig {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+  align-items: end;
+}
+
+.mx-pdv3d-rig.has-receipt {
+  grid-template-columns: minmax(0, 1fr) 270px;
+}
+
+.mx-pdv3d-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-style: preserve-3d;
+  transition: transform 120ms linear;
+  will-change: transform;
+}
+
+.mx-pdv3d-chassis {
+  width: 100%;
+  background: linear-gradient(165deg, #242422 0%, #141413 52%, #0B0B0A 100%);
+  border: 1.5px solid #3B3B37;
+  border-top-color: #52524C;
+  border-radius: 10px 10px 8px 8px;
+  padding: 10px 10px 0;
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.56),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.mx-pdv3d-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 6px 9px;
+  color: #D2D2CA;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.mx-pdv3d-led-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.mx-pdv3d-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4ADE80;
+  box-shadow: 0 0 8px rgba(74, 222, 128, 0.85);
+  flex-shrink: 0;
+}
+
+.mx-pdv3d-status {
+  letter-spacing: 0.04em;
+  color: #B4B4AC;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mx-pdv3d-title-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mx-pdv3d-zoom {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 210, 0, 0.65);
+  background: rgba(255, 210, 0, 0.14);
+  color: #FFD200;
+  font-size: 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 140ms var(--ease), color 140ms var(--ease);
+}
+
+.mx-pdv3d-zoom:hover {
+  background: #FFD200;
+  color: #111111;
+}
+
+.mx-pdv3d-cam-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #5A6B7C 0%, #101215 70%);
+  border: 1px solid #3A3A36;
+  flex-shrink: 0;
+}
+
+.mx-pdv3d-bezel {
+  position: relative;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1.5px solid #050505;
+  background: #111111;
+}
+
+.mx-pdv3d-screen-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: #111111;
+  cursor: zoom-in;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.mx-pdv3d-screen-btn:focus-visible,
+.mx-pdv3d-footer .mx-stage-tab:focus-visible {
+  outline: 3px solid var(--sign);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px #111111;
+}
+
+.mx-pdv3d-screen-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+  animation: mx-screen-fade 220ms var(--ease);
+}
+
+@keyframes mx-screen-fade {
+  from {
+    opacity: 0.45;
+    transform: scale(1.012);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.mx-pdv3d-interactive-body {
+  background: var(--bg);
+  color: var(--ink);
+  padding: clamp(12px, 1.8vw, 18px);
+}
+
+.mx-pdv3d-interactive-body h3 {
+  color: var(--ink);
+}
+
+.mx-pdv3d-interactive-body .mx-btn-outline {
+  color: var(--ink);
+  border-color: var(--border-strong);
+  background: transparent;
+}
+
+.mx-pdv3d-interactive-body .mx-btn-outline:hover:not(:disabled) {
+  border-color: var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+}
+
+/* Reflexo diagonal do vidro (não intercepta cliques) */
+.mx-pdv3d-glass-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.04) 24%,
+    transparent 48%,
+    rgba(255, 210, 0, 0.04) 84%,
+    transparent 100%
+  );
+  transform: translate3d(calc(var(--cam-x) * 18px), calc((var(--cam-p) - 0.5) * 14px), 0);
+  opacity: 0.72;
+}
+
+.mx-pdv3d-bezel-interactive .mx-pdv3d-glass-sheen {
+  opacity: 0.28;
+}
+
+/* Feixe do leitor de código de barras */
+.mx-pdv3d-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, #FFD200 22%, #FF3B30 50%, #FFD200 78%, transparent 100%);
+  box-shadow: 0 0 18px 4px rgba(255, 210, 0, 0.65), 0 0 10px 2px rgba(255, 59, 48, 0.55);
+  animation: mx-scan-sweep 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mx-scan-sweep {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(340px);
+  }
+}
+
+.mx-pdv3d-footer {
+  margin-top: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mx-pdv3d-footer .mx-stage-tabs {
+  background: #1B1B19;
+  border-top: 1px solid #2E2E2A;
+}
+
+.mx-pdv3d-footer .mx-stage-tab {
+  color: #C9C9C1;
+  border-color: #2E2E2A;
+}
+
+.mx-pdv3d-footer .mx-stage-tab:hover {
+  color: #FFFFFF;
+  background: #262623;
+}
+
+.mx-pdv3d-footer .mx-stage-tab[aria-selected='true'] {
+  background: #FFD200;
+  color: #111111;
+}
+
+.mx-pdv3d-chin {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 9px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #7D7D76;
+}
+
+.mx-pdv3d-chin-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.mx-pdv3d-chin-dots i {
+  display: block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #363632;
+}
+
+/* Pedestal metálico */
+.mx-pdv3d-stand {
+  position: relative;
+  width: 44%;
+  min-width: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.mx-pdv3d-neck {
+  width: 44%;
+  height: 22px;
+  background: linear-gradient(90deg, #161614 0%, #3A3A36 48%, #141412 100%);
+  border-inline: 1px solid #2D2D2A;
+  transform: perspective(260px) rotateX(18deg);
+  transform-origin: top center;
+}
+
+.mx-pdv3d-foot {
+  width: 100%;
+  height: 11px;
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(180deg, #43433E 0%, #1B1B19 60%, #0D0D0C 100%);
+  border: 1px solid #52524C;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.72);
+}
+
+.mx-pdv3d-shadow {
+  width: 125%;
+  height: 14px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, transparent 72%);
+}
+
+/* ---------------------------------------------------------------- Impressora & Cupom Térmico */
+.mx-printer-dock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  align-self: end;
+  padding-bottom: 10px;
+}
+
+.mx-receipt-paper {
+  position: relative;
+  width: 100%;
+  background: #FFFDF7;
+  color: #161614;
+  border: 1px solid #DDD8C8;
+  border-top: 0;
+  border-bottom: 0;
+  padding: 18px 14px 16px;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  animation: mx-receipt-print 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: bottom center;
+}
+
+.mx-receipt-paper::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  top: -7px;
+  height: 8px;
+  background:
+    linear-gradient(135deg, transparent 50%, #FFFDF7 50%) 0 0 / 10px 8px repeat-x,
+    linear-gradient(225deg, transparent 50%, #FFFDF7 50%) 0 0 / 10px 8px repeat-x;
+}
+
+@keyframes mx-receipt-print {
+  0% {
+    opacity: 0;
+    transform: translateY(36px) scaleY(0.55);
+  }
+  45% {
+    opacity: 1;
+    transform: translateY(14px) scaleY(0.84);
+  }
+  72% {
+    transform: translateY(5px) scaleY(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.mx-receipt-head {
+  text-align: center;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed #B8B2A0;
+  margin-bottom: 8px;
+}
+
+.mx-receipt-head strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #111111;
+}
+
+.mx-receipt-head span {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #66635A;
+}
+
+.mx-receipt-items {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 8px;
+  border-bottom: 1px dashed #B8B2A0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.78rem;
+}
+
+.mx-receipt-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.mx-receipt-items strong {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.mx-receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 8px 0 4px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #111111;
+}
+
+.mx-receipt-meta {
+  font-size: 0.76rem;
+  color: #4A4A46;
+  margin-bottom: 10px;
+}
+
+.mx-receipt-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mx-receipt-actions .mx-btn-outline {
+  color: #111111;
+  border-color: #C8C4B6;
+  background: #FFFFFF;
+}
+
+.mx-receipt-actions .mx-btn-outline:hover:not(:disabled) {
+  border-color: #111111;
+  background: #F4F2EA;
+  color: #111111;
+}
+
+.mx-printer-body {
+  width: 106%;
+  background: linear-gradient(180deg, #2B2B28 0%, #141412 100%);
+  border: 1.5px solid #44443F;
+  border-radius: 5px 5px 7px 7px;
+  padding: 8px 12px 10px;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mx-printer-slot-line {
+  display: block;
+  height: 4px;
+  border-radius: 2px;
+  background: #060606;
+  border-bottom: 1px solid #3C3C38;
+}
+
+.mx-printer-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #FFD200;
+}
+
+/* ---------------------------------------------------------------- Ato 2: Caixa no PDV 3D */
+.mx-pos-3d .mx-pdv3d-unit {
+  transform:
+    perspective(1400px)
+    rotateX(calc(2.5deg - (var(--cam-p) - 0.5) * 3.5deg - var(--cam-y) * 1.4deg))
+    rotateY(calc(var(--cam-x) * 2.2deg));
+}
+
+/* ---------------------------------------------------------------- Ato 3: Palco Contextual 3D no Percurso */
+.mx-tour-stage-3d {
+  --cam-p: 0.5;
+  --cam-x: 0;
+  --cam-y: 0;
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: clamp(16px, 2.2vw, 24px);
+  background: #0E0E0D;
+  border: 1.5px solid #2A2A27;
+  isolation: isolate;
+}
+
+.mx-tour-bg-layer {
+  position: absolute;
+  inset: -4%;
+  z-index: -2;
+  opacity: 0;
+  transition: opacity 420ms var(--ease);
+  transform: scale(calc(1.03 + var(--cam-p) * 0.05));
+}
+
+.mx-tour-bg-layer.is-visible {
+  opacity: 1;
+}
+
+.mx-tour-bg-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mx-tour-stage-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 10, 9, 0.52) 0%, rgba(10, 10, 9, 0.78) 100%);
+}
+
+.mx-tour-env-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 4px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(17, 17, 16, 0.78);
+  border: 1px solid rgba(255, 210, 0, 0.45);
+  color: #FFD200;
+  font-size: 0.76rem;
+  font-weight: 800;
+}
+
+.mx-tour-stage-3d .mx-pdv3d-unit {
+  transform:
+    perspective(1200px)
+    rotateY(calc(-3.5deg + var(--cam-x) * 4deg))
+    rotateX(calc(2deg - var(--cam-y) * 2.5deg));
+}
+
+/* ---------------------------------------------------------------- Ato 4: Tilt Cards e Detalhe 3D */
+.mx-tilt-card {
+  transition: transform 200ms var(--ease), border-color 160ms var(--ease), box-shadow 200ms var(--ease);
+  transform-style: preserve-3d;
+}
+
+.mx-tilt-card:hover {
+  transform: perspective(760px) translateY(-4px) rotateX(3deg);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.mx-aud-stage-wrap {
+  position: relative;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  padding: 16px;
+  background: #0F0F0E;
+  isolation: isolate;
+}
+
+.mx-aud-stage-bg {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+
+.mx-aud-stage-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mx-aud-stage-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(10, 10, 9, 0.45) 0%, rgba(10, 10, 9, 0.78) 100%);
+}
+
+/* ---------------------------------------------------------------- Ato 5: Cinema de Videoaulas 3D */
+.mx-cinema-3d {
+  box-shadow: 0 24px 52px rgba(0, 0, 0, 0.24);
+}
+
+.mx-cinema-3d .mx-video-player {
+  border: 2px solid #3C3C37;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 210, 0, 0.22);
+  transform: perspective(1100px) rotateY(-2.5deg);
+  transition: transform 260ms var(--ease);
+}
+
+.mx-cinema-3d .mx-video-player:hover {
+  transform: perspective(1100px) rotateY(0deg);
+}
+
+/* ---------------------------------------------------------------- Cinema 360° WebGL */
+.mx-scene-bg-360 {
+  inset: 0;
+  transform: none;
+  pointer-events: none;
+}
+
+.mx-cinema-section {
+  background: #0B0B0A;
+  color: #F6F6F2;
+  border-bottom: 2px solid #232320;
+}
+
+.mx-cinema-section .mx-eyebrow {
+  color: #D4D4CD;
+}
+
+.mx-cinema-section h2 {
+  color: #FFFFFF;
+}
+
+.mx-cinema-section .mx-sec-head p {
+  color: #C9C9C1;
+}
+
+.mx-cinema-viewport {
+  position: relative;
+  width: 100%;
+  height: clamp(460px, 64vh, 660px);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 1.5px solid #353531;
+  background: #0D0D0C;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.mx-cinema-viewport.is-fullscreen {
+  height: 100%;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+.mx-cinema-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 75;
+  background: #0A0A09;
+}
+
+.mx-pano360-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.mx-pano360-interactive {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.mx-cinema-viewport.is-fullscreen .mx-pano360-interactive {
+  touch-action: none;
+}
+
+.mx-pano360-interactive.is-dragging {
+  cursor: grabbing;
+}
+
+.mx-pano360-canvas,
+.mx-pano360-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mx-pano360-hotspots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mx-hotspot-pin {
+  position: absolute;
+  top: 0;
+  left: 0;
+  visibility: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 210, 0, 0.85);
+  background: rgba(14, 14, 13, 0.84);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 160ms var(--ease), background-color 140ms var(--ease), border-color 140ms var(--ease);
+}
+
+.mx-hotspot-pin:hover,
+.mx-hotspot-pin.is-active {
+  background: #FFD200;
+  color: #111111;
+  border-color: #111111;
+}
+
+.mx-hotspot-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFD200;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.mx-hotspot-pin:hover .mx-hotspot-dot,
+.mx-hotspot-pin.is-active .mx-hotspot-dot {
+  background: #111111;
+}
+
+.mx-hotspot-pulse {
+  position: absolute;
+  left: 7px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 210, 0, 0.7);
+  animation: mx-hs-pulse 2.2s ease-out infinite;
+}
+
+@keyframes mx-hs-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.mx-hotspot-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.mx-hotspot-label kbd {
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(255, 210, 0, 0.22);
+  color: #FFD200;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.mx-hotspot-pin:hover .mx-hotspot-label kbd,
+.mx-hotspot-pin.is-active .mx-hotspot-label kbd {
+  background: #111111;
+  color: #FFD200;
+}
+
+/* HUD Superior & Dock Inferior do Cinema 360° */
+.mx-cinema-hud-top {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.mx-cinema-room-badge {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 14, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  max-width: 440px;
+}
+
+.mx-cinema-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #FFD200;
+  box-shadow: 0 0 10px rgba(255, 210, 0, 0.85);
+  flex-shrink: 0;
+}
+
+.mx-cinema-room-badge strong {
+  display: block;
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #FFFFFF;
+  line-height: 1.15;
+}
+
+.mx-cinema-room-badge span {
+  display: block;
+  font-size: 0.76rem;
+  color: #C9C9C1;
+  margin-top: 2px;
+}
+
+.mx-cinema-controls {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mx-cinema-compass {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(14, 14, 13, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #D6D6CE;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mx-cinema-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(14, 14, 13, 0.82);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+.mx-cinema-icon-btn:hover {
+  border-color: #FFD200;
+  color: #FFD200;
+}
+
+.mx-cinema-drag-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 72px;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(14, 14, 13, 0.76);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F0F0EA;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mx-cinema-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(14, 14, 13, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  max-width: calc(100% - 24px);
+  overflow-x: auto;
+}
+
+.mx-cinema-room-pill {
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: #D4D4CC;
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.mx-cinema-room-pill:hover {
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mx-cinema-room-pill[aria-pressed='true'] {
+  background: #FFD200;
+  color: #111111;
+}
+
+/* Cartão Cinema flutuante do hotspot clicado */
+.mx-cinema-card {
+  position: absolute;
+  right: 16px;
+  bottom: 74px;
+  z-index: 6;
+  width: min(360px, calc(100% - 32px));
+  background: rgba(17, 17, 16, 0.94);
+  color: #FFFFFF;
+  border: 1.5px solid rgba(255, 210, 0, 0.65);
+  border-top: 4px solid #FFD200;
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  animation: mx-screen-fade 200ms var(--ease);
+}
+
+.mx-cinema-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+}
+
+.mx-cinema-card-close {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: transparent;
+  color: #D4D4CC;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mx-cinema-card-close:hover {
+  border-color: #FFD200;
+  color: #FFD200;
+}
+
+.mx-cinema-card-shot {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 1px solid #33332F;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+  background: #0B0B0A;
+  cursor: zoom-in;
+  aspect-ratio: 16 / 10;
+}
+
+.mx-cinema-card-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+
+.mx-cinema-card-desc {
+  font-size: 0.84rem;
+  color: #D4D4CC;
+  line-height: 1.45;
+}
+
+@media (max-width: 720px) {
+  .mx-cinema-hud-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mx-cinema-room-badge {
+    padding: 6px 10px;
+  }
+  .mx-cinema-room-badge > div > span,
+  .mx-cinema-compass,
+  .mx-cinema-drag-hint {
+    display: none;
+  }
+  .mx-cinema-viewport {
+    height: 440px;
+  }
+  .mx-cinema-room-pill {
+    padding: 6px 10px;
+    font-size: 0.76rem;
+  }
+  .mx-hotspot-pin {
+    font-size: 0.72rem;
+    padding: 4px 9px 4px 6px;
+  }
+  .mx-cinema-card {
+    left: 12px;
+    right: 12px;
+    bottom: 68px;
+    width: auto;
+    max-height: calc(100% - 86px);
+    overflow-y: auto;
+  }
+  .mx-cinema-card-shot {
+    max-height: 150px;
+  }
+}
+
+/* ---------------------------------------------------------------- Responsivo & Reduced Motion */
+@media (max-width: 1060px) {
+  .mx-pdv3d-rig.has-receipt {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mx-printer-dock {
+    max-width: 340px;
+    width: 100%;
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 980px) {
+  .mx-hero-3d .mx-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mx-hero-3d .mx-pdv3d-unit,
+  .mx-pos-3d .mx-pdv3d-unit,
+  .mx-tour-stage-3d .mx-pdv3d-unit,
+  .mx-cinema-3d .mx-video-player {
+    transform: none;
+  }
+  .mx-pdv3d-status {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .mx-pdv3d-interactive-body .mx-pay-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-scene-bg,
+  .mx-pdv3d-unit,
+  .mx-hero-3d .mx-pdv3d-unit,
+  .mx-pos-3d .mx-pdv3d-unit,
+  .mx-tour-stage-3d .mx-pdv3d-unit,
+  .mx-pdv3d-glass-sheen,
+  .mx-tour-bg-layer,
+  .mx-tilt-card,
+  .mx-tilt-card:hover,
+  .mx-cinema-3d .mx-video-player,
+  .mx-cinema-3d .mx-video-player:hover {
+    transform: none;
+    transition: none;
+  }
+  .mx-pdv3d-scan-beam {
+    display: none;
+  }
+  .mx-receipt-paper,
+  .mx-pdv3d-screen-btn img,
+  .mx-hotspot-pulse,
+  .mx-cinema-card {
+    animation: none;
+  }
+}

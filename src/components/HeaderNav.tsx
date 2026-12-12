@@ -12,7 +12,8 @@ interface HeaderNavProps {
 }
 
 const NAV_ITEMS = [
-  { href: '#caixa-demo', label: 'Testar caixa' },
+  { href: '#caixa-demo', label: 'Caixa 3D' },
+  { href: '#experiencia-360', label: 'Tour 360°' },
   { href: '#percurso', label: 'Recursos' },
   { href: '#para-quem', label: 'Para sua loja' },
   { href: '#planos', label: 'Planos' },

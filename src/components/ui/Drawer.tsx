@@ -1,5 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { X } from 'lucide-react';
+import { acquireBodyScrollLock } from '../../utils/scrollLock';
 
 interface DrawerProps {
   isOpen: boolean;
@@ -12,14 +13,13 @@ interface DrawerProps {
 export function Drawer({ isOpen, onClose, title, subtitle, children }: DrawerProps) {
   useEffect(() => {
     if (!isOpen) return;
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    const releaseScroll = acquireBodyScrollLock();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = prevOverflow;
+      releaseScroll();
       window.removeEventListener('keydown', onKey);
     };
   }, [isOpen, onClose]);
