@@ -287,6 +287,13 @@ main {
   overflow: hidden;
 }
 
+.mx-pdv3d-screen-btn:focus-visible,
+.mx-pdv3d-footer .mx-stage-tab:focus-visible {
+  outline: 3px solid var(--sign);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 2px #111111;
+}
+
 .mx-pdv3d-screen-btn img {
   width: 100%;
   height: 100%;
@@ -758,17 +765,30 @@ main {
   }
 }
 
+@media (max-width: 560px) {
+  .mx-pdv3d-interactive-body .mx-pay-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .mx-scene-bg,
   .mx-pdv3d-unit,
+  .mx-hero-3d .mx-pdv3d-unit,
+  .mx-pos-3d .mx-pdv3d-unit,
+  .mx-tour-stage-3d .mx-pdv3d-unit,
   .mx-pdv3d-glass-sheen,
   .mx-tour-bg-layer,
   .mx-tilt-card,
-  .mx-cinema-3d .mx-video-player {
+  .mx-tilt-card:hover,
+  .mx-cinema-3d .mx-video-player,
+  .mx-cinema-3d .mx-video-player:hover {
     transform: none;
     transition: none;
   }
-  .mx-pdv3d-scan-beam,
+  .mx-pdv3d-scan-beam {
+    display: none;
+  }
   .mx-receipt-paper,
   .mx-pdv3d-screen-btn img {
     animation: none;

@@ -1,6 +1,7 @@
 // Testes do motor de câmera 3D e mapeamento de cenários do percurso. Rodar: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   clampUnit,
   computeScrollProgress,
@@ -46,3 +47,18 @@ test('resolveTourScene mapeia todas as 8 etapas do percurso para seus cenários'
   assert.equal(resolveTourScene('fechamento').src, 'img/cena-escritorio-dono.webp');
   assert.equal(resolveTourScene('desconhecido').src, 'img/cena-hero-balcao.webp');
 });
+
+test('CSS 3D protege reduced-motion, foco visível interno e abas de pagamento no mobile 390px', () => {
+  const css = readFileSync('src/styles/immersive3d.css', 'utf8');
+  assert.match(css, /\.mx-pdv3d-screen-btn:focus-visible/);
+  assert.match(css, /\.mx-pdv3d-interactive-body\s+\.mx-pay-tabs/);
+  const reducedBlock = css.slice(css.indexOf('prefers-reduced-motion: reduce'));
+  assert.match(reducedBlock, /\.mx-hero-3d\s+\.mx-pdv3d-unit/);
+  assert.match(reducedBlock, /\.mx-pdv3d-scan-beam\s*\{\s*display:\s*none;/);
+});
+
+test('resetSale no caixa interativo devolve foco ao teclado após fechar cupom', () => {
+  const tsx = readFileSync('src/components/InteractivePosSandbox.tsx', 'utf8');
+  assert.match(tsx, /firstProdRef\.current\?\.focus/);
+});
+

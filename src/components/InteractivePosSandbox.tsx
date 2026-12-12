@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import {
   Barcode,
   CheckCircle2,
@@ -38,6 +38,7 @@ function suggestedCashNote(total: number): number {
 
 export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxProps) {
   const cameraRef = useScrollCamera<HTMLElement>();
+  const firstProdRef = useRef<HTMLButtonElement | null>(null);
   const customerDebt = useMemo(() => parseBrNumber(demo.customerDebt), [demo.customerDebt]);
   const customerLimit = useMemo(() => parseBrNumber(demo.customerLimit), [demo.customerLimit]);
 
@@ -146,6 +147,7 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
     setCart([]);
     setSaleState('idle');
     setQuickDemoAdded(false);
+    requestAnimationFrame(() => firstProdRef.current?.focus({ preventScroll: true }));
   };
 
   const finishSale = useCallback(() => {
@@ -280,9 +282,10 @@ export function InteractivePosSandbox({ demo, contact }: InteractivePosSandboxPr
               )}
 
               <div className="mx-pos-products" role="group" aria-label="Produtos da demonstração">
-                {baseProducts.map((prod) => (
+                {baseProducts.map((prod, idx) => (
                   <button
                     key={prod.id}
+                    ref={idx === 0 ? firstProdRef : undefined}
                     type="button"
                     className="mx-pos-prod"
                     data-flash={flashedProduct === prod.name ? 'true' : 'false'}
