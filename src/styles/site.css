@@ -2086,8 +2086,8 @@
 /* ---------------------------------------------------------------- Plans (Architectural) */
 .mx-plans-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
   align-items: stretch;
 }
 
@@ -2095,12 +2095,18 @@
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   background: var(--card);
-  padding: 28px;
+  padding: 24px 22px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 22px;
   box-shadow: var(--shadow-xs);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
+}
+
+.mx-plan-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
 }
 
 .mx-plan-card.is-featured {
@@ -2127,7 +2133,7 @@
 .mx-plan-top {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
 }
 
 .mx-plan-head {
@@ -2135,10 +2141,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .mx-plan-head h3 {
-  font-size: 1.38rem;
+  font-size: 1.28rem;
   font-weight: 800;
 }
 
@@ -2150,29 +2157,42 @@
   border-radius: var(--r-pill);
   background: var(--sign);
   color: var(--sign-ink);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
+  white-space: nowrap;
+}
+
+.mx-plan-tag.is-subtle {
+  background: var(--surface);
+  color: var(--ink-2);
+  border: 1px solid var(--border);
 }
 
 .mx-plan-price {
   display: flex;
   align-items: baseline;
   gap: 6px;
+  flex-wrap: wrap;
+  padding-top: 4px;
 }
 
 .mx-plan-price strong {
-  font-size: 2rem;
+  font-size: clamp(1.75rem, 2.2vw, 2.15rem);
   font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1;
 }
 
 .mx-plan-price span {
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 600;
   color: var(--ink-2);
 }
 
 .mx-plan-note {
   color: var(--ink-2);
-  font-size: 0.94rem;
+  font-size: 0.88rem;
+  line-height: 1.48;
 }
 
 .mx-divider {
@@ -2182,7 +2202,20 @@
   margin: 4px 0;
 }
 
-@media (max-width: 860px) {
+.mx-plans-footnote {
+  margin-top: 22px;
+  text-align: center;
+  font-size: 0.88rem;
+  color: var(--ink-2);
+}
+
+@media (max-width: 1120px) {
+  .mx-plans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
   .mx-plans-grid {
     grid-template-columns: minmax(0, 1fr);
   }

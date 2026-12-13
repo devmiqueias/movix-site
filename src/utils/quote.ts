@@ -10,7 +10,7 @@ export const QUOTE_LIMITS = {
 } as const;
 
 export const REGISTER_OPTIONS = ['1', '2', '3 ou mais'] as const;
-export const PLAN_OPTIONS = ['Ainda não sei', 'Mensal', 'Anual', 'Vitalícia'] as const;
+export const PLAN_OPTIONS = ['Ainda não sei', 'Trimestral', 'Semestral', 'Anual', 'Vitalícia'] as const;
 export const DEFAULT_PLAN = PLAN_OPTIONS[0];
 
 /** Opções de plano do formulário a partir dos planos do site (editáveis no painel), sem vazios nem repetidos. */

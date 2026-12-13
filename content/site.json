@@ -313,31 +313,47 @@
   "plans": {
     "eyebrow": "Planos e contratação",
     "title": "Escolha como prefere contratar o Movix",
-    "intro": "Antes de fechar, mostramos o Movix funcionando com os produtos da sua loja e conferimos se ele atende os seus equipamentos. Em todos os formatos, instalação, ativação e suporte pelo WhatsApp são realizados por nossa equipe especializada.",
+    "intro": "Antes de fechar, mostramos o Movix funcionando com os produtos da sua loja e conferimos se ele atende os seus equipamentos. Em todos os formatos, a implantação remota, ativação e suporte pelo WhatsApp já estão inclusos.",
     "items": [
       {
-        "name": "Mensal",
-        "note": "Comece pagando mês a mês, sem compromisso longo e com pouco investimento inicial.",
-        "cta": "Consultar valor mensal",
-        "message": "Quero saber os valores do Movix no plano mensal",
+        "name": "Trimestral",
+        "price": "R$ 300",
+        "period": "/ 3 meses",
+        "note": "Equivale a R$ 100/mês. Ideal para começar com investimento menor e organizar o caixa.",
+        "cta": "Escolher Trimestral",
+        "message": "Quero contratar o Movix no plano Trimestral (R$ 300)",
+        "featured": false,
+        "tag": ""
+      },
+      {
+        "name": "Semestral",
+        "price": "R$ 500",
+        "period": "/ 6 meses",
+        "note": "Equivale a R$ 83/mês — economize R$ 100 frente a dois trimestres.",
+        "cta": "Escolher Semestral",
+        "message": "Quero contratar o Movix no plano Semestral (R$ 500)",
         "featured": false,
         "tag": ""
       },
       {
         "name": "Anual",
-        "note": "Um ano de uso com condição melhor que o mensal, para quem já quer o caixa organizado.",
-        "cta": "Consultar valor anual",
-        "message": "Quero saber os valores do Movix no plano anual",
+        "price": "R$ 900",
+        "period": "/ 12 meses",
+        "note": "Equivale a R$ 75/mês — economize R$ 300 no ano com tudo incluso.",
+        "cta": "Escolher Anual",
+        "message": "Quero contratar o Movix no plano Anual (R$ 900)",
         "featured": true,
         "tag": "Melhor custo-benefício"
       },
       {
         "name": "Vitalícia",
-        "note": "Pague uma vez e use para sempre neste computador, sem mensalidade.",
-        "cta": "Consultar licença vitalícia",
-        "message": "Quero saber os valores da licença vitalícia do Movix",
+        "price": "R$ 1.500",
+        "period": "pagamento único",
+        "note": "Para 1 computador. Pague uma vez e use para sempre sem mensalidade.",
+        "cta": "Escolher Vitalícia",
+        "message": "Quero contratar a licença Vitalícia do Movix para 1 computador (R$ 1.500)",
         "featured": false,
-        "tag": ""
+        "tag": "1 computador"
       }
     ]
   },
@@ -403,7 +419,7 @@
       },
       {
         "q": "Quanto custa o Movix?",
-        "a": "Depende do formato: plano mensal, plano anual ou licença vitalícia. Preencha o pedido de orçamento nesta página e a Brantec responde no WhatsApp com os valores para a sua loja, sem compromisso."
+        "a": "Você escolhe o formato ideal para sua loja: Trimestral (R$ 300), Semestral (R$ 500), Anual (R$ 900) ou licença Vitalícia para 1 computador (R$ 1.500, pagamento único). Em todos os planos a implantação remota assistida já está inclusa; instalação presencial na região (DDD 73) é combinada à parte pelo WhatsApp."
       }
     ]
   },

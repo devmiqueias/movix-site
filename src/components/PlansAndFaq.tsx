@@ -20,32 +20,47 @@ interface PlansAndFaqProps {
   quoteSlot?: ReactNode;
 }
 
-const PLAN_FEATURES: readonly (readonly string[])[] = [
-  [
-    'Instalação, configuração e ativação pela nossa equipe',
+const PLAN_FEATURES_BY_NAME: Record<string, readonly string[]> = {
+  trimestral: [
+    'Implantação remota, configuração e ativação inclusas',
     'Base de 3.600+ produtos e fotos pronta desde o 1º dia',
-    'Atualizações novas incluídas durante toda a assinatura',
-    'Suporte direto no WhatsApp e sem multa de cancelamento',
+    'Atualizações incluídas durante os 3 meses',
+    'Suporte direto no WhatsApp com a equipe Brantec',
   ],
-  [
-    'Economia no valor anual com tudo do plano Mensal',
-    'Instalação remota e treinamento da equipe no caixa',
-    'Atualizações do Movix sem risco para vendas e licença',
+  semestral: [
+    'Implantação remota e treinamento da equipe inclusos',
+    'Economia de R$ 100 em relação ao Trimestral',
+    'Atualizações sem risco para vendas, estoque e licença',
+    'Suporte direto no WhatsApp durante os 6 meses',
+  ],
+  anual: [
+    'Implantação remota e treinamento completo inclusos',
+    'Economia de R$ 300 no ano (R$ 75/mês equivalente)',
+    'Atualizações incluídas o ano inteiro com backup diário',
     'Suporte prioritário no WhatsApp durante os 12 meses',
   ],
-  [
-    'Pagamento único: use sem mensalidade fixa obrigatória',
-    'Roda 100% offline no computador da sua loja',
-    'Backup automático diário com restauração segura',
-    'Instalação completa e ativação assistida pela Brantec',
+  vitalicia: [
+    'Pagamento único para 1 computador, sem mensalidade',
+    'Implantação remota completa e ativação assistida',
+    'Roda 100% offline com backup automático diário',
+    '12 meses de suporte no WhatsApp e atualizações inclusos',
   ],
-];
+};
 
-const FALLBACK_FEATURES = [
-  'Instalação e ativação feitas por nossa equipe',
-  'Funciona sem internet no computador da loja',
-  'Suporte direto no WhatsApp e backup automático diário',
-];
+function featuresForPlan(name: string): readonly string[] {
+  const key = name
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .trim();
+  return (
+    PLAN_FEATURES_BY_NAME[key] ?? [
+      'Implantação remota e ativação feitas por nossa equipe',
+      'Funciona 100% offline no computador da loja',
+      'Suporte direto no WhatsApp e backup automático diário',
+    ]
+  );
+}
 
 export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps) {
   const showToast = useToast();
@@ -68,16 +83,16 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
           <div className="mx-sec-head mx-sec-head-center">
             <span className="mx-kicker">
               <span className="mx-kicker-dot" aria-hidden="true" />
-              <span>{data.plans.eyebrow} · Instalação incluída</span>
+              <span>{data.plans.eyebrow} · Implantação remota inclusa</span>
             </span>
             <h2 id="t-planos">{data.plans.title}</h2>
             <p>{data.plans.intro}</p>
           </div>
 
           <div className="mx-plans-grid">
-            {data.plans.items.map((plan, idx) => {
+            {data.plans.items.map((plan) => {
               const planWaUrl = buildWhatsappUrl(data.contact.whatsapp, plan.message);
-              const bullets = PLAN_FEATURES[idx] ?? FALLBACK_FEATURES;
+              const bullets = featuresForPlan(plan.name);
               return (
                 <article
                   key={plan.name}
@@ -87,8 +102,8 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
                     <div className="mx-plan-head">
                       <h3>{plan.name}</h3>
                       {plan.tag && (
-                        <span className="mx-plan-tag">
-                          <Sparkles size={12} aria-hidden="true" />
+                        <span className={plan.featured ? 'mx-plan-tag' : 'mx-plan-tag is-subtle'}>
+                          {plan.featured && <Sparkles size={12} aria-hidden="true" />}
                           <span>{plan.tag}</span>
                         </span>
                       )}
@@ -148,6 +163,10 @@ export function PlansAndFaq({ data, onChoosePlan, quoteSlot }: PlansAndFaqProps)
               );
             })}
           </div>
+
+          <p className="mx-plans-footnote">
+            Implantação remota assistida inclusa em todos os planos. Instalação presencial na região (DDD 73) combinada à parte pelo WhatsApp.
+          </p>
         </div>
       </section>
 

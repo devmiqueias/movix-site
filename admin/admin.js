@@ -118,7 +118,7 @@ const TABS = [
   ['gallery', 'Mais telas', ''],
   ['security', 'Segurança', ''],
   ['audiences', 'Para quem', ''],
-  ['plans', 'Como contratar', 'Formatos de contratação. O site não mostra valores: cada botão leva ao pedido de orçamento com o plano já marcado.'],
+  ['plans', 'Como contratar', 'Formatos de contratação e preços exibidos nos cards do site. Cada botão leva ao pedido de orçamento com o plano já marcado.'],
   ['quote', 'Orçamento', 'Formulário que monta a mensagem e abre o WhatsApp. Nada fica guardado no site. Fotos de pessoas são ilustrativas.'],
   ['faq', 'Perguntas', 'Aparecem no Google como perguntas frequentes.'],
   ['segments', 'Páginas de busca', 'Uma página por busca do comerciante (ex.: sistema para mercadinho). Endereço só com minúsculas e hífen; Tela = âncora de uma parada do percurso (caixa, pagamento, fiado, extrato, estoque, painel, pedidos, fechamento).'],
