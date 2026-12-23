@@ -1,44 +1,14 @@
-import fallbackSiteData from '../../content/site.json';
 import type { SiteContent } from '../types/site';
 
+/** O conteúdo vem na própria página: build.mjs grava content/site.json no index.html e o Vite faz o mesmo no app.html. */
 export function getSiteContent(): SiteContent {
-  if (typeof document !== 'undefined') {
-    const el = document.getElementById('movix-site-data');
-    if (el?.textContent) {
-      try {
-        return JSON.parse(el.textContent) as SiteContent;
-      } catch {
-        // fallback to bundled JSON
-      }
-    }
-  }
-  return fallbackSiteData as unknown as SiteContent;
+  return JSON.parse(document.getElementById('movix-site-data')!.textContent!) as SiteContent;
 }
 
 export function buildWhatsappUrl(whatsapp: string, message?: string): string {
   const digits = String(whatsapp || '').replace(/\D/g, '');
   const query = message ? `?text=${encodeURIComponent(message)}` : '';
   return `https://wa.me/${digits}${query}`;
-}
-
-export function parseBrNumber(raw?: string | number): number {
-  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
-  const normalized = String(raw || '0')
-    .replace(/[^\d,.-]/g, '')
-    .replace(/\./g, '')
-    .replace(',', '.');
-  const parsed = Number(normalized);
-  return Number.isFinite(parsed) ? parsed : 0;
-}
-
-export function formatBrl(value: number): string {
-  return (
-    'R$ ' +
-    value.toLocaleString('pt-BR', {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-    })
-  );
 }
 
 export function getWebpSrcSet(img?: string): string | undefined {

@@ -2,7 +2,7 @@
 
 > Sistema PDV para mercadinho, distribuidora, depósito, conveniência e lanchonete: leitor, balança, PIX, crediário com limite, cadastro rápido, base de produtos, estoque com fotos e fechamento de caixa. Roda sem internet.
 
-Mercadinho, distribuidora, depósito, conveniência ou lanchonete. Venda com leitor, balança, PIX e crediário com limite, cadastre produtos na hora e feche o turno sem diferença. Nossa equipe instala e ensina tudo. Desenvolvido pela Brantec. Contato pelo WhatsApp (73) 97400-7373.
+Sistema de caixa para mercadinho, distribuidora, depósito, conveniência e lanchonete. Nossa equipe instala e ensina tudo. Desenvolvido pela Brantec. Contato pelo WhatsApp (73) 97400-7373.
 
 ## Páginas
 

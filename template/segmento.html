@@ -23,6 +23,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){try{if(localStorage.getItem('movix_site_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){ } })();</script>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="stylesheet" href="{{root}}assets/movix-app.css">
 <link rel="stylesheet" href="{{root}}css/segmento.css">
 <script type="application/ld+json">
 {{{seg.jsonld}}}
@@ -30,63 +32,72 @@
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="faixa">
-  <div class="largura faixa-linha">
-    <a class="marca" href="{{root}}" aria-label="{{site.name}}: página inicial">
-      <img src="{{root}}img/movix-icone.svg" width="34" height="34" alt="">
-      <span class="marca-texto">
-        <span class="marca-nome">movix</span>
-        <span class="marca-sub">by brantec</span>
-      </span>
-    </a>
-    <nav class="faixa-nav" aria-label="Principal">
-      <a href="{{root}}#caixa-demo">Testar caixa</a>
-      <a href="{{root}}#percurso">Recursos</a>
-      <a href="{{root}}#perguntas">Perguntas</a>
-      {{#lessonsLink}}<a href="{{root}}{{slug}}/">{{nav}}</a>{{/lessonsLink}}
-      <button type="button" class="tema-btn" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">◐</button>
-      <a class="botao botao-tinta" href="{{root}}#orcamento">Pedir orçamento</a>
-    </nav>
-  </div>
+<header class="topo">
+  <a href="{{root}}" class="topo-marca" aria-label="{{site.name}}, página inicial"><img src="{{root}}img/movix-icone.svg" width="34" height="34" alt=""><span>Movix</span></a>
+  <p class="topo-onde" aria-hidden="true"><b>{{seg.nav}}</b></p>
+  <nav aria-label="Navegação principal">
+    <a href="{{root}}#para-quem">Para quem é</a>
+    <a href="{{root}}#planos">Planos</a>
+    <a href="{{root}}#perguntas">Perguntas</a>
+    {{#lessonsLink}}<a href="{{root}}{{slug}}/">{{nav}}</a>{{/lessonsLink}}
+  </nav>
+  <button type="button" class="topo-icone topo-tema" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+  <a class="topo-pedir" href="{{root}}#orcamento"><span>Pedir orçamento</span></a>
+  <button type="button" class="topo-icone topo-menu" popovertarget="menu" aria-label="Abrir o menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </header>
+<div class="menu" id="menu" popover>
+  <div class="menu-miolo">
+    <div class="menu-topo"><strong>Menu</strong><button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fechar o menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a class="botao botao-amarelo" href="{{root}}#caixa-demo">Experimentar o caixa</a>
+    <h2>No site</h2>
+    <ul>
+      <li><a href="{{root}}">Página inicial</a></li>
+      <li><a href="{{root}}#para-quem">Para quem é</a></li>
+      <li><a href="{{root}}#planos">Planos</a></li>
+      <li><a href="{{root}}#perguntas">Perguntas</a></li>
+      {{#lessonsLink}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>{{/lessonsLink}}
+    </ul>
+    <div class="menu-pe"><button type="button" data-toggle-theme>Trocar o tema</button></div>
+    <a class="menu-zap" href="{{contact.link}}" rel="noopener">{{contact.phoneDisplay}}</a>
+  </div>
+</div>
 
 <main id="conteudo">
-  <nav class="largura trilha" aria-label="Você está em">
-    <a href="{{root}}">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">{{seg.nav}}</span>
-  </nav>
-
-  <section class="largura topo">
-    <div class="topo-texto">
-      <p class="rotulo">Movix · PDV 100% offline</p>
+  <section class="capa">
+    <img class="capa-foto" src="{{root}}{{seg.image}}" {{#seg.srcset}}srcset="{{seg.srcset}}" sizes="(max-width: 900px) 100vw, 58vw" {{/seg.srcset}}width="1200" height="1607" alt="{{seg.imageAlt}}" fetchpriority="high">
+    <div class="miolo">
+      <nav class="trilha" aria-label="Você está em"><a href="{{root}}">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">{{seg.nav}}</span></nav>
       <h1>{{seg.h1}}</h1>
-      <p class="lead">{{seg.lead}}</p>
-      <div class="acoes">
-        <a class="botao botao-sinal" href="{{root}}#orcamento">Pedir orçamento</a>
-        <a class="botao botao-contorno" href="{{seg.whatsapp}}" rel="noopener">Falar no WhatsApp</a>
+      <p>{{seg.lead}}</p>
+      <div class="capa-acoes">
+        <a class="botao botao-amarelo" href="{{root}}#orcamento">Pedir orçamento</a>
+        <a class="botao botao-linha" href="{{root}}#caixa-demo">Experimentar o caixa</a>
       </div>
-      <ul class="fatos">
-        {{#strip}}<li><strong>{{value}}</strong> {{label}}</li>
-        {{/strip}}
+    </div>
+  </section>
+
+  <section class="resumo" aria-label="O Movix em resumo">
+    <div class="miolo"><dl>
+      {{#strip}}<div><dt>{{value}}</dt><dd>{{label}}</dd></div>
+      {{/strip}}
+    </dl></div>
+  </section>
+
+  <section class="dores" aria-labelledby="dores">
+    <div class="miolo">
+      <h2 id="dores">{{seg.painsTitle}}</h2>
+      <ul>
+        {{#seg.pains}}<li><h3>{{title}}</h3><p>{{text}}</p></li>
+        {{/seg.pains}}
       </ul>
     </div>
-    <figure class="topo-foto">
-      <img src="{{root}}{{seg.image}}" {{#seg.srcset}}srcset="{{seg.srcset}}" sizes="(max-width: 860px) 100vw, 560px" {{/seg.srcset}}width="896" height="1120" alt="{{seg.imageAlt}}" fetchpriority="high">
-    </figure>
   </section>
 
-  <section class="largura bloco" aria-labelledby="dores">
-    <h2 id="dores">{{seg.painsTitle}}</h2>
-    <ul class="placas placas-3">
-      {{#seg.pains}}<li class="placa"><h3>{{title}}</h3><p>{{text}}</p></li>
-      {{/seg.pains}}
-    </ul>
-  </section>
-
-  <section class="largura bloco" aria-labelledby="solucao">
-    <h2 id="solucao">{{seg.featuresTitle}}</h2>
-    <div class="recursos">
-      {{#seg.features}}<article class="recurso">
-        {{#image}}<img src="{{root}}{{image}}" {{#srcset}}srcset="{{srcset}}" sizes="(max-width: 860px) 100vw, 520px" {{/srcset}}width="1440" height="900" alt="{{alt}}" loading="lazy">{{/image}}
+  <section class="solucao" aria-labelledby="solucao">
+    <div class="miolo">
+      <h2 id="solucao">{{seg.featuresTitle}}</h2>
+      {{#seg.features}}<article>
+        {{#image}}<div class="telas-foto"><img src="{{root}}{{image}}" {{#srcset}}srcset="{{srcset}}" sizes="(max-width: 900px) 94vw, 760px" {{/srcset}}width="1440" height="900" alt="{{alt}}" loading="lazy"></div>{{/image}}
         <div>
           <h3>{{title}}</h3>
           <p>{{{textHtml}}}</p>
@@ -96,57 +107,63 @@
     </div>
   </section>
 
-  <section class="largura bloco" aria-labelledby="como">
-    <h2 id="como">Como começar</h2>
-    <ol class="passos">
-      {{#quote.steps}}<li><strong>{{title}}</strong><span>{{text}}</span></li>
-      {{/quote.steps}}
-    </ol>
-    <p class="nota">{{plans.intro}}</p>
+  <section class="comecar" aria-labelledby="como">
+    <div class="miolo">
+      <div class="orcamento-topo"><h2 id="como">Como começar</h2><p>{{plans.intro}}</p></div>
+      <div class="orcamento-passos">
+        {{#quote.image}}<img src="{{root}}{{quote.image}}" width="1440" height="966" alt="{{quote.imageAlt}}" loading="lazy">{{/quote.image}}
+        <ol>
+          {{#quote.steps}}<li><h3>{{title}}</h3><p>{{text}}</p></li>
+          {{/quote.steps}}
+        </ol>
+      </div>
+    </div>
   </section>
 
-  {{#seg.faq.length}}<section class="largura bloco" aria-labelledby="perguntas">
-    <h2 id="perguntas">Perguntas sobre o Movix para {{seg.audience}}</h2>
-    <div class="perguntas">
-      {{#seg.faq}}<details{{#first}} open{{/first}}><summary>{{q}}</summary><p>{{a}}</p></details>
-      {{/seg.faq}}
+  {{#seg.faq.length}}<section class="perguntas" aria-labelledby="perguntas">
+    <div class="miolo">
+      <div class="perguntas-topo"><h2 id="perguntas">Perguntas sobre o Movix para {{seg.audience}}</h2></div>
+      <div class="perguntas-lista">
+        {{#seg.faq}}<details name="perguntas"{{#first}} open{{/first}}><summary>{{q}}<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><p>{{a}}</p></details>
+        {{/seg.faq}}
+      </div>
     </div>
   </section>{{/seg.faq.length}}
 
-  <section class="largura bloco" aria-labelledby="chamada">
-    <div class="chamada">
-      <div class="chamada-texto">
-        <h2 id="chamada">{{seg.ctaTitle}}</h2>
+  <section class="fim" aria-labelledby="chamada">
+    <div class="fim-loja" aria-hidden="true"><img src="{{root}}img/cena/fundo-noite.webp" alt="" loading="lazy" width="1376" height="768"><img src="{{root}}img/cena/balcao-noite.webp" alt="" loading="lazy" width="2752" height="1248"></div>
+    <div class="fim-porta">
+      <div class="fim-letra"><h2 id="chamada">{{seg.ctaTitle}}</h2></div>
+      <div class="fim-barra">
         <p>{{seg.ctaText}}</p>
-      </div>
-      <div class="acoes">
-        <a class="botao botao-sinal" href="{{root}}#orcamento">Pedir orçamento</a>
-        <a class="botao botao-contorno-claro" href="{{seg.whatsapp}}" rel="noopener">WhatsApp {{contact.phoneDisplay}}</a>
+        <a class="botao botao-preto" href="{{seg.whatsapp}}" rel="noopener">Falar no WhatsApp</a>
       </div>
     </div>
-  </section>
-
-  <section class="largura bloco" aria-labelledby="outros">
-    <h2 id="outros">O Movix também é para</h2>
-    <ul class="links-segmentos">
-      {{#seg.related}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>
-      {{/seg.related}}
-    </ul>
   </section>
 </main>
 
 <footer class="rodape">
-  <div class="largura">
-    <p class="rodape-intro">{{footer.left}}</p>
-    <ul class="links-segmentos links-rodape">
-      <li><a href="{{root}}">Página inicial</a></li>
-      {{#lessonsLink}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>{{/lessonsLink}}
-      {{#segmentLinks}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>
-      {{/segmentLinks}}
-    </ul>
-    <p class="nota">{{footer.right}}</p>
+  <div class="miolo">
+    <p class="rodape-sobre">{{footer.left}}</p>
+    <nav aria-label="O Movix para cada comércio">
+      <h2>{{segments.title}}</h2>
+      <ul>
+        {{#segmentLinks}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>
+        {{/segmentLinks}}
+      </ul>
+    </nav>
+    <nav aria-label="Contato e material">
+      <h2>{{site.company}}</h2>
+      <ul>
+        <li><a href="{{root}}">Página inicial</a></li>
+        <li><a href="{{contact.link}}" rel="noopener">WhatsApp {{contact.phoneDisplay}}</a></li>
+        {{#lessonsLink}}<li><a href="{{root}}{{slug}}/">{{nav}}</a></li>{{/lessonsLink}}
+        {{#book}}<li><a href="{{root}}{{file}}" download>{{label}}</a></li>{{/book}}
+      </ul>
+    </nav>
+    <p class="rodape-creditos">{{footer.right}}</p>
   </div>
 </footer>
-<script>(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });})();</script>
+<script>(function(){document.querySelectorAll('[data-toggle-theme]').forEach(function(b){b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });});})();</script>
 </body>
 </html>

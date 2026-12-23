@@ -105,6 +105,7 @@ const LABELS = {
   slug: 'Endereço (sem espaços)', nav: 'Nome curto (links e trilha)', audience: 'Público ("Perguntas sobre o Movix para…")', h1: 'Título da página',
   painsTitle: 'Título das dores', pains: 'Dores do comerciante', featuresTitle: 'Título dos recursos', features: 'Recursos', screen: 'Tela (âncora do percurso)',
   ctaTitle: 'Título da chamada', ctaText: 'Texto da chamada', page: 'Página de busca (endereço)',
+  strip: 'Números', faq: 'Perguntas', shareImageAlt: 'Descrição da imagem ao compartilhar', instagram: 'Instagram (só o nome, sem @)', file: 'Arquivo (caminho dentro do site)',
 };
 const LIMITS = { title: 65, description: 160, shareTitle: 70, shareDescription: 200, imageAlt: 160, alt: 160 };
 const LONG = new Set(['description', 'lead', 'text', 'intro', 'note', 'a', 'shareDescription', 'keywords', 'privacy', 'ctaText']);
@@ -115,14 +116,14 @@ const TABS = [
   ['strip', 'Faixa de números', 'Quatro destaques curtos logo abaixo do topo.'],
   ['demo', 'Caixa de teste', 'A simulação interativa de venda. Unidade UN soma 1 por clique; KG soma 0,250 kg (como na balança). Preços de exemplo, com vírgula.'],
   ['tour', 'Percurso (rolagem)', 'Cada parada troca a tela na moldura enquanto a pessoa rola a página.'],
-  ['gallery', 'Mais telas', ''],
   ['security', 'Segurança', ''],
   ['audiences', 'Para quem', ''],
   ['plans', 'Como contratar', 'Formatos de contratação e preços exibidos nos cards do site. Cada botão leva ao pedido de orçamento com o plano já marcado.'],
   ['quote', 'Orçamento', 'Formulário que monta a mensagem e abre o WhatsApp. Nada fica guardado no site. Fotos de pessoas são ilustrativas.'],
   ['faq', 'Perguntas', 'Aparecem no Google como perguntas frequentes.'],
   ['segments', 'Páginas de busca', 'Uma página por busca do comerciante (ex.: sistema para mercadinho). Endereço só com minúsculas e hífen; Tela = âncora de uma parada do percurso (caixa, pagamento, fiado, extrato, estoque, painel, pedidos, fechamento).'],
-  ['final', 'Chamada final', ''],
+  ['final', 'Chamada final', 'A porta que fecha a página.'],
+  ['book', 'Apresentação em PDF', 'Arquivo oferecido para baixar no menu e no rodapé.'],
   ['footer', 'Rodapé', ''],
   ['_status', 'Publicações', ''],
 ];
@@ -275,10 +276,10 @@ $('#btn-preview').addEventListener('click', () => {
   const errs = validate(data);
   showErrors(errs);
   const files = buildSite(template, data, today(), segmentTemplate, lessonsTemplate);
-  // Base no endereço publicado: imagens e fontes vêm do site; imagens novas ainda não enviadas usam a cópia local
+  // Base no endereço publicado: imagens, fontes e estilos vêm do site; imagens novas ainda não enviadas usam a cópia local
   const site = data.site.url.endsWith('/') ? data.site.url : data.site.url + '/';
   let html = files['index.html']
-    .replace(/(src|href)="(img|fonts)\//g, `$1="${site}$2/`)
+    .replace(/(src|href)="(img|fonts|assets)\//g, `$1="${site}$2/`)
     .replace(/url\("fonts\//g, `url("${site}fonts/`);
   for (const [path, up] of uploads) html = html.split(path).join(up.url);
   $('#preview-frame').srcdoc = html;

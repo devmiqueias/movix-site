@@ -1,77 +1,61 @@
-# Site Oficial do Movix PDV
+# Site do Movix PDV
 
-Site institucional, simulador interativo do caixa e central de videoaulas do **Movix 2.18**, sistema PDV de frente de caixa 100% offline para mercadinho, distribuidora de bebidas, lanchonete, depósito, adega e conveniência — desenvolvido pela **Brantec**.
+Site público do **Movix 2.19**, sistema de caixa que roda no computador da loja, com ou sem internet. Desenvolvido pela **Brantec**.
 
-Publicado via GitHub Pages em [https://devmiqueias.github.io/movix-site/](https://devmiqueias.github.io/movix-site/).
+Publicado pelo GitHub Pages em [https://devmiqueias.github.io/movix-site/](https://devmiqueias.github.io/movix-site/).
 
-> As telas exibidas no terminal de estúdio e no percurso são capturas reais do Movix 2.18.0 numa loja de demonstração com dados fictícios.
+## O que o visitante encontra
 
----
+A página inicial é um dia de trabalho no caixa do Mercadinho Boa Praça, uma loja fictícia.
 
-## Arquitetura & Stack
+1. **A porta.** O site abre com a porta de aço da loja fechada. Rolar a página, puxar com o mouse ou tocar em "Levantar a porta" abre a loja.
+2. **O turno, das 06:50 às 20:21.** São 31 momentos em 9 paradas: abrir o caixa, vender, pesar, atacado, pedidos, crediário, sem internet, fechar e conferir o lucro. A rolagem conduz a câmera, e clicar no que está piscando faz o mesmo. O Movix que aparece no monitor funciona: dá para clicar nele e sair do roteiro.
+3. **Assumir o caixa.** O Movix de demonstração em tela cheia, com os atalhos de verdade (F1 a F10, Enter, Esc). Senha da dona na demonstração: `1234`. Nada é gravado nem enviado.
+4. **Para quem é, telas, segurança, videoaulas, planos, orçamento e perguntas.** Cada seção responde como o Movix: as teclas F trocam as telas, cinco senhas erradas bloqueiam, o orçamento escreve a mensagem do WhatsApp enquanto a pessoa preenche.
 
-O site combina uma Home interativa ultraleve em **React 19 + TypeScript + Vite** (CSS semântico puro, ~99 KB gzip total, zero WebGL/Three.js) com um gerador estático compatível com o painel **`/admin`** e com o **GitHub Pages**:
+Além dela: 8 páginas por tipo de comércio (`sistema-para-mercadinho/` e as outras) e `aprenda-a-usar/`, com as 10 videoaulas.
 
-- **Identidade visual ("Editorial Claro Flagship", inspiração Square POS / Stripe):** chão claro aquecido `#FAFAF8`, cartões brancos elevados, bordas hairline, amarelo-sinal `#FFD200` cirúrgico, bloco escuro Obsidian `#0C0C0E` para Segurança e Videoaulas, tema claro/escuro sincronizado e fonte `Overpass` hospedada localmente em `fonts/`.
-- **Hardware 3D de estúdio + coreografia de scroll:** renders de estúdio de um terminal PDV real (`img/studio-pdv-*.webp`) com telas reais do Movix 2.18 compostas em perspectiva diretamente sobre o vidro da tela, somados a um motor leve de scroll/inclinação 3D (`src/hooks/useScrollCamera.ts` + `src/utils/camera3d.ts`).
-- **Home em 7 seções:**
-  1. Hero editorial centralizado com palco 3D de estúdio (4 telas selecionáveis: `Caixa F2`, `Cadastro rápido`, `Lucro DRE`, `Estoque`) e régua de 4 provas.
-  2. Simulador interativo fiel à janela do Movix 2.18 (`#caixa-demo`) com atacado automático (6+ un), balança por kg e simulação de bip de código novo (2.18).
-  3. Percurso guiado pelas 8 telas do sistema (`#percurso`) com palco flutuante e ampliação em Lightbox.
-  4. Bento de perfis por tipo de comércio (`#para-quem`), incluindo **Lanchonete e açaiteria**.
-  5. Bloco Obsidian de segurança do banco de dados + destaque das 10 videoaulas HD (`#seguranca`).
-  6. Planos (`#planos`) e pedido de orçamento direto para WhatsApp (`#orcamento`).
-  7. FAQ hairline (`#perguntas`), CTA final Obsidian e rodapé em 3 colunas.
-- **Páginas estáticas unificadas (SEO + Videoaulas):** `aprenda-a-usar/` (10 videoaulas HD com `preload="none"` e schema `VideoObject`) e 8 páginas de segmento (`sistema-para-mercadinho/`, `sistema-para-distribuidora-de-bebidas/`, `sistema-para-deposito-de-bebidas/`, `pdv-para-conveniencia/`, `sistema-de-caixa-sem-internet/`, `caderneta-de-fiado-digital/`, `programa-de-fechamento-de-caixa/`, `sistema-para-lanchonete/`).
-- **Ponte CMS `/admin`:** `admin/render.js` gera `index.html`, as páginas estáticas, `sitemap.xml`, `robots.txt` e `llms.txt` direto de `content/site.json`.
+## Pastas
 
----
-
-## Estrutura de pastas
-
-| Caminho | Função |
+| Caminho | O que tem |
 |---|---|
-| `src/App.tsx` e `src/main.tsx` | Entrada React 19, tema claro/escuro, barra de progresso e `Lightbox`. |
-| `src/components/` | Componentes da Home (`HeaderNav`, `HeroSection`, `InteractivePosSandbox`, `InteractiveTour`, `AudienceCustomizer`, `SecurityAndVideos`, `PlansAndFaq`, `QuoteRequest`, `MovixLogo`) + primitivos em `src/components/ui/` (`Drawer`, `Lightbox`, `Toast`). |
-| `src/styles/` | `tokens.css` (paleta claro/escuro e reset) e `site.css` (estilos da Home, zero `!important`). |
-| `src/hooks/` e `src/utils/` | `useScrollCamera`, `camera3d`, `scrollLock`, formatação BRL, WhatsApp e validação de orçamento (`quote.ts`). |
-| `content/site.json` | Todo o conteúdo editável do site (também editável pelo painel `/admin`). |
-| `template/` | Moldes HTML (`index.html`, `segmento.html`, `aprenda.html`) usados por `build.mjs` e `/admin`. |
-| `css/segmento.css` | CSS unificado (claro/escuro) das páginas de segmento e de videoaulas. |
-| `assets/` | Bundle de produção gerado pelo Vite (`movix-app.js`, `movix-app.css`). |
-| `admin/` | Painel web sem servidor (`/admin`) + `render.js` compartilhado com `build.mjs`. |
-| `img/`, `videos/`, `fonts/` | Renders de estúdio (`studio-pdv-*.webp`), capturas reais do Movix 2.18 (`1440px` e `720px`), 10 videoaulas HD e fonte `Overpass` local. |
-| `tests/` | Testes automatizados (`quote.test.ts`, `segmentos.test.ts`, `aulas.test.ts`, `links.test.ts`, `scenes.test.ts`, `camera3d.test.ts`). |
+| `src/shift/` | O turno: `script.ts` (roteiro, textos e tempos), `camera.ts` (enquadramentos), `Scene.tsx` (balcão, produtos, clientes), `Shift.tsx` (rolagem e cliques), `TakeOver.tsx` (tela cheia), `sound.ts` (sons feitos no navegador). |
+| `src/movix/` | O Movix de demonstração: `data.ts` (loja, produtos, clientes), `state.ts` (regras de venda, balança, atacado, crediário e fechamento) e `Movix.tsx` (telas). |
+| `src/sections/` e `src/ui/` | Seções depois do turno, cabeçalho e celular. |
+| `src/styles/` | `tokens.css` (cores, letra, botões), `header.css`, `shift.css`, `movix.css` e `pages.css`. |
+| `content/site.json` | Todo o conteúdo editável. Também pode ser editado pelo painel `/admin`. |
+| `template/` e `css/segmento.css` | Moldes da página inicial, das páginas por comércio e das videoaulas. |
+| `admin/` | Painel `/admin` e `render.js`, que monta as páginas (usado pelo painel e pelo `build.mjs`). |
+| `assets/` | Programa e estilos gerados pelo Vite. Não editar à mão. |
+| `img/cena/` | Fotos da cena: porta, loja de dia e de noite, balcão, clientes, produtos. |
+| `img/` | Telas do Movix 2.19 (`movix-*`), fotos ilustrativas (`pessoa-*`) e a imagem de compartilhamento (`movix-og.jpg`). |
+| `apresentacao/` | Apresentação do Movix em PDF, para baixar. |
+| `tests/` | Testes das contas do caixa, do roteiro, da câmera, das páginas e das imagens. |
 
----
+## Rodar no computador
 
-## Desenvolvimento local
-
-Requer **Node.js >= 22.13** (testado em Node 24) e npm.
+Precisa de Node.js 22.13 ou mais novo.
 
 ```bash
-# Instalar dependências
 npm install
-
-# Rodar servidor de desenvolvimento com HMR
-npm run dev
-
-# Checar tipagem TypeScript
+npm run dev        # abre com atualização automática
 npm run typecheck
-
-# Rodar testes automatizados
 npm test
-
-# Build completo de produção (Vite -> assets/ + node build.mjs -> HTMLs, sitemap.xml, robots.txt, llms.txt)
-npm run build
+npm run build      # gera assets/, as páginas, sitemap.xml, robots.txt e llms.txt
 ```
 
----
+O GitHub Pages publica a pasta como ela está no `main`: depois de mudar o código, rode `npm run build` e envie também os arquivos gerados.
 
-## Editar conteúdo sem programar (`/admin`)
+## Editar textos sem programar
 
-Abra **`/admin`** no site publicado ([https://devmiqueias.github.io/movix-site/admin/](https://devmiqueias.github.io/movix-site/admin/)):
+Abra [`/admin`](https://devmiqueias.github.io/movix-site/admin/) no site publicado.
 
-1. Crie um Fine-Grained Personal Access Token no GitHub restrito a este repositório (*Contents: Read and write* e *Pages: Read-only*).
-2. Edite textos, WhatsApp, produtos do caixa de demonstração, etapas do percurso, planos, segmentos, videoaulas e SEO.
-3. **Publicar** grava `content/site.json` e regenera os HTMLs, `sitemap.xml`, `robots.txt` e `llms.txt` num único commit.
+1. Crie no GitHub um token restrito a este repositório (*Contents: Read and write* e *Pages: Read-only*).
+2. Edite textos, WhatsApp, preços do caixa livre, planos, perguntas, páginas por comércio e videoaulas.
+3. **Publicar** grava `content/site.json` e refaz as páginas num envio só.
+
+O roteiro do turno (textos da placa e ordem dos momentos) fica no código, em `src/shift/script.ts`.
+
+## Créditos
+
+A loja, as pessoas e os números são de demonstração, e as fotos são ilustrativas. Base de produtos: Open Food Facts (ODbL). Cédulas nas telas de pagamento: Wikimedia Commons, Rawlan1998 e Cerdded41 (CC BY-SA 4.0). Letra: Overpass (OFL).

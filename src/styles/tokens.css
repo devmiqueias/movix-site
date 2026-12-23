@@ -1,94 +1,40 @@
-/* Movix 2.18 — Flagship Editorial Design System (Square / Stripe Craft) */
+/* Movix 2.19: placa amarela, tinta preta e papel. As mesmas cores e a mesma letra do sistema. */
 
 :root {
   color-scheme: light;
 
-  /* Superfícies claras arquitetônicas */
-  --bg: #FAFAF8;
-  --surface: #F2F1ED;
-  --surface-hover: #EAE8E2;
-  --card: #FFFFFF;
-  --ink: #111110;
-  --ink-2: #55544E;
-  --ink-3: #828078;
-  --border: rgba(17, 17, 16, 0.09);
-  --border-strong: rgba(17, 17, 16, 0.18);
-  --rule: #111110;
+  --amarelo: #ffd200;
+  --tinta: #111111;
+  --papel: #ffffff;
+  --verde: #0b7a3e;
+  --vermelho: #b3261e;
 
-  /* Amarelo-sinal cirúrgico */
-  --sign: #FFD200;
-  --sign-hover: #EFC400;
-  --sign-ink: #111110;
-  --sign-soft: rgba(255, 210, 0, 0.16);
+  /* Página depois do turno: muda com o tema. */
+  --fundo: #ffffff;
+  --fundo-2: #f3f3ef;
+  --texto: #111111;
+  --texto-2: #55554f;
+  --traco: #d9d9d3;
+  --traco-2: #8d8d86;
 
-  /* Palco Obsidiana (usado no app Movix e no bloco de cinema) */
-  --obsidian: #0C0C0E;
-  --obsidian-surface: #16161A;
-  --obsidian-border: rgba(255, 255, 255, 0.1);
-  --obsidian-text: #F7F7F5;
-  --obsidian-muted: #A1A1AA;
-
-  /* Estados */
-  --success: #0F8A4B;
-  --success-bg: #EBF9F1;
-  --danger: #D13438;
-  --warn-bg: #FFF9DB;
-  --warn-ink: #574400;
-
-  /* Elevações sutis de estúdio */
-  --shadow-xs: 0 1px 2px rgba(17, 17, 16, 0.04);
-  --shadow-sm: 0 2px 8px rgba(17, 17, 16, 0.05), 0 1px 2px rgba(17, 17, 16, 0.03);
-  --shadow-md: 0 14px 36px rgba(17, 17, 16, 0.08), 0 2px 6px rgba(17, 17, 16, 0.04);
-  --shadow-lg: 0 28px 70px rgba(17, 17, 16, 0.14), 0 4px 14px rgba(17, 17, 16, 0.06);
-
-  /* Geometria refinada */
-  --r-xs: 6px;
-  --r-sm: 10px;
-  --r-md: 16px;
-  --r-lg: 24px;
-  --r-xl: 32px;
-  --r-pill: 999px;
-
-  --wrap: 1220px;
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font: 'Overpass', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --margem: clamp(18px, 4.4vw, 72px);
+  --largura: 1320px;
+  --topo: 60px;
+  --suave: cubic-bezier(0.22, 0.9, 0.3, 1);
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
 
-  --bg: #0B0B0D;
-  --surface: #141417;
-  --surface-hover: #1D1D22;
-  --card: #121215;
-  --ink: #F5F5F2;
-  --ink-2: #B0B0A8;
-  --ink-3: #7A7A73;
-  --border: rgba(255, 255, 255, 0.09);
-  --border-strong: rgba(255, 255, 255, 0.18);
-  --rule: #F5F5F2;
-
-  --sign: #FFD200;
-  --sign-hover: #FFDC33;
-  --sign-ink: #111110;
-  --sign-soft: rgba(255, 210, 0, 0.14);
-
-  --obsidian: #070709;
-  --obsidian-surface: #121216;
-  --obsidian-border: rgba(255, 255, 255, 0.1);
-  --obsidian-text: #F7F7F5;
-  --obsidian-muted: #A1A1AA;
-
-  --success: #4ADE80;
-  --success-bg: rgba(74, 222, 128, 0.14);
-  --danger: #F87171;
-  --warn-bg: rgba(255, 210, 0, 0.14);
-  --warn-ink: #FFE46B;
-
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 18px 44px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 32px 80px rgba(0, 0, 0, 0.6);
+  --fundo: #131313;
+  --fundo-2: #1c1c1b;
+  --texto: #f5f5f2;
+  --texto-2: #b9b9b1;
+  --traco: #353532;
+  --traco-2: #7d7d76;
+  --verde: #5fd08d;
+  --vermelho: #ff8a80;
 }
 
 *,
@@ -99,30 +45,32 @@ html[data-theme='dark'] {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--topo);
   -webkit-text-size-adjust: 100%;
-  background: var(--bg);
+  text-size-adjust: 100%;
+  background: var(--fundo);
 }
 
 body {
   margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
   font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--ink);
-  background: var(--bg);
+  font-size: 17px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
 }
 
-main {
-  overflow-x: clip;
-}
-
-img {
-  max-width: 100%;
-  height: auto;
+img,
+video,
+svg {
   display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
 }
 
 a {
@@ -140,7 +88,6 @@ textarea {
 h1,
 h2,
 h3,
-h4,
 p {
   margin: 0;
 }
@@ -148,8 +95,9 @@ p {
 h1,
 h2,
 h3 {
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
   text-wrap: balance;
 }
 
@@ -157,30 +105,96 @@ p {
   text-wrap: pretty;
 }
 
-.mx-num {
-  font-variant-numeric: tabular-nums;
-}
-
 ::selection {
-  background: var(--sign);
-  color: var(--sign-ink);
+  background: var(--amarelo);
+  color: var(--tinta);
 }
 
 :focus-visible {
-  outline: 2px solid var(--ink);
+  outline: 3px solid var(--texto);
   outline-offset: 3px;
-  border-radius: var(--r-xs);
+}
+
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.miolo {
+  width: min(var(--largura), 100% - 2 * var(--margem));
+  margin-inline: auto;
+}
+
+/* ---------- botões ---------- */
+
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 13px 24px 11px;
+  border: 2px solid transparent;
+  border-radius: 3px;
+  font-size: 1.06rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s, translate 0.18s;
+}
+
+.botao:active {
+  translate: 0 2px;
+}
+
+.botao-preto {
+  background: var(--tinta);
+  color: var(--amarelo);
+}
+
+.botao-preto:hover {
+  background: #2c2c2a;
+}
+
+.botao-amarelo {
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+.botao-amarelo:hover {
+  background: #ffe04d;
+}
+
+.botao-linha {
+  border-color: currentColor;
+  background: none;
+}
+
+.botao-linha:hover {
+  background: rgba(17, 17, 17, 0.1);
+}
+
+html[data-theme='dark'] main .botao-linha:hover {
+  background: rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms;
-    animation-iteration-count: 1;
-    transition-duration: 0.01ms;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

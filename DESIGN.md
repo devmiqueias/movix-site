@@ -1,37 +1,50 @@
-# DESIGN.md — Movix PDV Site
+# DESIGN.md: site do Movix PDV
 
-## Identidade visual ("Editorial Claro Flagship", inspiração Square POS / Stripe)
+## Ideia
 
-- **Conceito:** clareza arquitetural com chão claro aquecido (`#FAFAF8`), cartões brancos elevados com bordas hairline (`1px`), tipografia monumental de alto contraste, respiro generoso e o amarelo-sinal `#FFD200` reservado de forma cirúrgica para destaque editorial, seleção ativa e CTA principal. Um único bloco escuro intencional (`#0C0C0E`, Obsidian Studio) abriga Segurança e Videoaulas em HD.
-- **Marca Movix:** placa amarela `#FFD200` com o "M" em tinta `#111111` e o ponto quadrado (`img/movix-icone.svg`, `src/components/MovixLogo.tsx`), acompanhada por `movix / by brantec` na Home, em `aprenda-a-usar/` e nas 8 páginas de segmento.
-- **Paleta:**
-  - Claro: chão `#FAFAF8`, pedra suave `#F2F1ED`, cartão `#FFFFFF`, tinta `#0D0D0F`, texto secundário `#52525A`, bordas hairline `rgba(13, 13, 15, 0.09)`, amarelo-sinal `#FFD200`.
-  - Escuro (`html[data-theme="dark"]`, sincronizado em todas as páginas via `localStorage.movix_site_theme`): chão `#0C0C0E`, superfície `#151518`, cartão `#1A1A1F`, tinta `#F6F6F7`, amarelo-sinal `#FFD200`.
-  - Sucesso: `#0E8A50` (claro) / `#4ADE80` (escuro).
-- **Geometria:** raios contemporâneos consistentes (`10px`–`32px` em superfícies e `999px` em pílulas/CTAs) com sombras difusas de estúdio.
-- **Tipografia:** `Overpass` variável hospedada localmente em `fonts/` (licença OFL), `tabular-nums` em preços/números e `text-wrap: balance` em títulos. Nenhuma fonte externa.
-- **Renders de estúdio 3D + telas reais do Movix 2.18:**
-  - Hardware PDV real de estúdio (`img/studio-pdv-caixa.webp`, `img/studio-pdv-rapido.webp`, `img/studio-pdv-dre.webp`, `img/studio-pdv-estoque.webp` + variantes `-720.webp`) gerado com Nano Banana em balcão arquitetural iluminado, com telas reais do **Movix 2.18.0** compostas em perspectiva supersampleada 2× diretamente sobre o vidro da tela.
-  - Capturas diretas `1440×900` e `720×450` (WebP) abertas em Lightbox com zoom 1:1.
-- **Fotos ilustrativas:** comerciantes no balcão (`img/pessoa-*.webp`) usadas nos cards Bento full-bleed de perfis e no bloco de orçamento. Nunca apresentadas como depoimento real.
+O visitante não lê sobre o caixa: ele trabalha um dia nele. A página inicial é vista pelos olhos de quem opera, atrás do balcão de um mercadinho. A porta de aço amarela é a capa, a rolagem é o relógio do turno e o Movix no monitor é o próprio sistema de demonstração, funcionando.
 
-## Coreografia 3D Leve e Interação Real
+## Regras
 
-- **Motor de scroll 3D sem WebGL (`src/hooks/useScrollCamera.ts` + `src/utils/camera3d.ts`):** escreve `--cam-p`, `--cam-x` e `--cam-y` via `IntersectionObserver` + `requestAnimationFrame` apenas quando a seção está visível, respeitando `prefers-reduced-motion: reduce` e `pointer: coarse`.
-- **Palco Hero 16:9 (`mx-studio-stage`):** abre em perspectiva 3D suave ao rolar a página e traz uma barra flutuante translúcida que alterna `Caixa (F2)`, `Cadastro rápido`, `Lucro DRE` e `Estoque` direto no visor físico do terminal PDV.
-- **Simulador real do Movix 2.18 (`#caixa-demo`):** estilizado fielmente como a janela desktop do Movix 2.18 (barra lateral escura `F1/F2/F3/F10/F6`, barra superior do leitor com simulação de bip de código novo, atacado automático 6+, itens de balança por kg, carrinho ao vivo e comprovante de venda).
+- **Uma cena só.** Porta, balcão, monitor, clientes e produtos vivem no mesmo lugar. A câmera se move; a cena não troca de cenário.
+- **Todo passo tem dois caminhos.** Rolar e clicar no alvo que pisca levam ao mesmo momento. A placa ao lado tem o botão do próximo passo e atende quem usa teclado ou leitor de tela.
+- **O número é sempre o que o Movix calcula.** Os totais da cena saem de `src/movix/state.ts`, e os testes conferem o roteiro contra essas regras.
+- **Nada inventado.** Sem depoimentos, quantidade de clientes ou comparativos. A loja, as pessoas e os valores são de demonstração, e isso está escrito no rodapé.
+- **Texto do balcão.** Frases curtas, no presente, com as palavras de quem trabalha na loja. A venda a prazo se chama Crediário.
 
-## Arquitetura de UI e CSS (leve, sem framework externo)
+## Cores
 
-- **Stack da Home:** React 19 + TypeScript + Vite + `lucide-react`, sem `Three.js` e sem bibliotecas pesadas de UI.
-- **Tokens e estilos:** `src/styles/tokens.css` (tokens claro/escuro e reset) + `src/styles/site.css` (zero `!important`).
-- **Primitivos acessíveis próprios (`src/components/ui/`):** `Drawer.tsx`, `Lightbox.tsx` (zoom 1:1, setas, Escape) e `Toast.tsx` (`role="status"` / `aria-live="polite"`), com trava de scroll por contagem de referência (`src/utils/scrollLock.ts`).
-- **7 seções na Home:**
-  1. Hero editorial centralizado + palco 3D de estúdio em 4 telas + régua silenciosa de 4 provas.
-  2. Caixa interativo (`#caixa-demo`) com visual fiel do app Movix 2.18.
-  3. Percurso editorial tela a tela (`#percurso`) preservando os 8 IDs (`caixa`, `pagamento`, `fiado`, `extrato`, `estoque`, `painel`, `pedidos`, `fechamento`).
-  4. Bento de comércios (`#para-quem`) com 5 perfis full-bleed e painel de detalhe expansível.
-  5. Bloco Obsidian (`#seguranca`) reunindo 6 pilares de segurança + vitrine das 10 videoaulas HD (`preload="none"`).
-  6. Planos (`#planos`) + Pedido de orçamento (`#orcamento`).
-  7. FAQ hairline (`#perguntas`) + CTA final Obsidian + Rodapé editorial em 3 colunas.
-- **Subpáginas estáticas (`css/segmento.css`):** `aprenda-a-usar/` e as 8 páginas de segmento mantêm tema claro/escuro sincronizado e compatibilidade integral com `/admin` e `content/site.json`.
+| Nome | Claro | Escuro |
+|---|---|---|
+| Amarelo Movix (`--amarelo`) | `#FFD200` | `#FFD200` |
+| Tinta (`--tinta`) | `#111111` | `#111111` |
+| Fundo, texto e traços | variáveis em `src/styles/tokens.css` | as mesmas, com `data-theme="dark"` |
+
+O amarelo entra em áreas grandes (cabeçalho, porta, "Como começar") ou como alvo do próximo clique. O tema fica em `localStorage.movix_site_theme` e vale em todas as páginas.
+
+## Letra
+
+Overpass, a letra das placas de estrada e do próprio Movix, servida de `fonts/`. Títulos em peso 800, espaço entre letras −0,035em; números com `tabular-nums`. O título da porta é pintado: a letra recorta uma segunda foto do mesmo aço, em preto, para mostrar relevo e desgaste.
+
+## Movimento
+
+- A porta sobe com a rolagem, com o mouse ou com o botão.
+- A câmera tem três camadas de profundidade (fundo, clientes, balcão) e responde de leve ao mouse.
+- Os produtos passam pelo leitor, o cupom sai da impressora, a noite chega aos poucos e a placa balança na troca de parada.
+- Entre a página inicial e as páginas por comércio, a foto da loja continua de uma para a outra (View Transitions).
+- Com `prefers-reduced-motion`, a câmera corta de um quadro para o outro e as animações ficam paradas.
+- Os sons (leitor, gaveta, papel, porta) são gerados no navegador e começam desligados.
+
+## Celular
+
+Em telas em pé, a cena fica em cima e o Movix embaixo, no tamanho do dedo. O monitor da cena mostra só o total.
+
+## Imagens
+
+- **Cena (`img/cena/`):** fotos geradas para o projeto, com a balança e o roteador modelados em 3D. As medidas da cena usam uma foto de 1376 × 768 como régua (`--u` é o tamanho de uma unidade em pixels).
+- **Telas (`img/movix-*`):** capturas do Movix 2.19 numa loja de demonstração, em 1440 e 720 px.
+- **Pessoas (`img/pessoa-*`):** ilustrativas, nunca apresentadas como depoimento.
+
+## Limites de peso
+
+Programa até 110 KB (gzip), cena até 1,2 MB com carregamento conforme a necessidade, telas até 180 KB cada. A primeira tela (porta e título) vem pronta no HTML, antes do programa carregar.

@@ -9,12 +9,16 @@
 <meta name="keywords" content="{{site.keywords}}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="{{site.company}}">
-<meta name="theme-color" content="#FFD200">
+<meta name="theme-color" content="#111111">
 {{#site.googleVerification}}<meta name="google-site-verification" content="{{site.googleVerification}}">
 {{/site.googleVerification}}<link rel="canonical" href="{{site.url}}">
 <link rel="icon" href="img/movix-icone.svg" type="image/svg+xml">
 <link rel="icon" href="img/favicon-32x32.png" sizes="32x32" type="image/png">
 <link rel="preload" href="fonts/overpass-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/cena/porta.webp" type="image/webp" media="(min-width: 861px) and (min-aspect-ratio: 1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/cena/porta-preta.webp" type="image/webp" media="(min-width: 861px) and (min-aspect-ratio: 1001/1000)" fetchpriority="high">
+<link rel="preload" as="image" href="img/cena/porta-m.webp" type="image/webp" media="(max-width: 860px), (max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="img/cena/porta-preta-m.webp" type="image/webp" media="(max-width: 860px), (max-aspect-ratio: 1/1)" fetchpriority="high">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{{site.name}}">
@@ -24,22 +28,24 @@
 <meta property="og:image" content="{{site.shareImageAbs}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="{{hero.imageAlt}}">
+<meta property="og:image:alt" content="{{site.shareImageAlt}}">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {{{jsonld}}}
 </script>
 <style>
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
 @font-face { font-family: "Overpass"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("fonts/overpass-latin-wght-normal.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 @font-face { font-family: "Overpass"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("fonts/overpass-latin-ext-wght-normal.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
-.ssr-fallback { max-width: 1120px; margin: 0 auto; padding: 32px 20px; font-family: "Overpass", system-ui, sans-serif; color: #111111; }
-.ssr-fallback h1 { color: #111111; font-size: 2.2rem; margin: 0 0 12px; }
-.ssr-fallback img { max-width: 100%; height: auto; border-radius: 4px; margin: 16px 0; }
-.ssr-fallback section { padding: 24px 0; border-top: 1px solid #DCDCD7; }
+.texto { padding: 64px 0; }
+.texto + .texto { padding-top: 0; }
+.texto h3 { margin-top: 26px; }
+.texto p, .texto ul, .texto ol { max-width: 42em; margin-top: 8px; }
+.texto img { width: 100%; max-width: 960px; height: auto; margin-top: 16px; }
 </style>
 <script>(function(){try{if(localStorage.getItem('movix_site_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){ } })();</script>
 <link rel="stylesheet" href="assets/movix-app.css">
@@ -48,59 +54,82 @@
 <body>
 <!-- SITE:BODY-START -->
 <div id="root">
-  <div class="ssr-fallback">
-    <header>
-      <strong>{{site.name}} · {{site.company}}</strong>
-      <h1>{{hero.titleBefore}} {{hero.titleHighlight}} {{hero.titleAfter}}</h1>
-      <p>{{hero.lead}}</p>
-      <p><a href="{{hero.link}}">{{hero.cta}}</a> — {{contact.phoneDisplay}}</p>
-      <img src="{{hero.image}}" width="1440" height="900" alt="{{hero.imageAlt}}">
-    </header>
-    <section>
-      <h2>{{tour.title}}</h2>
-      <p>{{tour.intro}}</p>
-      {{#tour.steps}}<article>
-        <h3>{{key}} · {{title}}</h3>
-        <p>{{text}}</p>
-        <ul>{{{ticksHtml}}}</ul>
-      </article>
-      {{/tour.steps}}
-    </section>
-    <section>
-      <h2>{{security.title}}</h2>
-      <p>{{security.intro}}</p>
-      {{#security.items}}<h3>{{title}}</h3><p>{{text}}</p>
-      {{/security.items}}
-    </section>
-    <section>
-      <h2>{{audiences.title}}</h2>
-      {{#audiences.items}}<h3>{{title}}</h3><p>{{text}}{{#page}} <a href="{{page}}/">Ver o Movix para {{title}}</a>{{/page}}</p>
-      {{/audiences.items}}
-    </section>
-    <section>
-      <h2>{{plans.title}}</h2>
-      <p>{{plans.intro}}</p>
-      {{#plans.items}}<h3>{{name}}{{#tag}} ({{tag}}){{/tag}}</h3>{{#price}}<p>{{price}} {{period}}</p>{{/price}}<p>{{note}}</p><p><a href="{{link}}">{{cta}}</a></p>
-      {{/plans.items}}
-    </section>
-    {{#quote}}<section id="orcamento">
-      <h2>{{title}}</h2>
-      <p>{{intro}}</p>
-      {{#steps.length}}<ol>{{#steps}}<li><strong>{{title}}</strong> — {{text}}</li>{{/steps}}</ol>{{/steps.length}}
-      <p><a href="{{link}}">Pedir orçamento no WhatsApp</a> — {{contact.phoneDisplay}}</p>
-    </section>
-    {{/quote}}<section>
-      <h2>{{faq.title}}</h2>
-      {{#faq.items}}<h3>{{q}}</h3><p>{{a}}</p>
-      {{/faq.items}}
-    </section>
-    <footer>
-      <p>{{footer.left}}</p>
-      {{#lessonsLink}}<p><a href="{{slug}}/">{{nav}}: videoaulas do Movix</a></p>{{/lessonsLink}}
-      {{#segmentLinks.length}}<nav aria-label="O Movix para cada comércio"><ul>{{#segmentLinks}}<li><a href="{{slug}}/">{{nav}}</a></li>{{/segmentLinks}}</ul></nav>{{/segmentLinks.length}}
-      <p>{{footer.right}}</p>
-    </footer>
-  </div>
+<header class="topo" data-fase="porta">
+  <a href="#inicio" class="topo-marca" aria-label="{{site.name}}, início"><svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="14" fill="#FFD200"/><path d="M25 73 V30 L50 55 L75 30 V52" fill="none" stroke="#111111" stroke-width="11" stroke-linecap="square"/><rect x="67.5" y="64.5" width="15" height="15" fill="#111111"/></svg><span>Movix</span></a>
+  <p class="topo-onde" aria-hidden="true"></p>
+  <nav aria-label="Navegação principal"><a href="#para-quem">Para quem é</a><a href="#planos">Planos</a><a href="#perguntas">Perguntas</a>{{#lessonsLink}}<a href="{{slug}}/">{{nav}}</a>{{/lessonsLink}}</nav>
+  <span class="topo-icone topo-som" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4.702a.7.7 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.7.7 0 0 0 11 19.298z"/><path d="m16.5 14.5 5-5"/><path d="m16.5 9.5 5 5"/></svg></span>
+  <span class="topo-icone topo-tema" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg></span>
+  <a class="topo-pedir" href="#orcamento"><span>Pedir orçamento</span><span>Orçamento</span></a>
+  <span class="topo-icone topo-menu" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg></span>
+</header>
+<main>
+  <section class="turno" id="inicio" style="--total:1">
+    <div class="palco" data-fechada="true">
+      <div class="porta">
+        <div class="porta-letra"><h1>{{hero.titleBefore}} {{hero.titleHighlight}} {{hero.titleAfter}}</h1></div>
+        <div class="porta-barra">
+          <p>{{hero.lead}}</p>
+          <small aria-hidden="true">Role ou puxe para cima</small>
+          <div><a class="botao botao-preto" href="#percurso"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>Levantar a porta</a><a class="botao botao-linha" href="#orcamento">Pedir orçamento</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="resumo"><div class="miolo"><dl>
+    {{#strip}}<div><dt>{{value}}</dt><dd>{{label}}</dd></div>
+    {{/strip}}
+  </dl></div></section>
+  <section class="texto" id="percurso"><div class="miolo">
+    <h2>{{tour.title}}</h2>
+    <p>{{tour.intro}}</p>
+    {{#tour.steps}}<article>
+      <h3>{{title}}</h3>
+      <p>{{text}}</p>
+      <ul>{{{ticksHtml}}}</ul>
+      <noscript><img src="{{image}}" width="1440" height="900" alt="{{alt}}" loading="lazy"></noscript>
+    </article>
+    {{/tour.steps}}
+  </div></section>
+  <section class="texto" id="para-quem"><div class="miolo">
+    <h2>{{audiences.title}}</h2>
+    {{#audiences.items}}<h3>{{title}}</h3><p>{{text}}{{#page}} <a href="{{page}}/">Ver o Movix para {{title}}</a>{{/page}}</p>
+    {{/audiences.items}}
+  </div></section>
+  <section class="texto" id="seguranca"><div class="miolo">
+    <h2>{{security.title}}</h2>
+    <p>{{security.intro}}</p>
+    {{#security.items}}<h3>{{title}}</h3><p>{{text}}</p>
+    {{/security.items}}
+  </div></section>
+  <section class="texto" id="planos"><div class="miolo">
+    <h2>{{plans.title}}</h2>
+    <p>{{plans.intro}}</p>
+    {{#plans.items}}<h3>{{name}}{{#tag}} ({{tag}}){{/tag}}</h3>{{#price}}<p><b>{{price}}</b> {{period}}</p>{{/price}}<p>{{note}}</p><p><a href="{{link}}">{{cta}}</a></p>
+    {{/plans.items}}
+  </div></section>
+  {{#quote}}<section class="texto" id="orcamento"><div class="miolo">
+    <h2>{{title}}</h2>
+    <p>{{intro}}</p>
+    {{#steps.length}}<ol>{{#steps}}<li><b>{{title}}:</b> {{text}}</li>{{/steps}}</ol>{{/steps.length}}
+    <p><a href="{{link}}">Pedir orçamento no WhatsApp, {{contact.phoneDisplay}}</a></p>
+  </div></section>
+  {{/quote}}<section class="texto" id="perguntas"><div class="miolo">
+    <h2>{{faq.title}}</h2>
+    {{#faq.items}}<h3>{{q}}</h3><p>{{a}}</p>
+    {{/faq.items}}
+  </div></section>
+</main>
+<footer class="rodape"><div class="miolo">
+  <p class="rodape-sobre">{{footer.left}}</p>
+  {{#segmentLinks.length}}<nav aria-label="O Movix para cada comércio"><h2>{{segments.title}}</h2><ul>{{#segmentLinks}}<li><a href="{{slug}}/">{{nav}}</a></li>{{/segmentLinks}}</ul></nav>{{/segmentLinks.length}}
+  <nav aria-label="Contato e material"><h2>{{site.company}}</h2><ul>
+    <li><a href="{{contact.link}}">WhatsApp {{contact.phoneDisplay}}</a></li>
+    {{#lessonsLink}}<li><a href="{{slug}}/">{{nav}}: videoaulas do Movix</a></li>{{/lessonsLink}}
+    {{#book}}<li><a href="{{file}}" download>{{label}}</a></li>{{/book}}
+  </ul></nav>
+  <p class="rodape-creditos">{{footer.right}}</p>
+</div></footer>
 </div>
 <script id="movix-site-data" type="application/json">{{{siteJson}}}</script>
 <script type="module" src="assets/movix-app.js"></script>

@@ -47,7 +47,6 @@ export function buildView(data) {
   const srcset = (img) => webpSrcset(img);
   d.hero.srcset = srcset(d.hero.image);
   d.tour.steps.forEach((s) => { s.srcset = srcset(s.image); });
-  d.gallery.items.forEach((g, i) => { g.srcset = srcset(g.image); g.index = i; });
   if (d.demo) {
     d.demo.products.forEach((p, i) => {
       const kg = /^kg$/i.test(p.unit || '');

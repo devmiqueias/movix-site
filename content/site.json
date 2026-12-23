@@ -8,20 +8,22 @@
     "shareTitle": "Movix PDV: o caixa da sua loja não para nem quando a internet cai",
     "shareDescription": "Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. Sistema de caixa no computador da loja, instalado pela nossa equipe.",
     "shareImage": "img/movix-og.jpg",
+    "shareImageAlt": "Porta de aço amarela de uma loja, pintada com a frase: O caixa da sua loja não para nem quando a internet cai",
     "googleVerification": "",
     "company": "Brantec"
   },
   "contact": {
     "whatsapp": "5573974007373",
     "phoneDisplay": "(73) 97400-7373",
-    "message": "Quero conhecer o Movix"
+    "message": "Quero conhecer o Movix",
+    "instagram": "brantec.consultoria"
   },
   "hero": {
     "route": "PDV 100% offline para Windows",
     "titleBefore": "O caixa da sua",
     "titleHighlight": "loja",
     "titleAfter": "não para nem quando a internet cai.",
-    "lead": "Mercadinho, distribuidora, depósito, conveniência ou lanchonete. Venda com leitor, balança, PIX e crediário com limite, cadastre produtos na hora e feche o turno sem diferença. Nossa equipe instala e ensina tudo.",
+    "lead": "Sistema de caixa para mercadinho, distribuidora, depósito, conveniência e lanchonete. Nossa equipe instala e ensina tudo.",
     "cta": "Agendar demonstração",
     "ctaMessage": "Quero uma demonstração do Movix",
     "facts": [
@@ -52,18 +54,33 @@
       "label": "cada tela num atalho direto no teclado"
     },
     {
-      "value": "Backup diário",
-      "label": "automático, com cópia extra e restauração segura"
+      "value": "Cópia a cada 6 h",
+      "label": "automática, com outra guardada fora do computador"
     }
   ],
   "demo": {
     "eyebrow": "Teste agora",
-    "title": "Faça uma venda no caixa do Movix",
-    "intro": "Clique nos produtos, escolha a forma de pagamento e finalize com F9, como no balcão. É só uma simulação: nada é enviado.",
-    "customer": "Seu Zé",
-    "customerDebt": "139,47",
+    "title": "Assuma o caixa do Movix",
+    "intro": "Produtos e cliente que aparecem quando o visitante clica em \"Assumir o caixa\". É só uma simulação: nada é enviado.",
+    "customer": "Seu Zé do Bar",
+    "customerDebt": "177,76",
     "customerLimit": "300,00",
     "products": [
+      {
+        "name": "Pão Francês",
+        "price": "0,90",
+        "unit": "UN"
+      },
+      {
+        "name": "Leite Integral 1L",
+        "price": "5,79",
+        "unit": "UN"
+      },
+      {
+        "name": "Café Torrado e Moído 500g",
+        "price": "18,90",
+        "unit": "UN"
+      },
       {
         "name": "Cerveja Pilsen Lata 350ml",
         "price": "4,49",
@@ -75,22 +92,7 @@
         "unit": "UN"
       },
       {
-        "name": "Carvão Vegetal 3kg",
-        "price": "17,90",
-        "unit": "UN"
-      },
-      {
-        "name": "Refrigerante Cola 2L",
-        "price": "10,99",
-        "unit": "UN"
-      },
-      {
-        "name": "Pão Francês",
-        "price": "16,90",
-        "unit": "KG"
-      },
-      {
-        "name": "Queijo Mussarela Fatiado",
+        "name": "Queijo Coalho",
         "price": "49,90",
         "unit": "KG"
       }
@@ -98,13 +100,13 @@
   },
   "tour": {
     "eyebrow": "Percurso completo",
-    "title": "Um dia de loja no Movix, tela por tela",
-    "intro": "Role a página: cada parada mostra uma tela real do sistema, na ordem em que o caixa usa.",
+    "title": "As telas de verdade, na ponta dos dedos",
+    "intro": "Aperte uma tecla F do seu teclado ou toque nas teclas abaixo. São capturas do Movix 2.19 com dados de demonstração.",
     "steps": [
       {
         "id": "caixa",
         "key": "F2",
-        "exit": "Caixa e cadastro rápido",
+        "exit": "Caixa",
         "title": "Frente de caixa rápida, com cadastro na hora e atacado automático",
         "text": "Bipe o código de barras, digite parte do nome ou toque no produto. Se um item ainda não estiver cadastrado, o cadastro rápido no caixa consulta a base de 3.600+ produtos brasileiros, preenche o nome e já vende com autorização do administrador.",
         "ticks": [
@@ -112,13 +114,13 @@
           "**Cadastro rápido no caixa**: bipou código novo, informa preço e quantidade e o item já entra no carrinho sem travar a fila."
         ],
         "image": "img/movix-pdv-frente-de-caixa.webp",
-        "label": "Caixa (F2)",
+        "label": "Caixa",
         "alt": "Frente de caixa do Movix com catálogo de produtos, preço de atacado, carrinho de venda e total em destaque"
       },
       {
         "id": "pagamento",
         "key": "F9",
-        "exit": "Saída Pagamento",
+        "exit": "Pagamento",
         "title": "PIX, dinheiro, cartão e crediário na mesma tela",
         "text": "Escolha a forma de pagamento, digite o valor recebido e o troco aparece na hora.",
         "ticks": [
@@ -126,13 +128,13 @@
           "**Comprovante** impresso ou em PDF com os dados da sua empresa."
         ],
         "image": "img/movix-pagamento-pix-dinheiro-cartao-fiado.webp",
-        "label": "Pagamento (F9)",
+        "label": "Pagamento",
         "alt": "Tela de pagamento do sistema PDV Movix com PIX, dinheiro, débito, crédito e crediário, valor recebido e troco"
       },
       {
         "id": "fiado",
         "key": "F10",
-        "exit": "Saída Clientes",
+        "exit": "Clientes",
         "title": "Crediário sem caderneta de papel",
         "text": "Cada cliente tem limite, extrato e botão de receber. Você vê quem deve, quanto deve e desde quando.",
         "ticks": [
@@ -141,13 +143,13 @@
           "**Cobrança pelo WhatsApp** com mensagem pronta: saldo, últimas compras e a sua chave PIX."
         ],
         "image": "img/movix-clientes-fiado.webp",
-        "label": "Clientes (F10)",
+        "label": "Clientes",
         "alt": "Tela Clientes e crediário do Movix: lista de clientes com limite de crédito, saldo devedor e botões de receber e extrato"
       },
       {
         "id": "extrato",
         "key": "F10",
-        "exit": "Extrato do cliente",
+        "exit": "Extrato",
         "title": "Cada compra e cada pagamento, em ordem",
         "text": "O extrato mostra a venda de origem, quem atendeu e o saldo atualizado. Acabou a discussão no balcão.",
         "ticks": [
@@ -155,13 +157,13 @@
           "**Pagamento parcial** com observação."
         ],
         "image": "img/movix-extrato-do-fiado.webp",
-        "label": "Extrato do cliente",
+        "label": "Extrato",
         "alt": "Extrato do cliente no Movix com compras no crediário e pagamento recebido"
       },
       {
         "id": "estoque",
         "key": "F6",
-        "exit": "Estoque, fotos e ficha técnica",
+        "exit": "Estoque",
         "title": "Estoque com fotos, alertas, combos e ficha técnica",
         "text": "Saiba quanto dinheiro está parado na prateleira, a margem de cada item e o que repor hoje. Cadastre produtos com foto pelo computador, câmera ou download automático da base, e monte combos ou ficha técnica que baixam os insumos sozinhos.",
         "ticks": [
@@ -169,13 +171,13 @@
           "**Combos, ficha técnica e alertas**: controle de estoque mínimo, margem real e filtro para completar itens do cadastro rápido."
         ],
         "image": "img/movix-controle-de-estoque.webp",
-        "label": "Estoque (F6)",
+        "label": "Estoque",
         "alt": "Controle de estoque do Movix com patrimônio em estoque, margem, nível de estoque por produto e alertas de reposição"
       },
       {
         "id": "painel",
         "key": "F1",
-        "exit": "Saída Painel",
+        "exit": "Painel",
         "title": "Lucro de verdade, não só faturamento",
         "text": "Receita, custo das mercadorias e lucro do dia, da semana ou do mês, com gráficos por categoria e forma de pagamento.",
         "ticks": [
@@ -183,13 +185,13 @@
           "**Mais vendidos e mais lucrativos** do período."
         ],
         "image": "img/movix-graficos-vendas-dre.webp",
-        "label": "Dashboard (F1)",
+        "label": "Painel",
         "alt": "Dashboard do Movix com evolução do faturamento, vendas por categoria, formas de pagamento e demonstrativo de resultado (DRE)"
       },
       {
         "id": "pedidos",
         "key": "F3",
-        "exit": "Saída Pedidos",
+        "exit": "Pedidos",
         "title": "Pedidos para mesa e entrega",
         "text": "Lance o pedido da mesa ou da entrega, acompanhe o que está aberto e cobre no caixa quando o cliente pagar. Na lanchonete, o pedido ganha senha, taxa de entrega e via da cozinha.",
         "ticks": [
@@ -197,13 +199,13 @@
           "**Cobrança no caixa** com um clique, inclusive no crediário."
         ],
         "image": "img/movix-pedidos-comandas-entrega.webp",
-        "label": "Pedidos (F3)",
+        "label": "Pedidos",
         "alt": "Pedidos do Movix para mesa e entrega, com total e botão de cobrar no caixa"
       },
       {
         "id": "fechamento",
-        "key": "F2",
-        "exit": "Fechamento de caixa",
+        "key": "F8",
+        "exit": "Fechamento",
         "title": "Turno fechado sem diferença",
         "text": "Abertura com fundo de troco, sangria, suprimento e recebimentos do crediário: o sistema diz quanto dinheiro deve estar na gaveta.",
         "ticks": [
@@ -211,37 +213,15 @@
           "**Histórico de caixas** para o administrador conferir."
         ],
         "image": "img/movix-fechamento-de-caixa.webp",
-        "label": "Caixa · fechamento",
+        "label": "Fechamento",
         "alt": "Fechamento de caixa do Movix com fundo de troco, vendas por forma de pagamento, sangria e suprimento"
-      }
-    ]
-  },
-  "gallery": {
-    "eyebrow": "Todas as saídas",
-    "title": "Mais telas reais do Movix",
-    "intro": "Imagens do sistema funcionando numa loja de demonstração, sem montagem.",
-    "items": [
-      {
-        "image": "img/movix-dashboard-lucro-faturamento.webp",
-        "caption": "Painel (F1): receita, custo e lucro do período",
-        "alt": "Indicadores do Movix: receita bruta, custo das mercadorias, lucro bruto e produtos mais vendidos"
-      },
-      {
-        "image": "img/movix-movimentacoes-vendas.webp",
-        "caption": "Movimentações (F4): toda venda com lucro e forma de pagamento",
-        "alt": "Movimentações do Movix com todas as vendas, forma de pagamento, valor líquido e lucro de cada uma"
-      },
-      {
-        "image": "img/movix-pdv-frente-de-caixa.webp",
-        "caption": "Caixa (F2): produtos de balança e sem estoque sinalizados",
-        "alt": "Catálogo de produtos do PDV Movix com estoque, preço e itens vendidos por peso na balança"
       }
     ]
   },
   "security": {
     "eyebrow": "Pista segura",
     "title": "Seu caixa protegido contra erro, desconto indevido e perda de dados",
-    "intro": "Você decide o que cada funcionário pode fazer no balcão. O Movix passa por testes de invasão antes de cada versão, e as regras ficam no sistema, não só na tela.",
+    "intro": "Você decide o que cada funcionário pode fazer no balcão, e o Movix confere a permissão em cada operação.",
     "items": [
       {
         "title": "Cada um com sua senha",
@@ -260,8 +240,8 @@
         "text": "Vendas e clientes ficam na loja, sem depender de servidor de terceiros e sem internet para funcionar."
       },
       {
-        "title": "Backup automático e atualização segura",
-        "text": "Cópia diária com envio extra para pendrive, HD externo ou nuvem. Antes de atualizar o programa, o Movix faz cópia obrigatória e protege os dados da loja."
+        "title": "Cópia de segurança automática",
+        "text": "O Movix copia os dados ao abrir e a cada 6 horas e guarda as 20 últimas cópias. Outra vai para o pendrive, o HD externo ou a nuvem, e toda atualização começa com uma cópia obrigatória."
       },
       {
         "title": "Licença que sobrevive às atualizações",
@@ -329,7 +309,7 @@
         "name": "Semestral",
         "price": "R$ 500",
         "period": "/ 6 meses",
-        "note": "Equivale a R$ 83/mês — economize R$ 100 frente a dois trimestres.",
+        "note": "Equivale a R$ 83/mês. Economize R$ 100 frente a dois trimestres.",
         "cta": "Escolher Semestral",
         "message": "Quero contratar o Movix no plano Semestral (R$ 500)",
         "featured": false,
@@ -339,7 +319,7 @@
         "name": "Anual",
         "price": "R$ 900",
         "period": "/ 12 meses",
-        "note": "Equivale a R$ 75/mês — economize R$ 300 no ano com tudo incluso.",
+        "note": "Equivale a R$ 75/mês. Economize R$ 300 no ano com tudo incluso.",
         "cta": "Escolher Anual",
         "message": "Quero contratar o Movix no plano Anual (R$ 900)",
         "featured": true,
@@ -424,13 +404,13 @@
     ]
   },
   "final": {
-    "title": "Coloque o caixa, o crediário e o estoque da sua loja em ordem.",
+    "title": "Amanhã cedo, quem abre a porta é você.",
     "text": "Veja o Movix funcionando com os produtos do seu comércio antes de decidir. Fale direto com a equipe da Brantec.",
-    "cta": "Agendar demonstração no WhatsApp"
+    "cta": "Falar no WhatsApp"
   },
   "footer": {
-    "left": "Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec",
-    "right": "Telas reais do Movix com dados de demonstração. Ambientes de loja e fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL)."
+    "left": "Movix PDV: sistema de caixa, crediário e estoque para o comércio de bairro. Desenvolvido pela Brantec.",
+    "right": "A loja, as pessoas e os números desta página são de demonstração. Ambientes, produtos e fotos de pessoas: imagens ilustrativas. As telas são do Movix 2.19. Base de produtos: Open Food Facts (ODbL). Fotos das cédulas: Wikimedia Commons, Rawlan1998 e Cerdded41 (CC BY-SA 4.0)."
   },
   "quote": {
     "eyebrow": "Orçamento sem compromisso",
@@ -474,7 +454,7 @@
     "privacy": "Nada fica guardado neste site: o botão só abre o seu WhatsApp com a mensagem pronta, para você revisar e enviar à Brantec."
   },
   "segments": {
-    "title": "Páginas de busca",
+    "title": "O Movix no seu comércio",
     "items": [
       {
         "slug": "sistema-para-mercadinho",
@@ -875,7 +855,7 @@
         "eyebrow": "Fechamento de caixa",
         "h1": "Programa de fechamento de caixa: turno fechado sem diferença e lucro de verdade",
         "lead": "Faturar não é lucrar. O Movix fecha cada turno com fundo de troco, sangria, suprimento e recebimentos do crediário, diz quanto dinheiro deve estar na gaveta e mostra o lucro do dia, da semana e do mês.",
-        "image": "img/pessoa-dona-mercadinho.webp",
+        "image": "img/cena-fechamento.webp",
         "painsTitle": "Quando o caixa não bate",
         "pains": [
           {
@@ -926,7 +906,7 @@
         "ctaTitle": "Feche o caixa sem diferença",
         "ctaText": "Veja o fechamento e o painel de lucro do Movix com os números da sua loja.",
         "message": "Quero ver o fechamento de caixa do Movix",
-        "imageAlt": "Dona de mercadinho atrás do balcão passando um pacote de arroz no leitor de código de barras, com o monitor do caixa ao lado e prateleiras organizadas ao fundo"
+        "imageAlt": "Balcão de mercadinho à noite, com a loja fechada e a janela de fechamento de caixa do Movix aberta no monitor"
       },
       {
         "slug": "sistema-para-lanchonete",
@@ -1145,5 +1125,9 @@
       }
     ],
     "uploadDate": "2026-12-05"
+  },
+  "book": {
+    "file": "apresentacao/movix-pdv-apresentacao.pdf",
+    "label": "Apresentação em PDF (24 páginas, 8 MB)"
   }
 }

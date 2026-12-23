@@ -1,5 +1,6 @@
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import content from './content/site.json';
 
 function devEntryPlugin(): Plugin {
   return {
@@ -13,6 +14,10 @@ function devEntryPlugin(): Plugin {
         next();
       });
     },
+    // Mesmo conteúdo que build.mjs grava na página publicada.
+    transformIndexHtml: () => [
+      { tag: 'script', attrs: { id: 'movix-site-data', type: 'application/json' }, children: JSON.stringify(content).replace(/</g, '\\u003c'), injectTo: 'body-prepend' },
+    ],
   };
 }
 

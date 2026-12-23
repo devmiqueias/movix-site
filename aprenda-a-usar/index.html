@@ -23,6 +23,8 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <script>(function(){try{if(localStorage.getItem('movix_site_theme')==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){ } })();</script>
+<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+<link rel="stylesheet" href="../assets/movix-app.css">
 <link rel="stylesheet" href="../css/segmento.css">
 <script type="application/ld+json">
 {
@@ -209,66 +211,68 @@
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<header class="faixa">
-  <div class="largura faixa-linha">
-    <a class="marca" href="../" aria-label="Movix PDV: página inicial">
-      <img src="../img/movix-icone.svg" width="34" height="34" alt="">
-      <span class="marca-texto">
-        <span class="marca-nome">movix</span>
-        <span class="marca-sub">by brantec</span>
-      </span>
-    </a>
-    <nav class="faixa-nav" aria-label="Principal">
-      <a href="../#caixa-demo">Testar caixa</a>
-      <a href="../#percurso">Recursos</a>
-      <a href="../#perguntas">Perguntas</a>
-      <a href="../aprenda-a-usar/" aria-current="page">Aprenda a usar</a>
-      <button type="button" class="tema-btn" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro">◐</button>
-      <a class="botao botao-tinta" href="../#orcamento">Pedir orçamento</a>
-    </nav>
-  </div>
+<header class="topo">
+  <a href="../" class="topo-marca" aria-label="Movix PDV, página inicial"><img src="../img/movix-icone.svg" width="34" height="34" alt=""><span>Movix</span></a>
+  <p class="topo-onde" aria-hidden="true"><b>Aprenda a usar</b></p>
+  <nav aria-label="Navegação principal">
+    <a href="../#para-quem">Para quem é</a>
+    <a href="../#planos">Planos</a>
+    <a href="../#perguntas">Perguntas</a>
+    <a href="../aprenda-a-usar/" aria-current="page">Aprenda a usar</a>
+  </nav>
+  <button type="button" class="topo-icone topo-tema" data-toggle-theme aria-label="Alternar tema claro e escuro" title="Alternar tema claro e escuro"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg></button>
+  <a class="topo-pedir" href="../#orcamento"><span>Pedir orçamento</span></a>
+  <button type="button" class="topo-icone topo-menu" popovertarget="menu" aria-label="Abrir o menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 </header>
+<div class="menu" id="menu" popover>
+  <div class="menu-miolo">
+    <div class="menu-topo"><strong>Menu</strong><button type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Fechar o menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a class="botao botao-amarelo" href="../#caixa-demo">Experimentar o caixa</a>
+    <h2>No site</h2>
+    <ul>
+      <li><a href="../">Página inicial</a></li>
+      <li><a href="../#para-quem">Para quem é</a></li>
+      <li><a href="../#planos">Planos</a></li>
+      <li><a href="../#perguntas">Perguntas</a></li>
+      <li><a href="../aprenda-a-usar/">Aprenda a usar</a></li>
+    </ul>
+    <div class="menu-pe"><button type="button" data-toggle-theme>Trocar o tema</button></div>
+    <a class="menu-zap" href="https://wa.me/5573974007373?text=Quero%20conhecer%20o%20Movix" rel="noopener">(73) 97400-7373</a>
+  </div>
+</div>
 
 <main id="conteudo">
-  <nav class="largura trilha" aria-label="Você está em">
-    <a href="../">Início</a> <span aria-hidden="true">›</span> <span aria-current="page">Aprenda a usar</span>
-  </nav>
-
-  <section class="largura aulas-topo">
-    <p class="rotulo">Videoaulas · Movix PDV</p>
-    <h1>Aprenda a usar o Movix</h1>
-    <p class="lead">Dez aulas curtas, com as telas reais do sistema, na ordem em que o dono da loja aprende. Assista quando quiser, quantas vezes precisar, e mostre para a sua equipe.</p>
-    <ul class="fatos">
-      <li><strong>10 aulas</strong> na ordem de quem está começando</li>
-      <li><strong>9 minutos</strong> no total, cerca de 1 por aula</li>
-    </ul>
-    <nav class="aulas-indice" aria-label="Aulas">
-      <ol>
-        <li><a href="#aula-01"><span class="aulas-num">1</span>Conhecendo o Movix</a></li>
-        <li><a href="#aula-02"><span class="aulas-num">2</span>Sua empresa e sua equipe</a></li>
-        <li><a href="#aula-03"><span class="aulas-num">3</span>Cadastrando produtos</a></li>
-        <li><a href="#aula-04"><span class="aulas-num">4</span>Abrindo o caixa e fazendo a primeira venda</a></li>
-        <li><a href="#aula-05"><span class="aulas-num">5</span>Balança e etiquetas</a></li>
-        <li><a href="#aula-06"><span class="aulas-num">6</span>Segurança no caixa</a></li>
-        <li><a href="#aula-07"><span class="aulas-num">7</span>Crediário sem caderneta</a></li>
-        <li><a href="#aula-08"><span class="aulas-num">8</span>Pedidos para entrega</a></li>
-        <li><a href="#aula-09"><span class="aulas-num">9</span>Estoque, reposição e fornecedores</a></li>
-        <li><a href="#aula-10"><span class="aulas-num">10</span>Fechando o caixa e acompanhando os resultados</a></li>
-        
-      </ol>
-    </nav>
+  <section class="capa capa-aulas">
+    <div class="miolo">
+      <nav class="trilha" aria-label="Você está em"><a href="../">Início</a> <span aria-hidden="true">/</span> <span aria-current="page">Aprenda a usar</span></nav>
+      <h1>Aprenda a usar o Movix</h1>
+      <p>Dez aulas curtas, com as telas reais do sistema, na ordem em que o dono da loja aprende. Assista quando quiser, quantas vezes precisar, e mostre para a sua equipe.</p>
+      <p class="capa-conta"><b>10 aulas</b> na ordem de quem está começando, <b>9 minutos</b> no total.</p>
+      <nav aria-label="Aulas">
+        <ol>
+          <li><a href="#aula-01"><span>1</span>Conhecendo o Movix<time>1:08</time></a></li>
+          <li><a href="#aula-02"><span>2</span>Sua empresa e sua equipe<time>1:00</time></a></li>
+          <li><a href="#aula-03"><span>3</span>Cadastrando produtos<time>1:11</time></a></li>
+          <li><a href="#aula-04"><span>4</span>Abrindo o caixa e fazendo a primeira venda<time>1:02</time></a></li>
+          <li><a href="#aula-05"><span>5</span>Balança e etiquetas<time>0:52</time></a></li>
+          <li><a href="#aula-06"><span>6</span>Segurança no caixa<time>0:46</time></a></li>
+          <li><a href="#aula-07"><span>7</span>Crediário sem caderneta<time>0:59</time></a></li>
+          <li><a href="#aula-08"><span>8</span>Pedidos para entrega<time>0:34</time></a></li>
+          <li><a href="#aula-09"><span>9</span>Estoque, reposição e fornecedores<time>0:37</time></a></li>
+          <li><a href="#aula-10"><span>10</span>Fechando o caixa e acompanhando os resultados<time>1:03</time></a></li>
+          
+        </ol>
+      </nav>
+    </div>
   </section>
 
-  <section class="largura bloco aulas" aria-label="Videoaulas">
-    <article class="aula" id="aula-01" aria-labelledby="aula-01-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-01.mp4" poster="../videos/aula-01.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-01-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 1 · 1:08</p>
-        <h2 id="aula-01-titulo"><span class="visualmente-oculto">Aula 1 · </span>Conhecendo o Movix</h2>
+  <section class="licoes" aria-label="Videoaulas">
+    <article class="miolo" id="aula-01" aria-labelledby="aula-01-titulo">
+      <video src="../videos/aula-01.mp4" poster="../videos/aula-01.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-01-resumo"></video>
+      <div>
+        <h2 id="aula-01-titulo"><span class="so-leitor">Aula 1 · </span>Conhecendo o Movix</h2>
         <p id="aula-01-resumo">O que o Movix faz, o menu com as teclas F, o caixa que continua vendendo sem internet e onde pedir ajuda.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Menu e atalhos F2 a F10</li>
           <li>Funciona sem internet</li>
           <li>Ajuda e suporte</li>
@@ -276,15 +280,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-02" aria-labelledby="aula-02-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-02.mp4" poster="../videos/aula-02.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-02-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 2 · 1:00</p>
-        <h2 id="aula-02-titulo"><span class="visualmente-oculto">Aula 2 · </span>Sua empresa e sua equipe</h2>
+    <article class="miolo" id="aula-02" aria-labelledby="aula-02-titulo">
+      <video src="../videos/aula-02.mp4" poster="../videos/aula-02.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-02-resumo"></video>
+      <div>
+        <h2 id="aula-02-titulo"><span class="so-leitor">Aula 2 · </span>Sua empresa e sua equipe</h2>
         <p id="aula-02-resumo">Senha do administrador, dados da loja e chave PIX, cadastro do operador e o tema claro ou escuro.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Administrador e operador</li>
           <li>Minha Empresa e chave PIX</li>
           <li>Tema claro e escuro</li>
@@ -292,15 +293,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-03" aria-labelledby="aula-03-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-03.mp4" poster="../videos/aula-03.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-03-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 3 · 1:11</p>
-        <h2 id="aula-03-titulo"><span class="visualmente-oculto">Aula 3 · </span>Cadastrando produtos</h2>
+    <article class="miolo" id="aula-03" aria-labelledby="aula-03-titulo">
+      <video src="../videos/aula-03.mp4" poster="../videos/aula-03.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-03-resumo"></video>
+      <div>
+        <h2 id="aula-03-titulo"><span class="so-leitor">Aula 3 · </span>Cadastrando produtos</h2>
         <p id="aula-03-resumo">Produto comum, preço de atacado por quantidade, produto de balança com código PLU e produto feito na hora.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Estoque mínimo</li>
           <li>Atacado a partir de 12</li>
           <li>Balança e PLU</li>
@@ -309,15 +307,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-04" aria-labelledby="aula-04-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-04.mp4" poster="../videos/aula-04.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-04-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 4 · 1:02</p>
-        <h2 id="aula-04-titulo"><span class="visualmente-oculto">Aula 4 · </span>Abrindo o caixa e fazendo a primeira venda</h2>
+    <article class="miolo" id="aula-04" aria-labelledby="aula-04-titulo">
+      <video src="../videos/aula-04.mp4" poster="../videos/aula-04.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-04-resumo"></video>
+      <div>
+        <h2 id="aula-04-titulo"><span class="so-leitor">Aula 4 · </span>Abrindo o caixa e fazendo a primeira venda</h2>
         <p id="aula-04-resumo">Fundo de troco, bipar produtos, consultar preço com F7 e receber em PIX, dinheiro, cartão ou crediário.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Abrir o caixa com F8</li>
           <li>Bipar e buscar</li>
           <li>Troco em cédulas</li>
@@ -325,15 +320,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-05" aria-labelledby="aula-05-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-05.mp4" poster="../videos/aula-05.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-05-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 5 · 0:52</p>
-        <h2 id="aula-05-titulo"><span class="visualmente-oculto">Aula 5 · </span>Balança e etiquetas</h2>
+    <article class="miolo" id="aula-05" aria-labelledby="aula-05-titulo">
+      <video src="../videos/aula-05.mp4" poster="../videos/aula-05.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-05-resumo"></video>
+      <div>
+        <h2 id="aula-05-titulo"><span class="so-leitor">Aula 5 · </span>Balança e etiquetas</h2>
         <p id="aula-05-resumo">Configurar a balança sozinha, vender por peso, descontar o copo ou pote e ler etiquetas da balança.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Configurar automaticamente</li>
           <li>Peso estável</li>
           <li>Recipientes e etiquetas</li>
@@ -341,15 +333,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-06" aria-labelledby="aula-06-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-06.mp4" poster="../videos/aula-06.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-06-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 6 · 0:46</p>
-        <h2 id="aula-06-titulo"><span class="visualmente-oculto">Aula 6 · </span>Segurança no caixa</h2>
+    <article class="miolo" id="aula-06" aria-labelledby="aula-06-titulo">
+      <video src="../videos/aula-06.mp4" poster="../videos/aula-06.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-06-resumo"></video>
+      <div>
+        <h2 id="aula-06-titulo"><span class="so-leitor">Aula 6 · </span>Segurança no caixa</h2>
         <p id="aula-06-resumo">Desconto acima do permitido, cancelamento de venda e crediário acima do limite pedem a senha do administrador.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Senha do administrador</li>
           <li>Cancelamento devolve o estoque</li>
           <li>Tudo registrado</li>
@@ -357,15 +346,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-07" aria-labelledby="aula-07-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-07.mp4" poster="../videos/aula-07.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-07-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 7 · 0:59</p>
-        <h2 id="aula-07-titulo"><span class="visualmente-oculto">Aula 7 · </span>Crediário sem caderneta</h2>
+    <article class="miolo" id="aula-07" aria-labelledby="aula-07-titulo">
+      <video src="../videos/aula-07.mp4" poster="../videos/aula-07.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-07-resumo"></video>
+      <div>
+        <h2 id="aula-07-titulo"><span class="so-leitor">Aula 7 · </span>Crediário sem caderneta</h2>
         <p id="aula-07-resumo">Cliente com limite, venda no crediário, extrato, recebimento e cobrança pronta pelo WhatsApp.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Limite de crédito</li>
           <li>Extrato e Receber</li>
           <li>Cobrar pelo WhatsApp</li>
@@ -373,15 +359,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-08" aria-labelledby="aula-08-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-08.mp4" poster="../videos/aula-08.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-08-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 8 · 0:34</p>
-        <h2 id="aula-08-titulo"><span class="visualmente-oculto">Aula 8 · </span>Pedidos para entrega</h2>
+    <article class="miolo" id="aula-08" aria-labelledby="aula-08-titulo">
+      <video src="../videos/aula-08.mp4" poster="../videos/aula-08.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-08-resumo"></video>
+      <div>
+        <h2 id="aula-08-titulo"><span class="so-leitor">Aula 8 · </span>Pedidos para entrega</h2>
         <p id="aula-08-resumo">Lançar como pedido, acompanhar em F3, acrescentar itens e receber com o troco para o entregador.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Lançar como pedido</li>
           <li>Pedidos em F3</li>
           <li>Troco do entregador</li>
@@ -389,15 +372,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-09" aria-labelledby="aula-09-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-09.mp4" poster="../videos/aula-09.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-09-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 9 · 0:37</p>
-        <h2 id="aula-09-titulo"><span class="visualmente-oculto">Aula 9 · </span>Estoque, reposição e fornecedores</h2>
+    <article class="miolo" id="aula-09" aria-labelledby="aula-09-titulo">
+      <video src="../videos/aula-09.mp4" poster="../videos/aula-09.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-09-resumo"></video>
+      <div>
+        <h2 id="aula-09-titulo"><span class="so-leitor">Aula 9 · </span>Estoque, reposição e fornecedores</h2>
         <p id="aula-09-resumo">Ver o que está acabando, lançar a entrada de mercadoria e ter os fornecedores à mão em F5.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Estoque baixo em destaque</li>
           <li>Entrada de mercadoria</li>
           <li>Fornecedores</li>
@@ -405,15 +385,12 @@
         </ul>
       </div>
     </article>
-    <article class="aula" id="aula-10" aria-labelledby="aula-10-titulo">
-      <figure class="aula-video">
-        <video src="../videos/aula-10.mp4" poster="../videos/aula-10.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-10-resumo"></video>
-      </figure>
-      <div class="aula-texto">
-        <p class="aula-rotulo">Aula 10 · 1:03</p>
-        <h2 id="aula-10-titulo"><span class="visualmente-oculto">Aula 10 · </span>Fechando o caixa e acompanhando os resultados</h2>
+    <article class="miolo" id="aula-10" aria-labelledby="aula-10-titulo">
+      <video src="../videos/aula-10.mp4" poster="../videos/aula-10.webp" width="1280" height="720" controls preload="none" playsinline aria-describedby="aula-10-resumo"></video>
+      <div>
+        <h2 id="aula-10-titulo"><span class="so-leitor">Aula 10 · </span>Fechando o caixa e acompanhando os resultados</h2>
         <p id="aula-10-resumo">Sangria, suprimento, fechamento do turno, fechamento do dia por forma de pagamento e gráficos.</p>
-        <ul class="aula-temas">
+        <ul>
           <li>Sangria e suprimento</li>
           <li>Fechar o turno com F8</li>
           <li>Fechamento do dia e gráficos</li>
@@ -424,53 +401,47 @@
     
   </section>
 
-  <section class="largura bloco" aria-labelledby="chamada">
-    <div class="chamada">
-      <div class="chamada-texto">
-        <h2 id="chamada">Ficou alguma dúvida?</h2>
+  <section class="fim" aria-labelledby="chamada">
+    <div class="fim-loja" aria-hidden="true"><img src="../img/cena/fundo-noite.webp" alt="" loading="lazy" width="1376" height="768"><img src="../img/cena/balcao-noite.webp" alt="" loading="lazy" width="2752" height="1248"></div>
+    <div class="fim-porta">
+      <div class="fim-letra"><h2 id="chamada">Ficou alguma dúvida?</h2></div>
+      <div class="fim-barra">
         <p>Fale com a equipe da Brantec pelo WhatsApp. No próprio Movix, o botão Ajuda e suporte também reabre o guia narrado e mostra todos os atalhos.</p>
-      </div>
-      <div class="acoes">
-        <a class="botao botao-sinal" href="https://wa.me/5573974007373?text=Vi%20as%20videoaulas%20do%20Movix%20e%20tenho%20uma%20d%C3%BAvida" rel="noopener">WhatsApp (73) 97400-7373</a>
-        <a class="botao botao-contorno-claro" href="../#orcamento">Ainda não tenho o Movix</a>
+        <a class="botao botao-preto" href="https://wa.me/5573974007373?text=Vi%20as%20videoaulas%20do%20Movix%20e%20tenho%20uma%20d%C3%BAvida" rel="noopener">Falar no WhatsApp</a>
       </div>
     </div>
-  </section>
-
-  <section class="largura bloco" aria-labelledby="outros">
-    <h2 id="outros">O Movix para cada comércio</h2>
-    <ul class="links-segmentos">
-      <li><a href="../sistema-para-mercadinho/">Sistema para mercadinho</a></li>
-      <li><a href="../sistema-para-distribuidora-de-bebidas/">Sistema para distribuidora de bebidas</a></li>
-      <li><a href="../sistema-para-deposito-de-bebidas/">Sistema para depósito de bebidas e adega</a></li>
-      <li><a href="../pdv-para-conveniencia/">PDV para conveniência</a></li>
-      <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
-      <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
-      <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
-      <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
-      
-    </ul>
   </section>
 </main>
 
 <footer class="rodape">
-  <div class="largura">
-    <p class="rodape-intro">Movix PDV · sistema de caixa, crediário e estoque para o comércio de bairro · desenvolvido pela Brantec</p>
-    <ul class="links-segmentos links-rodape">
-      <li><a href="../">Página inicial</a></li>
-      <li><a href="../sistema-para-mercadinho/">Sistema para mercadinho</a></li>
-      <li><a href="../sistema-para-distribuidora-de-bebidas/">Sistema para distribuidora de bebidas</a></li>
-      <li><a href="../sistema-para-deposito-de-bebidas/">Sistema para depósito de bebidas e adega</a></li>
-      <li><a href="../pdv-para-conveniencia/">PDV para conveniência</a></li>
-      <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
-      <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
-      <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
-      <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
-      
-    </ul>
-    <p class="nota">Telas reais do Movix com dados de demonstração. Ambientes de loja e fotos de pessoas: imagens ilustrativas. Base de produtos: Open Food Facts (ODbL).</p>
+  <div class="miolo">
+    <p class="rodape-sobre">Movix PDV: sistema de caixa, crediário e estoque para o comércio de bairro. Desenvolvido pela Brantec.</p>
+    <nav aria-label="O Movix para cada comércio">
+      <h2>O Movix no seu comércio</h2>
+      <ul>
+        <li><a href="../sistema-para-mercadinho/">Sistema para mercadinho</a></li>
+        <li><a href="../sistema-para-distribuidora-de-bebidas/">Sistema para distribuidora de bebidas</a></li>
+        <li><a href="../sistema-para-deposito-de-bebidas/">Sistema para depósito de bebidas e adega</a></li>
+        <li><a href="../pdv-para-conveniencia/">PDV para conveniência</a></li>
+        <li><a href="../sistema-de-caixa-sem-internet/">Sistema de caixa sem internet</a></li>
+        <li><a href="../caderneta-de-fiado-digital/">Crediário e limite de crédito</a></li>
+        <li><a href="../programa-de-fechamento-de-caixa/">Fechamento de caixa e lucro</a></li>
+        <li><a href="../sistema-para-lanchonete/">Sistema para lanchonete e açaiteria</a></li>
+        
+      </ul>
+    </nav>
+    <nav aria-label="Contato e material">
+      <h2>Brantec</h2>
+      <ul>
+        <li><a href="../">Página inicial</a></li>
+        <li><a href="https://wa.me/5573974007373?text=Quero%20conhecer%20o%20Movix" rel="noopener">WhatsApp (73) 97400-7373</a></li>
+        <li><a href="../aprenda-a-usar/">Aprenda a usar</a></li>
+        <li><a href="../apresentacao/movix-pdv-apresentacao.pdf" download>Apresentação em PDF (24 páginas, 8 MB)</a></li>
+      </ul>
+    </nav>
+    <p class="rodape-creditos">A loja, as pessoas e os números desta página são de demonstração. Ambientes, produtos e fotos de pessoas: imagens ilustrativas. As telas são do Movix 2.19. Base de produtos: Open Food Facts (ODbL). Fotos das cédulas: Wikimedia Commons, Rawlan1998 e Cerdded41 (CC BY-SA 4.0).</p>
   </div>
 </footer>
-<script>(function(){var b=document.querySelector('[data-toggle-theme]');if(!b)return;b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });})();</script>
+<script>(function(){document.querySelectorAll('[data-toggle-theme]').forEach(function(b){b.addEventListener('click',function(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';d.setAttribute('data-theme',n);try{localStorage.setItem('movix_site_theme',n);}catch(e){ } });});})();</script>
 </body>
 </html>

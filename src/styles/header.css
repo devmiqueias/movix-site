@@ -1,0 +1,383 @@
+/* Cabeçalho, menu e a janela "Assumir o caixa". */
+
+.topo {
+  position: fixed;
+  z-index: 20;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--topo);
+  padding: 0 18px;
+  background: var(--amarelo);
+  color: var(--tinta);
+  transition: background 0.5s ease, color 0.5s ease;
+  view-transition-name: topo;
+}
+
+.topo[data-fase='porta'] {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.topo :focus-visible {
+  outline-color: currentColor;
+}
+
+.topo-marca {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.topo-marca span {
+  padding-top: 0.12em;
+  font-size: 1.44rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+
+.topo-marca svg {
+  outline: 2px solid var(--tinta);
+  outline-offset: -2px;
+  border-radius: 5px;
+}
+
+.topo-onde {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-left: 14px;
+  padding-left: 16px;
+  font-size: 1.12rem;
+  white-space: nowrap;
+}
+
+.topo-onde:not(:empty) {
+  border-left: 2px solid currentColor;
+}
+
+.topo-onde kbd {
+  padding: 5px 8px 2px;
+  border-radius: 2px;
+  background: var(--tinta);
+  color: var(--amarelo);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+}
+
+.topo-onde time {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.topo nav {
+  display: flex;
+}
+
+.topo nav a {
+  padding: 12px 11px 9px;
+  font-weight: 700;
+  text-decoration: none;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 2px;
+}
+
+.topo nav a:hover {
+  text-decoration: underline;
+}
+
+.topo-icone {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+  background: none;
+  cursor: pointer;
+}
+
+.topo-icone:hover {
+  background: rgba(127, 127, 127, 0.25);
+}
+
+.topo-pedir {
+  flex: none;
+  margin-left: 6px;
+  padding: 12px 18px 9px;
+  border-radius: 2px;
+  background: var(--tinta);
+  color: var(--amarelo);
+  font-weight: 800;
+  text-decoration: none;
+  transition: background 0.5s ease, color 0.5s ease;
+}
+
+.topo[data-fase='porta'] .topo-pedir {
+  background: var(--amarelo);
+  color: var(--tinta);
+}
+
+.topo-pedir span + span,
+.topo-menu {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .topo {
+    gap: 4px;
+    padding: 0 10px 0 14px;
+  }
+
+  .topo nav,
+  .topo-tema,
+  .topo-som {
+    display: none;
+  }
+
+  .topo-menu {
+    display: grid;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --topo: 54px;
+  }
+
+  .topo-marca span {
+    display: none;
+  }
+
+  .topo[data-fase='porta'] .topo-marca span {
+    display: inline;
+  }
+
+  .topo-onde {
+    gap: 7px;
+    margin-left: 6px;
+    padding-left: 11px;
+    font-size: 1rem;
+  }
+
+  .topo-pedir {
+    margin: 0;
+    padding: 11px 13px 8px;
+    font-size: 0.94rem;
+  }
+
+  .topo[data-fase='turno'] .topo-pedir span {
+    display: none;
+  }
+
+  .topo[data-fase='turno'] .topo-pedir span + span {
+    display: inline;
+  }
+}
+
+/* ---------- menu ---------- */
+
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+.menu {
+  width: min(400px, 100%);
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: var(--tinta);
+  color: #fff;
+}
+
+.menu[open] {
+  animation: menu 0.32s var(--suave);
+}
+
+@keyframes menu {
+  from {
+    translate: 100% 0;
+  }
+}
+
+.menu::backdrop,
+.assumir::backdrop {
+  background: rgba(10, 10, 9, 0.6);
+}
+
+.menu-miolo {
+  display: grid;
+  gap: 14px;
+  padding: 14px 20px 28px;
+}
+
+.menu-topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.3rem;
+}
+
+.menu button:not(.botao) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.menu h2 {
+  margin-top: 8px;
+  color: #b9b9b1;
+  font-size: 0.98rem;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.menu ol,
+.menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu ol {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.menu li {
+  border-bottom: 1px solid #3a3a36;
+}
+
+.menu li button,
+.menu li a {
+  width: 100%;
+}
+
+.menu ol small {
+  color: var(--amarelo);
+  font-variant-numeric: tabular-nums;
+}
+
+.menu ul a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: 1.14rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu-pe {
+  display: flex;
+  gap: 24px;
+}
+
+.menu-zap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--amarelo);
+  font-weight: 700;
+}
+
+.menu :focus-visible,
+.assumir-faixa :focus-visible {
+  outline-color: var(--amarelo);
+}
+
+/* ---------- assumir o caixa ---------- */
+
+.assumir {
+  flex-direction: column;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--tinta);
+  color: #fff;
+}
+
+.assumir[open] {
+  display: flex;
+  animation: assume 0.45s var(--suave);
+}
+
+@keyframes assume {
+  from {
+    scale: 0.55;
+    translate: 3% -4%;
+    opacity: 0;
+  }
+}
+
+.assumir-faixa {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 46px;
+  padding: 4px 8px 4px 16px;
+  font-size: 0.98rem;
+  line-height: 1.25;
+}
+
+.assumir-faixa button {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 7px 14px 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--amarelo);
+  color: var(--tinta);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.assumir-caixa {
+  display: grid;
+  flex: 1;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+@media (max-width: 860px) {
+  .assumir-faixa {
+    font-size: 0.86rem;
+  }
+
+  .assumir-mais {
+    display: none;
+  }
+}
+
+/* No celular não há teclas F: sobra espaço para o nome da parada e a hora. */
+@media (max-width: 480px) {
+  .topo-onde kbd {
+    display: none;
+  }
+}

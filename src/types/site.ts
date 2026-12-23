@@ -7,6 +7,7 @@ export interface SiteMeta {
   shareTitle: string;
   shareDescription: string;
   shareImage: string;
+  shareImageAlt?: string;
   googleVerification?: string;
   company: string;
 }
@@ -15,6 +16,8 @@ export interface SiteContact {
   whatsapp: string;
   phoneDisplay: string;
   message: string;
+  /** Usuário do Instagram, sem o @. */
+  instagram?: string;
 }
 
 export interface SiteHero {
@@ -69,12 +72,6 @@ export interface TourStep {
   ticks: string[];
   image: string;
   label: string;
-  alt: string;
-}
-
-export interface GalleryItem {
-  image: string;
-  caption: string;
   alt: string;
 }
 
@@ -143,12 +140,6 @@ export interface SiteContent {
     intro: string;
     steps: TourStep[];
   };
-  gallery: {
-    eyebrow: string;
-    title: string;
-    intro: string;
-    items: GalleryItem[];
-  };
   security: {
     eyebrow: string;
     title: string;
@@ -181,6 +172,8 @@ export interface SiteContent {
     left: string;
     right: string;
   };
+  /** Apresentação em PDF para baixar. */
+  book?: { file: string; label: string };
   segments?: {
     title: string;
     items: SegmentPage[];

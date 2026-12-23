@@ -1,222 +1,104 @@
-import { useState, useEffect, useMemo, useCallback, lazy, Suspense, Component, type ReactNode } from 'react';
-import { buildWhatsappUrl, getSiteContent } from './utils/siteData';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ToastProvider } from './components/ui/Toast';
-import { Lightbox, type LightboxMedia } from './components/ui/Lightbox';
-import { HeaderNav } from './components/HeaderNav';
-import { HeroSection } from './components/HeroSection';
-import { InteractivePosSandbox } from './components/InteractivePosSandbox';
-import { InteractiveTour } from './components/InteractiveTour';
-import { AudienceCustomizer } from './components/AudienceCustomizer';
-import { SecurityAndVideos } from './components/SecurityAndVideos';
-import { PlansAndFaq } from './components/PlansAndFaq';
+import { Closing } from './sections/Closing';
+import { Plans } from './sections/Plans';
+import { Questions } from './sections/Questions';
+import { Quote } from './sections/Quote';
+import { Lessons, Safety } from './sections/Safety';
+import { Screens } from './sections/Screens';
+import { Stores, Summary } from './sections/Stores';
+import { Shift, type ShiftHandle } from './shift/Shift';
+import { setSound } from './shift/sound';
+import { TakeOver } from './shift/TakeOver';
+import { Header } from './ui/Header';
+import { getSiteContent } from './utils/siteData';
 
-const QuoteRequest = lazy(() =>
-  import('./components/QuoteRequest').then((m) => ({ default: m.QuoteRequest })),
-);
+const THEME = 'movix_site_theme';
+const PLACE = 'movix_site_altura';
 
-class QuoteErrorBoundary extends Component<{ fallback: ReactNode; children: ReactNode }, { failed: boolean }> {
-  state = { failed: false };
-  static getDerivedStateFromError() {
-    return { failed: true };
-  }
-  componentDidCatch(error: unknown) {
-    console.warn('Formulário de orçamento indisponível:', error);
-  }
-  render() {
-    return this.state.failed ? this.props.fallback : this.props.children;
-  }
-}
-
-const QuoteFallback = () => <section id="orcamento" className="mx-section" aria-busy="true" />;
-
-function readInitialTheme(): 'light' | 'dark' {
+function savedDark(): boolean {
   try {
-    const saved = localStorage.getItem('movix_site_theme');
-    if (saved === 'dark' || saved === 'light') return saved;
+    return localStorage.getItem(THEME) === 'dark';
   } catch {
-    /* ignore */
+    return false;
   }
-  return 'light';
-}
-
-function MovixSite({
-  themeMode,
-  onToggleTheme,
-}: {
-  themeMode: 'light' | 'dark';
-  onToggleTheme: () => void;
-}) {
-  const data = useMemo(() => getSiteContent(), []);
-  const [scrollProgress, setScrollProgress] = useState(0);
-  const [simLaunchNonce, setSimLaunchNonce] = useState(0);
-
-  const launchSimulator = useCallback(() => {
-    setSimLaunchNonce((n) => n + 1);
-  }, []);
-
-  const lightboxMedia = useMemo<LightboxMedia[]>(() => {
-    const seen = new Set<string>();
-    const items: LightboxMedia[] = [];
-    const push = (src: string, alt: string, caption: string) => {
-      if (!src || seen.has(src)) return;
-      seen.add(src);
-      items.push({ src, alt, caption });
-    };
-    push(data.hero.image, data.hero.imageAlt, 'Movix · Frente de caixa (F2)');
-    push(
-      'img/movix-cadastro-rapido.webp',
-      'Cadastro rápido no caixa do Movix com nome preenchido automaticamente pela base de 3.600+ produtos',
-      'Movix · Cadastro rápido no caixa (3.600+ produtos)',
-    );
-    push(
-      'img/movix-dashboard-lucro-faturamento.webp',
-      'Painel de lucro líquido DRE e faturamento do Movix',
-      'Movix · Painel DRE e lucro real (F1)',
-    );
-    push(
-      'img/movix-controle-de-estoque.webp',
-      'Controle de estoque do Movix com fotos, margem e alertas',
-      'Movix · Estoque com fotos e ficha técnica (F6)',
-    );
-    data.tour.steps.forEach((s) => push(s.image, s.alt, `${s.label} — ${s.title}`));
-    return items;
-  }, [data]);
-
-  const [planRequest, setPlanRequest] = useState<{ plan: string; nonce: number }>();
-  const choosePlan = useCallback((plan: string) => {
-    setPlanRequest((prev) => ({ plan, nonce: (prev?.nonce ?? 0) + 1 }));
-  }, []);
-
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
-
-  const openLightboxBySrc = useCallback(
-    (src: string) => {
-      const idx = lightboxMedia.findIndex((m) => m.src === src);
-      setLightboxIndex(idx >= 0 ? idx : 0);
-      setLightboxOpen(true);
-    },
-    [lightboxMedia],
-  );
-
-  useEffect(() => {
-    let raf = 0;
-    const onScroll = () => {
-      if (raf) return;
-      raf = requestAnimationFrame(() => {
-        const doc = document.documentElement;
-        const max = doc.scrollHeight - window.innerHeight;
-        setScrollProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
-        raf = 0;
-      });
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      if (raf) cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <>
-      <div className="mx-scroll-bar" aria-hidden="true">
-        <span style={{ transform: `scaleX(${scrollProgress})` }} />
-      </div>
-
-      <HeaderNav
-        data={data}
-        themeMode={themeMode}
-        onToggleTheme={onToggleTheme}
-        onLaunchSimulator={launchSimulator}
-      />
-
-      <main>
-        <HeroSection
-          data={data}
-          onOpenLightbox={openLightboxBySrc}
-          onLaunchSimulator={launchSimulator}
-        />
-
-        {data.demo && (
-          <InteractivePosSandbox
-            demo={data.demo}
-            contact={data.contact}
-            launchNonce={simLaunchNonce}
-          />
-        )}
-
-        <InteractiveTour tour={data.tour} onOpenLightbox={openLightboxBySrc} />
-
-        <AudienceCustomizer data={data} onOpenLightbox={openLightboxBySrc} />
-
-        <SecurityAndVideos security={data.security} lessons={data.lessons} />
-
-        <PlansAndFaq
-          data={data}
-          onChoosePlan={data.quote ? choosePlan : undefined}
-          quoteSlot={
-            data.quote && (
-              <QuoteErrorBoundary
-                fallback={
-                  <section id="orcamento" className="mx-section">
-                    <div className="mx-wrap">
-                      <a
-                        className="mx-btn mx-btn-ink mx-btn-lg"
-                        href={buildWhatsappUrl(data.contact.whatsapp, data.quote.messageIntro)}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Pedir orçamento no WhatsApp {data.contact.phoneDisplay}
-                      </a>
-                    </div>
-                  </section>
-                }
-              >
-                <Suspense fallback={<QuoteFallback />}>
-                  <QuoteRequest
-                    quote={data.quote}
-                    contact={data.contact}
-                    planNames={data.plans.items.map((p) => p.name)}
-                    planRequest={planRequest}
-                  />
-                </Suspense>
-              </QuoteErrorBoundary>
-            )
-          }
-        />
-      </main>
-
-      <Lightbox
-        isOpen={lightboxOpen}
-        onClose={() => setLightboxOpen(false)}
-        media={lightboxMedia}
-        index={lightboxIndex}
-        onIndexChange={setLightboxIndex}
-      />
-    </>
-  );
 }
 
 export default function App() {
-  const [themeMode, setThemeMode] = useState<'light' | 'dark'>(readInitialTheme);
+  const data = useMemo(getSiteContent, []);
+  const shift = useRef<ShiftHandle>(null);
+  const [dark, setDark] = useState(savedDark);
+  const [sound, setSoundOn] = useState(false);
+  const [moment, setMoment] = useState(-1);
+  const [area, setArea] = useState<string | null>(null);
+  const [taken, setTaken] = useState(false);
+  const [plan, setPlan] = useState<{ plan: string; nonce: number }>();
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', themeMode);
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     try {
-      localStorage.setItem('movix_site_theme', themeMode);
+      localStorage.setItem(THEME, dark ? 'dark' : 'light');
     } catch {
-      /* ignore */
+      /* sem armazenamento, vale só nesta visita */
     }
-  }, [themeMode]);
+  }, [dark]);
 
-  const toggleTheme = useCallback(() => {
-    setThemeMode((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  // O conteúdo nasce depois da página: ao recarregar ou voltar, retoma a altura em que o visitante estava;
+  // em uma visita nova, leva ao endereço pedido (#planos, #orcamento...).
+  useEffect(() => {
+    const [visit] = performance.getEntriesByType('navigation') as PerformanceNavigationTiming[];
+    const kept = /reload|back_forward/.test(visit?.type) ? Number(sessionStorage.getItem(PLACE)) : 0;
+    if (kept) window.scrollTo({ top: kept, behavior: 'instant' });
+    else if (location.hash.length > 1) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: 'instant' });
+    const keep = () => sessionStorage.setItem(PLACE, String(Math.round(window.scrollY)));
+    window.addEventListener('pagehide', keep);
+    return () => window.removeEventListener('pagehide', keep);
   }, []);
+
+  // Nome da seção no cabeçalho, depois que o turno termina.
+  useEffect(() => {
+    const areas = [...document.querySelectorAll<HTMLElement>('[data-area]')];
+    const inView = new Set<Element>();
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) inView[e.isIntersecting ? 'add' : 'delete'](e.target);
+        setArea(([...inView].at(-1) as HTMLElement | undefined)?.dataset.area ?? null);
+      },
+      { rootMargin: '-45% 0px -54% 0px' },
+    );
+    areas.forEach((el) => watch.observe(el));
+    return () => watch.disconnect();
+  }, []);
+
+  const toggleSound = () => {
+    setSound(!sound);
+    setSoundOn(!sound);
+  };
+  const takeOver = useCallback(() => setTaken(true), []);
+  const giveBack = useCallback(() => setTaken(false), []);
+  const choosePlan = useCallback((name: string) => setPlan((p) => ({ plan: name, nonce: (p?.nonce ?? 0) + 1 })), []);
+  const planNames = useMemo(() => data.plans.items.map((p) => p.name), [data]);
+  const quote = useCallback(() => document.getElementById('orcamento')?.scrollIntoView(), []);
 
   return (
     <ToastProvider>
-      <MovixSite themeMode={themeMode} onToggleTheme={toggleTheme} />
+      <Header
+        data={data} moment={moment} area={area} dark={dark} onTheme={() => setDark(!dark)} sound={sound} onSound={toggleSound}
+        onGo={(j) => shift.current?.goTo(j)} onTakeOver={takeOver}
+      />
+      <main>
+        <Shift ref={shift} data={data} onMoment={setMoment} onTakeOver={takeOver} onQuote={quote} />
+        <Summary items={data.strip} />
+        <Stores audiences={data.audiences} />
+        <Screens tour={data.tour} />
+        <Safety security={data.security} />
+        {data.lessons && <Lessons lessons={data.lessons} />}
+        <Plans data={data} onChoose={data.quote && choosePlan} />
+        {data.quote && <Quote quote={data.quote} contact={data.contact} company={data.site.company} planNames={planNames} planRequest={plan} />}
+        <Questions faq={data.faq} contact={data.contact} />
+        <Closing data={data} />
+      </main>
+      <TakeOver data={data} open={taken} onClose={giveBack} />
     </ToastProvider>
   );
 }

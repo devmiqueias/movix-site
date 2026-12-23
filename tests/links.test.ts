@@ -1,7 +1,7 @@
-// Testes de integridade de âncoras, links e atualização 2.18 do site. Rodar: npm test
+// Testes de âncoras, links, primeira tela e conteúdo do site. Rodar: npm test
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { buildSite, validate } from '../admin/render.js';
 
 const template = readFileSync('template/index.html', 'utf8');
@@ -34,11 +34,35 @@ test('inclui Lanchonete e açaiteria em Para quem é e gera sistema-para-lanchon
   assert.doesNotMatch(visible, /\bfiado\b/i);
 });
 
-test('conteúdo 2.18 passa na validação e destaca base de produtos, cadastro rápido e fotos', () => {
+test('conteúdo passa na validação e destaca base de produtos, cadastro rápido e fotos', () => {
   const data = content();
   assert.deepEqual(validate(data), []);
   const blob = JSON.stringify(data);
   assert.match(blob, /3\.600/);
   assert.match(blob, /cadastro rápido/i);
   assert.match(blob, /ficha técnica/i);
+});
+
+test('a página inicial chega com a porta desenhada, um só H1 e âncoras que existem', () => {
+  const html = buildSite(template, content(), TODAY, segmentTemplate, lessonsTemplate)['index.html'];
+  const body = html.slice(html.indexOf('<div id="root">'), html.indexOf('<script id="movix-site-data"'));
+  assert.doesNotMatch(body, /\{\{|\}\}/);
+  assert.equal(body.match(/<h1>/g)?.length, 1);
+  assert.ok(body.indexOf('class="porta"') < body.indexOf('<h1>'), 'o título fica pintado na porta');
+  for (const [, id] of body.matchAll(/href="#([\w-]+)"/g)) assert.ok(body.includes(`id="${id}"`), `âncora #${id} sem destino`);
+});
+
+test('o texto visível de todas as páginas usa Crediário, nunca a palavra antiga', () => {
+  const files = buildSite(template, content(), TODAY, segmentTemplate, lessonsTemplate);
+  for (const [name, html] of Object.entries(files)) {
+    if (!name.endsWith('.html')) continue;
+    const visible = html.replace(/<script[\s\S]*?<\/script>|<head>[\s\S]*?<\/head>/g, '').replace(/<[^>]+>/g, ' ');
+    assert.doesNotMatch(visible, /\bfiado\b/i, name);
+  }
+});
+
+test('a apresentação em PDF e os vídeos das aulas existem', () => {
+  const data = content();
+  assert.ok(existsSync(data.book.file), `faltou ${data.book.file}`);
+  for (const lesson of data.lessons.items) for (const file of [lesson.video, lesson.poster]) assert.ok(existsSync(file), `faltou ${file}`);
 });
