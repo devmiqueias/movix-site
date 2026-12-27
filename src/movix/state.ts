@@ -1,13 +1,35 @@
 // Regras do caixa usadas na simulação do site. Funções puras: a mesma sequência de ações dá sempre a mesma tela,
 // por isso a rolagem consegue avançar e voltar o dia inteiro.
-import { CUSTOMERS, DAY, ORDERS, OWNER_PASSWORD, PRODUCTS, type Customer, type Order, type Product } from './data.ts';
+import { CUSTOMERS, DAY, ORDERS, OWNER_PASSWORD, PRODUCTS, STORE, type Customer, type Order, type Product } from './data.ts';
 
 export type Screen = 'caixa' | 'pedidos' | 'clientes' | 'estoque' | 'painel';
 export type Payment = 'pix' | 'dinheiro' | 'debito' | 'credito' | 'crediario';
+export type PosMode = 'meio' | 'destaque' | 'classico';
 
 export interface Line {
+  key: string;
   id: string;
   qty: number;
+}
+
+export interface CustomerDisplayItem {
+  key: string;
+  name: string;
+  qtyLabel: string;
+  unitPrice: number;
+  total: number;
+}
+
+export interface CustomerDisplaySnapshot {
+  mode: 'livre' | 'compra' | 'pix' | 'troco';
+  storeName: string;
+  items: CustomerDisplayItem[];
+  lastItem: CustomerDisplayItem | null;
+  itemCount: number;
+  total: number;
+  received: number;
+  change: number;
+  pixKey: string;
 }
 
 export interface SaleLine {
@@ -59,6 +81,10 @@ export interface State {
   query: string;
   cart: Line[];
   last: string | null;
+  lastKey: string | null;
+  nextLineKey: number;
+  posMode: PosMode;
+  customerDisplay: boolean;
   dialog: Dialog | null;
   auth: Auth | null;
   sales: Sale[];
@@ -77,8 +103,10 @@ export type Action =
   | { t: 'abrir' }
   | { t: 'bipar'; id: string; qty?: number }
   | { t: 'passo'; id: string; by: 1 | -1 }
-  | { t: 'tirar'; id: string }
+  | { t: 'tirar'; id: string; key?: string }
   | { t: 'limpar' }
+  | { t: 'modo-caixa'; mode: PosMode }
+  | { t: 'tela-fregues'; on?: boolean }
   | { t: 'finalizar' }
   | { t: 'forma'; method: Payment }
   | { t: 'recebido'; value: string }
@@ -193,6 +221,10 @@ export function initialState(over: Partial<State> = {}): State {
     query: '',
     cart: [],
     last: null,
+    lastKey: null,
+    nextLineKey: 1,
+    posMode: 'classico',
+    customerDisplay: false,
     dialog: null,
     auth: null,
     sales: [],
@@ -254,6 +286,7 @@ function finishSale(s: State): State {
     nextCode: s.nextCode + 1,
     cart: d.order ? s.cart : [],
     last: null,
+    lastKey: null,
     auth: null,
     dialog: { kind: 'comprovante', sale },
     notice: null,
@@ -263,11 +296,24 @@ function finishSale(s: State): State {
 function addToCart(s: State, id: string, qty: number): State {
   const item = findProduct(s, id);
   if (!item || !s.open) return s;
+  if (item.unit === 'kg') {
+    const key = `${id}#${s.nextLineKey}`;
+    return {
+      ...s,
+      cart: [...s.cart, { key, id, qty: Math.round(qty * 1000) / 1000 }],
+      last: id,
+      lastKey: key,
+      nextLineKey: s.nextLineKey + 1,
+      screen: 'caixa',
+      query: '',
+      notice: null,
+    };
+  }
   const found = s.cart.find((l) => l.id === id);
   const cart = found
     ? s.cart.map((l) => (l.id === id ? { ...l, qty: Math.round((l.qty + qty) * 1000) / 1000 } : l))
-    : [...s.cart, { id, qty }];
-  return { ...s, cart, last: id, screen: 'caixa', query: '', notice: null };
+    : [...s.cart, { key: id, id, qty }];
+  return { ...s, cart, last: id, lastKey: id, screen: 'caixa', query: '', notice: null };
 }
 
 export function reducer(s: State, a: Action): State {
@@ -289,13 +335,20 @@ export function reducer(s: State, a: Action): State {
       const line = s.cart.find((l) => l.id === a.id);
       if (!line) return s;
       const qty = line.qty + a.by;
-      if (qty <= 0) return { ...s, cart: s.cart.filter((l) => l.id !== a.id), last: null };
-      return { ...s, cart: s.cart.map((l) => (l.id === a.id ? { ...l, qty } : l)), last: a.id };
+      if (qty <= 0) return { ...s, cart: s.cart.filter((l) => l.key !== line.key), last: null, lastKey: null };
+      return { ...s, cart: s.cart.map((l) => (l.key === line.key ? { ...l, qty } : l)), last: a.id, lastKey: line.key };
     }
-    case 'tirar':
-      return { ...s, cart: s.cart.filter((l) => l.id !== a.id), last: null };
+    case 'tirar': {
+      const cart = a.key ? s.cart.filter((l) => l.key !== a.key) : s.cart.filter((l) => l.id !== a.id);
+      const lastLine = cart[cart.length - 1] ?? null;
+      return { ...s, cart, last: lastLine?.id ?? null, lastKey: lastLine?.key ?? null };
+    }
     case 'limpar':
-      return { ...s, cart: [], last: null, dialog: null, auth: null };
+      return { ...s, cart: [], last: null, lastKey: null, dialog: null, auth: null };
+    case 'modo-caixa':
+      return { ...s, posMode: a.mode };
+    case 'tela-fregues':
+      return { ...s, customerDisplay: a.on ?? !s.customerDisplay };
     case 'finalizar':
       if (!s.open) return { ...s, dialog: { kind: 'abrir', value: '150,00' } };
       if (!s.cart.length) return { ...s, notice: 'Passe ao menos um produto antes de cobrar.' };
@@ -394,3 +447,68 @@ export const categories = (s: State): { name: string; count: number }[] => {
 /** Caixa como estava às 19:55 na loja de demonstração, pronto para fechar. */
 export const closingState = (over: Partial<State> = {}): State =>
   initialState({ open: true, float: DAY.float, cash: round2(DAY.cashSales + DAY.received - DAY.withdrawn), clock: '19:55', dark: true, ...over });
+
+/** Foto pública enviada para a Tela do freguês (2º monitor): nunca expõe cliente, dívida ou limite. */
+export function customerDisplayView(s: State): CustomerDisplaySnapshot {
+  const base: CustomerDisplaySnapshot = {
+    mode: 'livre',
+    storeName: STORE.name,
+    items: [],
+    lastItem: null,
+    itemCount: 0,
+    total: 0,
+    received: 0,
+    change: 0,
+    pixKey: '',
+  };
+
+  if (s.dialog?.kind === 'comprovante' && s.dialog.sale.method === 'dinheiro' && s.dialog.sale.change > 0) {
+    return {
+      ...base,
+      mode: 'troco',
+      total: s.dialog.sale.total,
+      received: s.dialog.sale.received,
+      change: s.dialog.sale.change,
+    };
+  }
+
+  const items: CustomerDisplayItem[] = s.cart.flatMap((line) => {
+    const item = findProduct(s, line.id);
+    if (!item) return [];
+    const uPrice = unitPrice(item, line.qty);
+    return [{
+      key: line.key,
+      name: item.name,
+      qtyLabel: item.unit === 'kg' ? `${kilos(line.qty)} kg` : `${line.qty} un`,
+      unitPrice: uPrice,
+      total: lineTotal(item, line.qty),
+    }];
+  });
+  const total = chargeTotal(s);
+  const itemCount = s.cart.reduce((sum, line) => {
+    const item = findProduct(s, line.id);
+    if (!item) return sum;
+    return sum + (item.unit === 'kg' ? 1 : line.qty);
+  }, 0);
+  const lastItem = (s.lastKey ? items.find((i) => i.key === s.lastKey) : null) ?? items[items.length - 1] ?? null;
+
+  if (s.dialog?.kind === 'pagamento' && total > 0) {
+    if (s.dialog.method === 'pix') {
+      return { ...base, mode: 'pix', items, lastItem, itemCount, total, pixKey: STORE.document };
+    }
+    if (s.dialog.method === 'dinheiro') {
+      const received = parseMoney(s.dialog.received);
+      if (received >= total && received > 0) {
+        return { ...base, mode: 'troco', items, lastItem, itemCount, total, received, change: round2(received - total) };
+      }
+    }
+    // Débito, crédito, dinheiro sem valor ou crediário: mostra só a compra, sem expor dados do cliente.
+    return { ...base, mode: 'compra', items, lastItem, itemCount, total };
+  }
+
+  if (items.length > 0) {
+    return { ...base, mode: 'compra', items, lastItem, itemCount, total };
+  }
+
+  return base;
+}

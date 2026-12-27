@@ -1,13 +1,18 @@
 // "Assumir o caixa": o Movix de demonstração em tela cheia, livre, com os atalhos de teclado do sistema.
 import { useCallback, useEffect, useReducer, useRef } from 'react';
-import { X } from 'lucide-react';
+import { Monitor, X } from 'lucide-react';
 import type { SiteContent } from '../types/site';
 import { buildCatalog, buildCustomers, OWNER_PASSWORD } from '../movix/data.ts';
-import { Movix } from '../movix/Movix.tsx';
-import { initialState, reducer, visibleProducts, type Action, type Screen, type State } from '../movix/state.ts';
+import { CustomerDisplayPanel, Movix } from '../movix/Movix.tsx';
+import { initialState, reducer, visibleProducts, type Action, type PosMode, type Screen, type State } from '../movix/state.ts';
 import { play } from './sound.ts';
 
 const SCREENS: Record<string, Screen> = { F1: 'painel', F2: 'caixa', F3: 'pedidos', F6: 'estoque', F10: 'clientes' };
+const MODES: { id: PosMode; label: string }[] = [
+  { id: 'meio', label: 'Meio a meio' },
+  { id: 'destaque', label: 'Destaque' },
+  { id: 'classico', label: 'Clássico' },
+];
 const two = (n: number) => String(n).padStart(2, '0');
 const clock = () => `${two(new Date().getHours())}:${two(new Date().getMinutes())}`;
 
@@ -16,6 +21,8 @@ function start(data: SiteContent): State {
   return initialState({
     catalog: buildCatalog(data.demo),
     customers: buildCustomers(data.demo),
+    posMode: 'meio',
+    customerDisplay: false,
     dialog: { kind: 'abrir', value: '150,00' },
     clock: clock(),
     day: `${two(now.getDate())}/${two(now.getMonth() + 1)}/${now.getFullYear()}`,
@@ -107,13 +114,27 @@ export function TakeOver({ data, open, onClose }: { data: SiteContent; open: boo
     >
       {open && (
         <>
-          <p className="assumir-faixa">
-            <span><b>O caixa é seu.</b> <span className="assumir-mais">Venda, receba, feche o turno. </span>A senha da Rosa, dona da loja, é {OWNER_PASSWORD}.<span className="assumir-mais"> Nada sai deste site.</span></span>
-            <button type="button" onClick={onClose}>Devolver o caixa<X size={17} aria-hidden="true" /></button>
-          </p>
+          <div className="assumir-faixa">
+            <span><b>O caixa é seu.</b> <span className="assumir-mais">Senha da Rosa: {OWNER_PASSWORD}. Nada sai deste site.</span></span>
+            <div className="assumir-controles">
+              <div className="assumir-modos" role="group" aria-label="Aparência do Caixa">
+                {MODES.map((m) => (
+                  <button key={m.id} type="button" className="assumir-opt" aria-pressed={state.posMode === m.id} onClick={() => act({ t: 'modo-caixa', mode: m.id })}>
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+              <button type="button" className="assumir-opt assumir-fregues-btn" aria-pressed={state.customerDisplay} onClick={() => act({ t: 'tela-fregues' })}>
+                <Monitor size={15} aria-hidden="true" />
+                <span>Tela do freguês</span>
+              </button>
+              <button type="button" className="assumir-sair" onClick={onClose}>Devolver o caixa<X size={17} aria-hidden="true" /></button>
+            </div>
+          </div>
           {/* Clique de mouse (detail > 0) devolve o foco à busca; quem navega pelo teclado fica onde está. */}
-          <div className="assumir-caixa" onClick={(ev) => ev.detail > 0 && !(ev.target as HTMLElement).closest('input') && !latest.current.dialog && focusField()}>
+          <div className={`assumir-caixa${state.customerDisplay ? ' tem-fregues' : ''}`} onClick={(ev) => ev.detail > 0 && !(ev.target as HTMLElement).closest('input') && !latest.current.dialog && focusField()}>
             <Movix state={state} act={act} layout="cheia" />
+            {state.customerDisplay && <CustomerDisplayPanel state={state} />}
           </div>
         </>
       )}

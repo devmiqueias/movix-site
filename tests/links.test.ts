@@ -34,13 +34,16 @@ test('inclui Lanchonete e açaiteria em Para quem é e gera sistema-para-lanchon
   assert.doesNotMatch(visible, /\bfiado\b/i);
 });
 
-test('conteúdo passa na validação e destaca base de produtos, cadastro rápido e fotos', () => {
+test('conteúdo passa na validação e destaca base de produtos, cadastro rápido, modos do caixa e tela do freguês', () => {
   const data = content();
   assert.deepEqual(validate(data), []);
   const blob = JSON.stringify(data);
   assert.match(blob, /3\.600/);
   assert.match(blob, /cadastro rápido/i);
   assert.match(blob, /ficha técnica/i);
+  assert.match(blob, /Meio a meio/i);
+  assert.match(blob, /Tela do freguês/i);
+  assert.ok(data.tour.steps.some((s: { id: string; image: string }) => s.id === 'fregues' && s.image === 'img/movix-tela-do-fregues.webp'));
 });
 
 test('a página inicial chega com a porta desenhada, um só H1 e âncoras que existem', () => {

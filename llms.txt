@@ -1,6 +1,6 @@
 # Movix PDV
 
-> Sistema PDV para mercadinho, distribuidora, depósito, conveniência e lanchonete: leitor, balança, PIX, crediário com limite, cadastro rápido, base de produtos, estoque com fotos e fechamento de caixa. Roda sem internet.
+> Sistema PDV para mercadinho, distribuidora, depósito, conveniência e lanchonete: leitor, balança automática, modos do caixa, tela do freguês opcional, PIX, crediário com limite, cadastro rápido, base de produtos, estoque com fotos e fechamento de caixa. Roda sem internet.
 
 Sistema de caixa para mercadinho, distribuidora, depósito, conveniência e lanchonete. Nossa equipe instala e ensina tudo. Desenvolvido pela Brantec. Contato pelo WhatsApp (73) 97400-7373.
 
@@ -29,7 +29,15 @@ Sim. O Movix é instalado no Windows do computador da loja e guarda os dados nel
 
 ### Funciona com balança e leitor de código de barras?
 
-Sim. O leitor funciona como teclado e a balança é lida pela porta serial, com o botão "Configurar automaticamente". Produtos por quilo também entram pela etiqueta da balança, e peso digitado à mão pelo operador pede a senha do administrador. Informe o modelo da sua balança no pedido de orçamento.
+Sim. O leitor funciona com o cursor em qualquer lugar da tela, e a balança no cabo tem a opção "Achar e configurar a balança sozinho", que encontra e reencontra o cabo mesmo se trocar de porta USB. Produtos por quilo também entram pelas etiquetas de fábrica sem configuração manual, cada pesagem sai numa linha separada no carrinho e no cupom, e peso digitado à mão pelo operador pede a senha do administrador.
+
+### O Movix tem tela para o cliente acompanhar a compra (segundo monitor)?
+
+Sim, e é opcional. A Tela do freguês vem desligada por padrão e o administrador liga por computador em Aparência do Caixa. Com um segundo monitor conectado, ela abre sozinha acompanhando a venda em tempo real (Caixa livre, Confira sua compra, Pagamento no PIX com a chave da loja e Confira seu troco) e nunca exibe nome de cliente, crediário, limite, estoque ou custo.
+
+### Dá para mudar o tamanho das letras ou o visual do Caixa?
+
+Sim. O administrador escolhe dentro do próprio Movix entre três modos de Caixa, sem perder a venda em andamento: Meio a meio (letras grandes e total bem visível ao lado dos produtos), Venda em destaque (lista ocupando a tela inteira) e Clássico.
 
 ### Imprime comprovante na impressora de cupom?
 
@@ -57,7 +65,7 @@ Sim. Cada pessoa entra com usuário e senha, e o caixa é aberto e fechado por t
 
 ### Como são a instalação e o treinamento?
 
-A instalação e a ativação são realizadas por nossa equipe especializada, no computador da loja. No primeiro acesso, a Cami apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe.
+A instalação e a ativação são realizadas por nossa equipe especializada com um assistente que prepara o computador da loja (incluindo o driver oficial do cabo da balança e a opção de abrir o Movix quando o Windows liga). No primeiro acesso, a Cami apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe.
 
 ### E se eu precisar de ajuda depois?
 
@@ -65,7 +73,7 @@ O suporte é direto com a Brantec pelo WhatsApp. Dentro do Movix, o menu Ajuda e
 
 ### Meus dados ficam seguros?
 
-Os dados ficam no seu computador, com backup automático e cópia extra para a pasta que você escolher: pendrive, HD externo ou a pasta da sua nuvem. Cada pessoa entra com a própria senha e a tela bloqueia sozinha quando o caixa fica parado.
+Os dados ficam no seu computador, com proteção contra queda de energia, backup automático antes de toda atualização e cópia extra para a pasta que você escolher: pendrive, HD externo ou a pasta da sua nuvem. Cada pessoa entra com a própria senha e a tela bloqueia sozinha quando o caixa fica parado.
 
 ### E se eu trocar de computador ou formatar?
 

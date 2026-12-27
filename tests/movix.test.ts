@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { buildCatalog, buildCustomers, DAY, OWNER_PASSWORD, PRODUCTS } from '../src/movix/data.ts';
 import {
-  cartTotal, changeParts, closingState, creditAfter, expectedCash, initialState, kilos, lineTotal, money, netWeight,
+  cartTotal, changeParts, closingState, creditAfter, customerDisplayView, expectedCash, initialState, kilos, lineTotal, money, netWeight,
   orderTotal, parseMoney, reducer, replay, visibleProducts, type Action,
 } from '../src/movix/state.ts';
 
@@ -108,4 +108,57 @@ test('a busca ignora acento e o painel do site muda preço, produto e cliente do
   assert.equal(catalog.length, PRODUCTS.length + 1);
   const people = buildCustomers({ customer: 'Seu Zé do Bar', customerDebt: '200,00', customerLimit: '350,00' });
   assert.deepEqual([people.find((c) => c.id === 'seu-ze')?.debt, people.find((c) => c.id === 'seu-ze')?.limit], [200, 350]);
+});
+
+test('cada pesagem entra numa linha separada e remover uma bandeja mantém a outra', () => {
+  let s = replay(initialState(), [
+    ...open,
+    { t: 'pesar', id: 'queijo', gross: 0.418 }, { t: 'bandeja', on: true }, { t: 'lancar' },
+    { t: 'pesar', id: 'queijo', gross: 0.338 }, { t: 'bandeja', on: true }, { t: 'lancar' },
+  ]);
+  assert.equal(s.cart.length, 2);
+  assert.notEqual(s.cart[0].key, s.cart[1].key);
+  assert.equal(kilos(s.cart[0].qty), '0,400');
+  assert.equal(kilos(s.cart[1].qty), '0,320');
+  assert.equal(cartTotal(s), 35.93);
+  s = reducer(s, { t: 'tirar', id: 'queijo', key: s.cart[0].key });
+  assert.equal(s.cart.length, 1);
+  assert.equal(kilos(s.cart[0].qty), '0,320');
+});
+
+test('modos do caixa trocam sem perder a venda em andamento', () => {
+  let s = replay(initialState({ posMode: 'meio' }), [...open, { t: 'bipar', id: 'cafe' }]);
+  s = reducer(s, { t: 'modo-caixa', mode: 'destaque' });
+  assert.equal(s.posMode, 'destaque');
+  assert.equal(s.cart.length, 1);
+  s = reducer(s, { t: 'modo-caixa', mode: 'classico' });
+  assert.equal(s.posMode, 'classico');
+  assert.equal(cartTotal(s), 18.9);
+});
+
+test('tela do freguês é opcional, acompanha compra, PIX e troco e nunca vaza crediário', () => {
+  let s = initialState({ open: true });
+  assert.equal(s.customerDisplay, false);
+  assert.equal(customerDisplayView(s).mode, 'livre');
+
+  s = replay(s, [{ t: 'tela-fregues', on: true }, { t: 'bipar', id: 'cafe' }, { t: 'bipar', id: 'pao', qty: 6 }]);
+  assert.equal(s.customerDisplay, true);
+  const compra = customerDisplayView(s);
+  assert.equal(compra.mode, 'compra');
+  assert.equal(compra.items.length, 2);
+  assert.equal(compra.total, 24.3);
+
+  const pix = customerDisplayView(replay(s, [{ t: 'finalizar' }, { t: 'forma', method: 'pix' }]));
+  assert.equal(pix.mode, 'pix');
+  assert.equal(pix.total, 24.3);
+  assert.ok(pix.pixKey);
+
+  const troco = customerDisplayView(replay(s, [{ t: 'finalizar' }, { t: 'recebido', value: '50' }]));
+  assert.equal(troco.mode, 'troco');
+  assert.equal(troco.received, 50);
+  assert.equal(troco.change, 25.7);
+
+  const crediario = customerDisplayView(replay(s, [{ t: 'finalizar' }, { t: 'cliente', id: 'lucia' }]));
+  assert.equal(crediario.mode, 'compra');
+  assert.doesNotMatch(JSON.stringify(crediario), /Lúcia|crediário|limite|dívida/i);
 });

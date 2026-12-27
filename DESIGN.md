@@ -42,7 +42,7 @@ Em telas em pé, a cena fica em cima e o Movix embaixo, no tamanho do dedo. O mo
 ## Imagens
 
 - **Cena (`img/cena/`):** fotos geradas para o projeto, com a balança e o roteador modelados em 3D. As medidas da cena usam uma foto de 1376 × 768 como régua (`--u` é o tamanho de uma unidade em pixels).
-- **Telas (`img/movix-*`):** capturas do Movix 2.19 numa loja de demonstração, em 1440 e 720 px.
+- **Telas (`img/movix-*`):** capturas do Movix 2.23 numa loja de demonstração, em 1440 e 720 px.
 - **Pessoas (`img/pessoa-*`):** ilustrativas, nunca apresentadas como depoimento.
 
 ## Limites de peso

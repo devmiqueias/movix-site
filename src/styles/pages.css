@@ -217,7 +217,7 @@ main {
 
 .teclado {
   display: grid;
-  grid-template-columns: repeat(8, 1fr);
+  grid-template-columns: repeat(9, 1fr);
   gap: 10px;
   margin: clamp(30px, 4vw, 52px) 0 26px;
   padding: 12px;
@@ -1205,7 +1205,7 @@ main > section.fim h2 {
   }
 
   .teclado {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
   }
 
   .seguranca > .miolo {

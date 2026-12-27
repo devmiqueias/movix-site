@@ -180,7 +180,7 @@ export const STOPS: Stop[] = [
     ],
   },
   {
-    id: 'atacado', key: 'F2', label: 'Atacado', time: '10:20', start: working('10:20', 961, { cart: [{ id: 'queijo', qty: 0.4 }] }),
+    id: 'atacado', key: 'F2', label: 'Atacado', time: '10:20', start: working('10:20', 961, { cart: [{ key: 'queijo#0', id: 'queijo', qty: 0.4 }] }),
     scene: { front: 'chapeu' },
     beats: [
       {
@@ -223,7 +223,7 @@ export const STOPS: Stop[] = [
   },
   {
     id: 'crediario', key: 'F10', label: 'Crediário', time: '15:40',
-    start: working('15:40', 975, { cart: [{ id: 'arroz', qty: 1 }, { id: 'cafe', qty: 1 }, { id: 'leite', qty: 2 }], last: 'leite' }),
+    start: working('15:40', 975, { cart: [{ key: 'arroz', id: 'arroz', qty: 1 }, { key: 'cafe', id: 'cafe', qty: 1 }, { key: 'leite', id: 'leite', qty: 2 }], last: 'leite', lastKey: 'leite' }),
     scene: { front: 'florida', passed: ['arroz', 'cafe', 'leite', 'leite2'] },
     beats: [
       {
@@ -253,7 +253,7 @@ export const STOPS: Stop[] = [
     ],
   },
   {
-    id: 'internet', key: 'F2', label: 'Sem internet', time: '16:40', start: working('16:40', 977, { cart: [{ id: 'carvao', qty: 1 }], last: 'carvao' }),
+    id: 'internet', key: 'F2', label: 'Sem internet', time: '16:40', start: working('16:40', 977, { cart: [{ key: 'carvao', id: 'carvao', qty: 1 }], last: 'carvao', lastKey: 'carvao' }),
     scene: { front: 'mostarda', router: 'ligado', passed: ['carvao'], waiting: ['gelo'], night: 0.18 },
     beats: [
       {

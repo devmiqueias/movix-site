@@ -1,13 +1,13 @@
 // Movix de demonstração: a mesma aparência e as mesmas regras do sistema, rodando dentro do site.
 // Recebe o estado pronto e só avisa o que a pessoa fez; quem decide é o roteiro (rolagem) ou o modo livre.
-import { createContext, useContext, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
-  ArrowRight, Banknote, Building2, ChartColumn, ChartPie, Check, ClipboardList, Clock, CreditCard, Database, Lock, MessageCircle, Minus, Moon,
+  ArrowRight, Banknote, Building2, ChartColumn, ChartPie, Check, ClipboardList, Clock, CreditCard, Database, LayoutGrid, Lock, MessageCircle, Minus, Moon,
   Package, Plus, Printer, QrCode, Search, ShoppingCart, Sun, Trash2, Users, X, Zap, type LucideIcon,
 } from 'lucide-react';
 import { DAY, MONTH, STORE, type Product } from './data.ts';
 import {
-  cartTotal, categories, changeParts, chargeTotal, creditAfter, findCustomer, findProduct, isWholesale, kilos, lineTotal, money, netWeight,
+  cartTotal, categories, changeParts, chargeTotal, creditAfter, customerDisplayView, findCustomer, findProduct, isWholesale, kilos, lineTotal, money, netWeight,
   orderTotal, parseMoney, PAYMENT_NAME, plainMoney, round2, visibleProducts,
   type Action, type Dialog, type Payment, type Sale, type Screen, type State,
 } from './state.ts';
@@ -103,9 +103,10 @@ export function Movix({ state: s, act, layout, target, passive }: MovixProps) {
   const paying = s.dialog?.kind === 'pagamento';
   const head = s.screen === 'caixa' && paying ? 'Escolha como o cliente paga' : HEAD[s.screen];
   const short = s.screen === 'caixa' ? (paying ? 'Pagamento' : 'Caixa') : head.split(' ')[0];
+  const mode = layout === 'cheia' ? s.posMode : 'classico';
   return (
     <Context.Provider value={{ act, target, passive }}>
-      <div className="movix" data-layout={layout} data-tema={s.dark ? 'escuro' : 'claro'}>
+      <div className="movix" data-layout={layout} data-tema={s.dark ? 'escuro' : 'claro'} data-modo={mode} data-tela={s.screen}>
         <nav className="m-side" aria-label="Telas do Movix">
           <div className="m-store">
             <b>{STORE.initials}</b>
@@ -162,6 +163,90 @@ export function Movix({ state: s, act, layout, target, passive }: MovixProps) {
 function Register({ s, layout }: { s: State; layout: Layout }) {
   const { act } = useContext(Context);
   const still = useStill();
+  const [showGrid, setShowGrid] = useState(false);
+  const mode = layout === 'cheia' ? s.posMode : 'classico';
+  const isDestaque = mode === 'destaque';
+
+  useEffect(() => {
+    if (!isDestaque) setShowGrid(false);
+  }, [isDestaque]);
+
+  const pickProduct = (action: Action | null, id: string) => {
+    act(action, id);
+    if (isDestaque && action?.t === 'bipar') setShowGrid(false);
+  };
+
+  if (isDestaque) {
+    const view = customerDisplayView(s);
+    const showCatalog = showGrid || s.query.trim().length > 0;
+    return (
+      <div className="m-register m-register-destaque">
+        <div className="m-dest-left">
+          <div className="m-dest-bar">
+            <label className="m-search">
+              <Search size={16} />
+              <SearchInput value={s.query} onChange={(value) => act({ t: 'busca', value }, 'busca')} placeholder="Digite para buscar ou bipe o código de barras" />
+            </label>
+            <button type="button" className={`m-btn${showCatalog ? ' is-dark' : ''}`} onClick={() => { if (s.query) act({ t: 'busca', value: '' }, 'busca'); setShowGrid((v) => !v); }}>
+              <LayoutGrid size={15} />
+              {showCatalog ? 'Voltar à venda' : 'Ver produtos'}
+            </button>
+          </div>
+          {showCatalog ? (
+            <section className="m-catalog m-dest-catalog" aria-label="Produtos">
+              <div className="m-tabs">
+                {categories(s).map((c) => (
+                  <Tap key={c.name} id={`cat:${c.name}`} action={{ t: 'categoria', value: c.name }} className={`m-tab${!s.query && c.name === s.category ? ' is-on' : ''}`}>
+                    {c.name}<small>{c.count}</small>
+                  </Tap>
+                ))}
+              </div>
+              <div className="m-grid" tabIndex={still}>
+                {visibleProducts(s).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    className={`m-prod${s.last === item.id ? ' is-on' : ''}`}
+                    aria-label={`${item.name}, ${money(item.price)}`}
+                    onClick={() => pickProduct({ t: 'bipar', id: item.id }, `prod:${item.id}`)}
+                  >
+                    <span className="m-prod-top">
+                      <Thumb index={item.thumb} />
+                      <em className={item.unit === 'kg' ? 'is-kg' : item.stock < item.min ? 'is-low' : ''}>{stockLabel(item)}</em>
+                    </span>
+                    <span className="m-prod-name">{item.name}</span>
+                    <span className="m-prod-price">{money(item.price)}<small>/{item.unit}</small></span>
+                  </button>
+                ))}
+                {!visibleProducts(s).length && <p className="m-empty">Nenhum produto com esse nome.</p>}
+              </div>
+            </section>
+          ) : (
+            <CartList s={s} />
+          )}
+        </div>
+        <aside className="m-dest-right" aria-label="Resumo da venda">
+          <div className="m-dest-last">
+            <small>Último item</small>
+            {view.lastItem ? (
+              <>
+                <strong>{view.lastItem.name}</strong>
+                <span>{view.lastItem.qtyLabel} × {money(view.lastItem.unitPrice)}</span>
+                <b>{money(view.lastItem.total)}</b>
+              </>
+            ) : (
+              <p>Bipe um produto ou toque em <b>Ver produtos</b>.</p>
+            )}
+          </div>
+          <div className="m-sum">
+            <span className="m-total"><span>Total {view.itemCount > 0 ? `(${view.itemCount} ${view.itemCount === 1 ? 'item' : 'itens'})` : ''}</span><strong key={cartTotal(s)}>{money(cartTotal(s))}</strong></span>
+            <Tap id="finalizar" action={{ t: 'finalizar' }} className="m-go" disabled={!s.cart.length}>Finalizar venda<kbd>F9</kbd><ArrowRight size={16} /></Tap>
+          </div>
+        </aside>
+      </div>
+    );
+  }
+
   return (
     <div className="m-register">
       {layout !== 'celular' && (
@@ -219,17 +304,20 @@ function ProductCard({ item, on }: { item: Product; on: boolean }) {
   );
 }
 
-function Cart({ s }: { s: State }) {
+function CartList({ s }: { s: State }) {
   const list = useRef<HTMLUListElement>(null);
   const still = useStill();
-  const total = cartTotal(s);
+  const count = s.cart.reduce((sum, l) => {
+    const it = findProduct(s, l.id);
+    return sum + (it?.unit === 'kg' ? 1 : l.qty);
+  }, 0);
   useEffect(() => {
     if (list.current) list.current.scrollTop = list.current.scrollHeight;
-  }, [s.cart.length, s.last]);
+  }, [s.cart.length, s.last, s.lastKey]);
   return (
-    <section className="m-cart" aria-label="Venda atual">
+    <>
       <div className="m-cart-head">
-        <ShoppingCart size={15} /><strong>Venda atual</strong>
+        <ShoppingCart size={15} /><strong>Venda atual{count > 0 ? `, ${count} ${count === 1 ? 'item' : 'itens'}` : ''}</strong>
         <Tap id="limpar" action={{ t: 'limpar' }} className="m-link" disabled={!s.cart.length}><Trash2 size={12} />Limpar</Tap>
       </div>
       {s.cart.length ? (
@@ -238,8 +326,9 @@ function Cart({ s }: { s: State }) {
             const item = findProduct(s, line.id);
             if (!item) return null;
             const big = isWholesale(item, line.qty);
+            const active = s.lastKey ? s.lastKey === line.key : s.last === line.id;
             return (
-              <li key={line.id} className={s.last === line.id ? 'is-on' : ''}>
+              <li key={line.key} className={active ? 'is-on' : ''}>
                 <span className="m-line-name">{item.name}</span>
                 {item.unit === 'kg' ? (
                   <span className="m-line-kg">{kilos(line.qty)} kg × {money(item.price)}</span>
@@ -253,14 +342,23 @@ function Cart({ s }: { s: State }) {
                 <span className="m-line-total"><b key={lineTotal(item, line.qty)}>{money(lineTotal(item, line.qty))}</b>
                   {item.wholesale && <small className={big ? 'is-big' : ''}>{big ? `Atacado: ${money(item.wholesale.price)}` : `Atacado a partir de ${item.wholesale.min}: ${money(item.wholesale.price)}`}</small>}
                 </span>
-                <Tap id={`tirar:${line.id}`} action={{ t: 'tirar', id: line.id }} className="m-line-x" label={`Remover ${item.name}`}><X size={12} /></Tap>
+                <Tap id={`tirar:${line.key}`} action={{ t: 'tirar', id: line.id, key: line.key }} className="m-line-x" label={`Remover ${item.name}`}><X size={12} /></Tap>
               </li>
             );
           })}
         </ul>
       ) : (
-        <p className="m-cart-empty">{s.open ? 'Nenhum item no carrinho. Bipe um produto ou clique no catálogo.' : 'Abra o caixa para começar a vender.'}</p>
+        <p className="m-cart-empty">{s.open ? 'Caixa livre. Bipe um produto ou clique no catálogo.' : 'Abra o caixa para começar a vender.'}</p>
       )}
+    </>
+  );
+}
+
+function Cart({ s }: { s: State }) {
+  const total = cartTotal(s);
+  return (
+    <section className="m-cart" aria-label="Venda atual">
+      <CartList s={s} />
       <div className="m-sum">
         <span className="m-sub"><span>Subtotal</span><span>{money(total)}</span></span>
         <span className="m-total"><span>TOTAL</span><strong key={total}>{money(total)}</strong></span>
@@ -629,7 +727,7 @@ export function Receipt({ sale, style }: { sale: Sale; style?: CSSProperties }) 
       <small>{STORE.address}</small>
       <p className="papel-tipo">Comprovante de venda, não fiscal</p>
       <div className="papel-2"><span><small>Nº</small><b>{sale.code}</b></span><span><small>Data</small><b>{sale.day} {sale.time}</b></span><span><small>Operador</small>{STORE.operator}</span><span><small>Cliente</small>{sale.customer}</span></div>
-      <ul>{sale.lines.map((l, i) => <li key={l.name}><b>{i + 1}. {l.name}</b><small>{l.qty} × {money(l.unit)}</small><em>{money(l.total)}</em></li>)}</ul>
+      <ul>{sale.lines.map((l, i) => <li key={`${l.name}-${i}`}><b>{i + 1}. {l.name}</b><small>{l.qty} × {money(l.unit)}</small><em>{money(l.total)}</em></li>)}</ul>
       <p className="papel-total"><span>Total</span><strong>{money(sale.total)}</strong></p>
       <p className="papel-linha"><b>Pago em</b><b>{PAYMENT_NAME[sale.method]}</b></p>
       {sale.method === 'dinheiro' && <><p className="papel-linha"><span>Recebido</span><span>{money(sale.received)}</span></p><p className="papel-linha"><b>Troco</b><b>{money(sale.change)}</b></p></>}
@@ -651,5 +749,62 @@ export function KitchenTicket() {
         <li>2x Suco de Laranja 400ml</li>
       </ul>
     </div>
+  );
+}
+
+/** Tela do freguês (2º monitor opcional) em tempo real para o modo "Assumir o caixa". */
+export function CustomerDisplayPanel({ state }: { state: State }) {
+  const view = customerDisplayView(state);
+  const title = view.mode === 'pix' ? 'Pagamento no PIX' : view.mode === 'troco' ? 'Confira seu troco' : 'Confira sua compra';
+  return (
+    <aside className="m-fregues" data-tema={state.dark ? 'escuro' : 'claro'} data-estado={view.mode} aria-label="Prévia da Tela do freguês">
+      <p className="m-fregues-tag">2º monitor / Tela do freguês (opcional)</p>
+      {view.mode === 'livre' ? (
+        <div className="m-fregues-livre">
+          <strong>Caixa livre</strong>
+          <span>Pode passar suas compras</span>
+          <small>{view.storeName}</small>
+        </div>
+      ) : (
+        <>
+          <header className="m-fregues-head">
+            <strong>{title}</strong>
+            <span>{view.storeName}</span>
+          </header>
+          {view.mode === 'pix' ? (
+            <div className="m-fregues-centro">
+              <small>Valor a pagar no PIX</small>
+              <strong>{money(view.total)}</strong>
+              <p className="m-fregues-pix"><span>Chave PIX da loja</span><b>{view.pixKey}</b></p>
+            </div>
+          ) : view.mode === 'troco' ? (
+            <div className="m-fregues-centro">
+              <small>Seu troco</small>
+              <strong>{money(view.change)}</strong>
+              <div className="m-fregues-resumo">
+                <span><small>Total</small><b>{money(view.total)}</b></span>
+                <span><small>Recebido</small><b>{money(view.received)}</b></span>
+              </div>
+            </div>
+          ) : (
+            <div className="m-fregues-compra">
+              <ul>
+                {view.items.map((item) => (
+                  <li key={item.key} className={view.lastItem?.key === item.key ? 'is-last' : ''}>
+                    <span>{item.name}</span>
+                    <small>{item.qtyLabel}</small>
+                    <b>{plainMoney(item.total)}</b>
+                  </li>
+                ))}
+              </ul>
+              <footer className="m-fregues-total">
+                <span>Total <small>{view.itemCount} {view.itemCount === 1 ? 'item' : 'itens'}</small></span>
+                <strong>{money(view.total)}</strong>
+              </footer>
+            </div>
+          )}
+        </>
+      )}
+    </aside>
   );
 }

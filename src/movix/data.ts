@@ -1,4 +1,4 @@
-// Loja de demonstração "Mercadinho Boa Praça": dados fictícios, os mesmos das telas reais do Movix 2.19.
+// Loja de demonstração "Mercadinho Boa Praça": dados fictícios, os mesmos das telas reais do Movix 2.23.
 import type { SiteDemo } from '../types/site';
 
 export type Unit = 'un' | 'kg';

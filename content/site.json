@@ -3,7 +3,7 @@
     "url": "https://devmiqueias.github.io/movix-site/",
     "name": "Movix PDV",
     "title": "Programa de caixa PDV que funciona sem internet | Movix",
-    "description": "Sistema PDV para mercadinho, distribuidora, depósito, conveniência e lanchonete: leitor, balança, PIX, crediário com limite, cadastro rápido, base de produtos, estoque com fotos e fechamento de caixa. Roda sem internet.",
+    "description": "Sistema PDV para mercadinho, distribuidora, depósito, conveniência e lanchonete: leitor, balança automática, modos do caixa, tela do freguês opcional, PIX, crediário com limite, cadastro rápido, base de produtos, estoque com fotos e fechamento de caixa. Roda sem internet.",
     "keywords": "programa de caixa, sistema PDV, frente de caixa, sistema de caixa sem internet, PDV offline, sistema para mercadinho, sistema para mercearia, sistema para distribuidora de bebidas, sistema para depósito de bebidas, sistema para adega, PDV para conveniência, crediário, venda a prazo, limite de crédito, caderneta de fiado digital, controle de fiado, controle de estoque, fechamento de caixa, sangria e suprimento, PDV com balança, sistema de caixa para Windows, Movix",
     "shareTitle": "Movix PDV: o caixa da sua loja não para nem quando a internet cai",
     "shareDescription": "Fila andando, crediário com limite, estoque em dia e caixa batendo no fim do turno. Sistema de caixa no computador da loja, instalado pela nossa equipe.",
@@ -32,7 +32,7 @@
       "Crediário com limite"
     ],
     "image": "img/movix-pdv-frente-de-caixa.webp",
-    "imageAlt": "Frente de caixa do Movix: catálogo de produtos por categoria, atacado automático, carrinho de venda e total em destaque",
+    "imageAlt": "Frente de caixa do Movix 2.23 no modo Meio a meio: catálogo com fotos, bandejas pesadas em linhas separadas e total grande em destaque",
     "imageLabel": "Movix · Caixa (F2)",
     "person": {
       "image": "img/pessoa-dona-mercadinho.webp",
@@ -101,21 +101,35 @@
   "tour": {
     "eyebrow": "Percurso completo",
     "title": "As telas de verdade, na ponta dos dedos",
-    "intro": "Aperte uma tecla F do seu teclado ou toque nas teclas abaixo. São capturas do Movix 2.19 com dados de demonstração.",
+    "intro": "Aperte uma tecla F do seu teclado ou toque nas teclas abaixo. São capturas do Movix 2.23 com dados de demonstração.",
     "steps": [
       {
         "id": "caixa",
         "key": "F2",
         "exit": "Caixa",
-        "title": "Frente de caixa rápida, com cadastro na hora e atacado automático",
-        "text": "Bipe o código de barras, digite parte do nome ou toque no produto. Se um item ainda não estiver cadastrado, o cadastro rápido no caixa consulta a base de 3.600+ produtos brasileiros, preenche o nome e já vende com autorização do administrador.",
+        "title": "Frente de caixa em três modos, balança automática e bandejas separadas",
+        "text": "Escolha dentro do próprio Movix o visual que combina com o balcão: Meio a meio (letras grandes e total fácil de ler), Venda em destaque ou Clássico. Bipe o código de barras, código interno ou etiqueta da balança; se um item for novo, o cadastro rápido consulta a base de 3.600+ produtos brasileiros e já vende.",
         "ticks": [
-          "**Leitor, balança e atacado automático**: frios entram pelo peso ou etiqueta, e fardos viram preço de atacado sozinhos ao atingir a quantidade.",
-          "**Cadastro rápido no caixa**: bipou código novo, informa preço e quantidade e o item já entra no carrinho sem travar a fila."
+          "**Balança automática e etiquetas sem configuração**: acha e reencontra o cabo sozinha, lê etiquetas de fábrica e lança cada pesagem numa linha separada no carrinho e no cupom.",
+          "**Três modos do Caixa e atacado automático**: troque o layout sem perder a venda em andamento; fardos entram no preço de atacado sozinhos ao atingir a quantidade."
         ],
         "image": "img/movix-pdv-frente-de-caixa.webp",
         "label": "Caixa",
-        "alt": "Frente de caixa do Movix com catálogo de produtos, preço de atacado, carrinho de venda e total em destaque"
+        "alt": "Frente de caixa do Movix 2.23 no modo Meio a meio: catálogo simplificado com fotos, lista da venda com bandejas pesadas separadas e total grande em destaque"
+      },
+      {
+        "id": "fregues",
+        "key": "2º",
+        "exit": "2º monitor",
+        "title": "Tela do freguês opcional no segundo monitor",
+        "text": "Para lojas que usam um monitor virado para o cliente, o Movix traz a Tela do freguês. Ela vem desligada por padrão: o administrador liga no computador que quiser e o segundo monitor abre sozinho acompanhando a compra em tempo real.",
+        "ticks": [
+          "**Quatro estados automáticos**: Caixa livre, Confira sua compra, Pagamento no PIX (com a chave da loja) e Confira seu troco.",
+          "**Privacidade garantida no balcão**: nunca mostra nome do cliente, saldo do crediário, limite, estoque ou custo dos produtos."
+        ],
+        "image": "img/movix-tela-do-fregues.webp",
+        "label": "Freguês",
+        "alt": "Tela do freguês do Movix 2.23 em segundo monitor: lista da compra com bandejas separadas, último item em destaque e total grande para o cliente acompanhar"
       },
       {
         "id": "pagamento",
@@ -209,8 +223,8 @@
         "title": "Turno fechado sem diferença",
         "text": "Abertura com fundo de troco, sangria, suprimento e recebimentos do crediário: o sistema diz quanto dinheiro deve estar na gaveta.",
         "ticks": [
-          "**Vendas por forma de pagamento** no turno.",
-          "**Histórico de caixas** para o administrador conferir."
+          "**Vendas por forma de pagamento** e histórico de caixas para o administrador conferir.",
+          "**Atalho F12 no fim do expediente**: segure F12 para abrir o fechamento, conferir o caixa e, se quiser, já desligar o computador."
         ],
         "image": "img/movix-fechamento-de-caixa.webp",
         "label": "Fechamento",
@@ -351,7 +365,15 @@
       },
       {
         "q": "Funciona com balança e leitor de código de barras?",
-        "a": "Sim. O leitor funciona como teclado e a balança é lida pela porta serial, com o botão \"Configurar automaticamente\". Produtos por quilo também entram pela etiqueta da balança, e peso digitado à mão pelo operador pede a senha do administrador. Informe o modelo da sua balança no pedido de orçamento."
+        "a": "Sim. O leitor funciona com o cursor em qualquer lugar da tela, e a balança no cabo tem a opção \"Achar e configurar a balança sozinho\", que encontra e reencontra o cabo mesmo se trocar de porta USB. Produtos por quilo também entram pelas etiquetas de fábrica sem configuração manual, cada pesagem sai numa linha separada no carrinho e no cupom, e peso digitado à mão pelo operador pede a senha do administrador."
+      },
+      {
+        "q": "O Movix tem tela para o cliente acompanhar a compra (segundo monitor)?",
+        "a": "Sim, e é opcional. A Tela do freguês vem desligada por padrão e o administrador liga por computador em Aparência do Caixa. Com um segundo monitor conectado, ela abre sozinha acompanhando a venda em tempo real (Caixa livre, Confira sua compra, Pagamento no PIX com a chave da loja e Confira seu troco) e nunca exibe nome de cliente, crediário, limite, estoque ou custo."
+      },
+      {
+        "q": "Dá para mudar o tamanho das letras ou o visual do Caixa?",
+        "a": "Sim. O administrador escolhe dentro do próprio Movix entre três modos de Caixa, sem perder a venda em andamento: Meio a meio (letras grandes e total bem visível ao lado dos produtos), Venda em destaque (lista ocupando a tela inteira) e Clássico."
       },
       {
         "q": "Imprime comprovante na impressora de cupom?",
@@ -379,7 +401,7 @@
       },
       {
         "q": "Como são a instalação e o treinamento?",
-        "a": "A instalação e a ativação são realizadas por nossa equipe especializada, no computador da loja. No primeiro acesso, a Cami apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe."
+        "a": "A instalação e a ativação são realizadas por nossa equipe especializada com um assistente que prepara o computador da loja (incluindo o driver oficial do cabo da balança e a opção de abrir o Movix quando o Windows liga). No primeiro acesso, a Cami apresenta o sistema num guia narrado que mostra cada botão na tela real, e esse guia pode ser reaberto em Ajuda e suporte quando chegar alguém novo na equipe."
       },
       {
         "q": "E se eu precisar de ajuda depois?",
@@ -387,7 +409,7 @@
       },
       {
         "q": "Meus dados ficam seguros?",
-        "a": "Os dados ficam no seu computador, com backup automático e cópia extra para a pasta que você escolher: pendrive, HD externo ou a pasta da sua nuvem. Cada pessoa entra com a própria senha e a tela bloqueia sozinha quando o caixa fica parado."
+        "a": "Os dados ficam no seu computador, com proteção contra queda de energia, backup automático antes de toda atualização e cópia extra para a pasta que você escolher: pendrive, HD externo ou a pasta da sua nuvem. Cada pessoa entra com a própria senha e a tela bloqueia sozinha quando o caixa fica parado."
       },
       {
         "q": "E se eu trocar de computador ou formatar?",
@@ -410,7 +432,7 @@
   },
   "footer": {
     "left": "Movix PDV: sistema de caixa, crediário e estoque para o comércio de bairro. Desenvolvido pela Brantec.",
-    "right": "A loja, as pessoas e os números desta página são de demonstração. Ambientes, produtos e fotos de pessoas: imagens ilustrativas. As telas são do Movix 2.19. Base de produtos: Open Food Facts (ODbL). Fotos das cédulas: Wikimedia Commons, Rawlan1998 e Cerdded41 (CC BY-SA 4.0)."
+    "right": "A loja, as pessoas e os números desta página são de demonstração. Ambientes, produtos e fotos de pessoas: imagens ilustrativas. As telas são do Movix 2.23. Base de produtos: Open Food Facts (ODbL). Fotos das cédulas: Wikimedia Commons, Rawlan1998 e Cerdded41 (CC BY-SA 4.0)."
   },
   "quote": {
     "eyebrow": "Orçamento sem compromisso",
@@ -445,6 +467,7 @@
       "Balança",
       "Leitor de código de barras",
       "Impressora de cupom",
+      "Segundo monitor (tela do freguês)",
       "Pedidos para entrega",
       "Produto feito na hora (lanche, açaí)",
       "Nota fiscal (NFC-e)"
@@ -484,8 +507,8 @@
         "featuresTitle": "Como o Movix resolve o dia a dia do mercadinho",
         "features": [
           {
-            "title": "Frente de caixa com leitor e balança",
-            "text": "Código de barras, busca por parte do nome ou toque no produto. Frios, pão francês e hortifrúti entram pelo peso ou pela **etiqueta da balança**.",
+            "title": "Frente de caixa com leitor, balança automática e bandejas separadas",
+            "text": "Código de barras, código interno ou toque no produto, em três modos de visualização com letras grandes. Frios, pão francês e hortifrúti entram pelo cabo ou pela **etiqueta da balança sem configuração**, cada pesagem numa linha separada — e com **Tela do freguês opcional** para quem usa segundo monitor.",
             "screen": "caixa"
           },
           {
@@ -511,7 +534,7 @@
           },
           {
             "q": "Funciona com a balança do meu mercadinho?",
-            "a": "A balança é lida pela porta serial, com o botão \"Configurar automaticamente\", e produtos por quilo também entram pela etiqueta da balança. Informe o modelo no pedido de orçamento para conferirmos antes."
+            "a": "Sim. A balança no cabo tem configuração automática que acha e reencontra a porta USB sozinha, as etiquetas de fábrica entram sem configuração manual e cada bandeja pesada aparece numa linha própria no carrinho e no cupom. Informe o modelo no pedido de orçamento para conferirmos antes."
           },
           {
             "q": "Preciso digitar todos os produtos?",
@@ -694,9 +717,9 @@
             "screen": "fechamento"
           },
           {
-            "title": "Frente de caixa por atalhos",
-            "text": "Cada tela num atalho de teclado, de F1 a F10, e **venda fechada com F9**.",
-            "screen": "caixa"
+            "title": "Frente de caixa por atalhos e tela do freguês opcional",
+            "text": "Atalhos diretos de F1 a F10, abertura automática com o Windows, três modos de Caixa com total bem legível e **Tela do freguês opcional** no segundo monitor.",
+            "screen": "fregues"
           }
         ],
         "faq": [
@@ -874,8 +897,8 @@
         "featuresTitle": "Do turno ao lucro do mês",
         "features": [
           {
-            "title": "Fechamento de caixa por turno",
-            "text": "Abertura com fundo de troco, sangria, suprimento e **vendas por forma de pagamento**.",
+            "title": "Fechamento de caixa por turno e atalho F12",
+            "text": "Abertura com fundo de troco, sangria, suprimento, **vendas por forma de pagamento** e fechamento rápido segurando **F12** (com opção de desligar o computador no fim do expediente).",
             "screen": "fechamento"
           },
           {
@@ -946,8 +969,8 @@
             "screen": "estoque"
           },
           {
-            "title": "Balança para açaí e frente de caixa ágil",
-            "text": "Leitura automática de peso descontando o recipiente, **cadastro rápido** no caixa para bebidas e fechamento rápido no PIX, dinheiro ou cartão.",
+            "title": "Balança automática para açaí e frente de caixa ágil",
+            "text": "Leitura automática de peso descontando o recipiente com cada pesagem separada, **cadastro rápido** no caixa, **Tela do freguês opcional** no segundo monitor e fechamento rápido no PIX, dinheiro ou cartão.",
             "screen": "caixa"
           },
           {
